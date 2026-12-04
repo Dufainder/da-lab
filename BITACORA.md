@@ -211,6 +211,14 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 - Al pasar el mouse, el ojo crece un poco en vez de girar como el +.
 - Se probó haciendo clic: abre la página de detalle de "Vestido Lino". También se revisó en celular.
 
+### 07:30 — Cinta métrica blanca con marcas rojo pastel
+> "el SVG de 'metro' está en amarillo, me gustaría blanco y las líneas de medidas un rojo pastel cálido"
+
+- **Cinta métrica lateral:** de amarillo a **blanco**, con un borde gris claro para que se vea sobre el lienzo.
+  - Las marcas de centímetros y de cada 5 cm son **rojo pastel cálido** (`#EE8B7E`).
+  - Los números quedan en un rojo un poco más intenso (`#D9685C`), para que se lean.
+- **Cinta del cuello del maniquí:** se cambió igual, para que las dos combinen.
+
 ---
 
 ## Cómo se probó
