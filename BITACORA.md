@@ -126,6 +126,24 @@ Página nueva `#laboratorio` donde el cliente arma un conjunto:
 - Se creó el repositorio git y se guardó todo el proyecto en el primer commit, incluidas las copias v1–v3 y todas las imágenes.
 - Se escribió esta bitácora.
 
+### 06:45 — Herramientas textiles a color
+> "que los svg de textil tengan color forma. algo bien bonito"
+
+Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora son ilustraciones a color, con volumen (degradados y brillos), sombra suave y una flotación lenta.
+- **Tijera de sastre:** hojas de acero con brillo, mangos azul tinta y tornillo de bronce.
+- **Cinta métrica:** amarilla y ondulada, con marcas de cada centímetro, números magenta cada 10 cm y punta de bronce.
+- **Carrete de hilo:** madera, hilo magenta enrollado y aguja plateada con el hilo pasado.
+- **Maniquí:** torso cian con costuras, cinta métrica al cuello, alfileres de colores, líneas de busto y cintura marcadas en tiza blanca, y base de bronce.
+- **Botón:** magenta con cuatro agujeros cosidos en cruz. Además, tiza de sastre cian y alfileres de cabeza azul y amarilla.
+- **Escuadra:** magenta, con marcas blancas.
+- Las medidas y nombres (TIJERA SASTRE · 24 CM, HILO 40/2…) siguen escritos en tiza gris, como anotaciones del plano.
+- Entran una por una al cargar la página. Con "reducir movimiento" aparecen quietas.
+- Dónde se ven:
+  - Más de 1400 px: las seis herramientas.
+  - De 1181 a 1400 px: se ocultan el maniquí y la escuadra, para que no tapen el carrusel.
+  - De 761 a 1180 px: se oculta también la cinta.
+  - Celulares: ninguna.
+
 ---
 
 ## Cómo se probó
