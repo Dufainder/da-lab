@@ -353,6 +353,16 @@ Revisado en las tres categorías, en claro y oscuro, de 360 a 1920 px: sin desbo
 
 Revisado sin errores ni desbordes en celular, tablet y computador, en claro y oscuro.
 
+### 12:29 — Publicada en GitHub Pages
+> "guarda y demás y publícala por ahora en Pages"
+
+- Vercel tenía fallas técnicas; por ahora la página se publica en **GitHub Pages**: https://dufainder.github.io/da-lab/
+- En el plan gratis, Pages solo funciona con repositorios públicos, así que `Dufainder/da-lab` pasó de privado a **público**. El código, la bitácora y el correo de los commits quedan visibles.
+- `.github/workflows/pages.yml` publica solo en cada commit a `main`:
+  - copia `Da+ Lab.html` como `index.html`, sin cambiarle el nombre al archivo del proyecto;
+  - sube solo la página y sus imágenes, sin la bitácora ni las versiones viejas.
+- `vercel.json` y `.vercelignore` se mantienen por si más adelante se vuelve a Vercel.
+
 ---
 
 ## Cómo se probó
