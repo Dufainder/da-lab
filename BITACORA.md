@@ -1,0 +1,143 @@
+# Bitácora — Da+ Lab
+
+Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo archivo:
+`Da+ Lab.html` (HTML + CSS + JS, sin frameworks). Para verla basta con abrir ese archivo en el navegador.
+
+- **Marca:** Da+ Lab · Medellín, Colombia
+- **Colores:** tinta `#0B1F2A`, cian `#00BCD8`, magenta `#D9007E`, hielo `#CDEFF5`, plano (azul) `#1C4F8C`
+- **Letras:** Archivo (títulos, ancho variable) e IBM Plex Mono (etiquetas)
+- **Fechas:** horas de Bogotá (UTC−5)
+
+---
+
+## Estructura del proyecto
+
+| Archivo / carpeta | Qué es |
+|---|---|
+| `Da+ Lab.html` | **La página actual.** Todo el sitio. |
+| `Da+ Lab.original.html` | El archivo original, antes de cualquier cambio. |
+| `Da+ Lab.v1.html` | Copia después de la primera mejora (fotos, animaciones). |
+| `Da+ Lab.v2.html` | Copia después del rediseño, antes del Laboratorio. |
+| `Da+ Lab.v3.html` | Copia antes de la tiza, el cambio de lienzos y el logo oficial. |
+| `img/ai/` | Fotos de ejemplo hechas con Google Flow (IA): 15 productos con 2 fotos cada uno, portada y categorías. |
+| `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
+| `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
+| `img/favicon.png` | Ícono de la pestaña. |
+| `img/*.webp` | Fotos de Pexels de la primera versión. Hoy solo se usa `medellin-noche.webp`; el resto lo usan las copias v1 y v2. |
+
+---
+
+## 3 de diciembre de 2026
+
+### 21:17 — Primera mejora: "más cool, más brutal"
+> "quiero que te contextualices del archivo que tengo aqui, la idea es hacerlo mas cool mas brutal buscar imagenes en internet de los productos de ejemplo por ahora, mejora animaciones transiciones y demas"
+
+- Copia del archivo original en `Da+ Lab.original.html`.
+- Fotos de ejemplo de Pexels para los 15 productos (2 por producto), las categorías y el lookbook, guardadas en `img/` como WebP.
+- Desplazamiento suave (Lenis), pantalla de carga, cursor propio, transiciones entre páginas (View Transitions), apariciones al bajar, cinta de texto en movimiento, carrusel que se arrastra.
+- Página de producto con galería, colores, tallas y cantidad; carrito lateral con barra de "envío gratis".
+- Resultado guardado en `Da+ Lab.v1.html`.
+
+### 21:58 — Rediseño: fácil e intuitivo
+> "mejoremos el diseno inicial, quiero que sea facil e intuitivo para los humanos, redisena y hazlo mas cool, mas corto la historia, al final quiero ver el ecommerce"
+
+- Inicio más corto: portada, categorías, una historia breve y, al final, la tienda completa en la misma página.
+- Se quitó el recorrido largo de la portada y el desplazamiento horizontal.
+
+### 22:17 — Ropa en general, no deportiva
+> "quita el concepto de ropa deportiva va ser en general"
+
+- Catálogo nuevo: vestido, blusa, pantalón ancho, falda y buzo (mujer); camisa, camiseta, chino, bermuda, buzo y bóxer (hombre); manta, cojín, taza y toalla (hogar).
+- Textos y categorías reescritos: "Diario · Oficina · Fin de semana", "Sala · Cocina · Baño".
+
+### 22:30 — Logo y color
+> "quiero que el "Lab" sea en negro como el Da y el + debe ir mas pegado al Da, quita el color naranja si necesitas otro usa el magenta"
+
+- "Lab" en negro como "Da", el "+" pegado a "Da".
+- El naranja (coral) se cambió por magenta en toda la página.
+- Portada con el "Da+ Lab" gigante y el resto del texto más pequeño debajo.
+- Revisión para celulares.
+- Resultado guardado en `Da+ Lab.v2.html`.
+
+### 22:47 — El Laboratorio de verdad
+> "cre lo del laboratorio una forma de que el usuario haga todo lo que promete"
+
+Página nueva `#laboratorio` donde el cliente arma un conjunto:
+- Elige mujer u hombre, una prenda de arriba y una de abajo, y el color de cada una.
+- Las ve **puestas en un maniquí**, con el color elegido, o en foto.
+- **Lectura del laboratorio:** dice qué tipo de combinación es (tono sobre tono, neutro con acento, contraste Da+…) y mide el contraste.
+- Talla para cada prenda, con guía de tallas.
+- **Sorpréndeme** (combinación al azar), **Guardar** (queda en "Tus conjuntos") y **Compartir** (enlace que abre el mismo conjunto).
+- **Agregar conjunto:** mete las dos prendas al carrito con un solo clic.
+- Desde cada producto hay un acceso: "Combínalo en el Laboratorio".
+
+### 22:48 — Portada de plano de arquitecto
+> "la pagina de inicio es una cuadricula blanca con azul, quiero que sea del color azul que se usa en los planos de arquitectos con sus cuadriculas, lineas en blanco"
+
+- Portada en azul de plano con cuadrícula blanca (luego cambiada, ver 23:17).
+
+### 22:55 — Fotos y logo oficial con Google Flow
+> "en flow genera imagenes de ejemplo de ropa etc, y genera el logo oficial "Da+" ya sabes los colores, un logo nivel profesional"
+
+- Con el navegador se generaron en Google Flow (modelo Nano Banana) las fotos de los 15 productos (2 cada uno), la portada y las 3 categorías. Están en `img/ai/`.
+- 4 propuestas de logo (`img/ai/logo-opcion-1..4.png`).
+- La tienda ahora usa las fotos de Flow. Al pie: "Fotos de ejemplo: Google Flow (IA) y Pexels".
+
+### 22:57 — Páginas por categoría
+> "al dar en una de las categorias muestra full ecommerce con cards de la categoria seleccionada algo bien cool"
+
+- Mujer, Hombre y Hogar tienen su propia página: portada con foto y cifras, pestañas para cambiar de categoría y migas de pan.
+- Filtros por tipo de prenda y por color, orden (destacados, precio, nombre) y tarjetas grandes o compactas.
+- Al final, las otras dos categorías y una tarjeta para ir al Laboratorio.
+
+### 23:08 — Cuadrícula de tiza y herramientas textiles
+> "quiero que la cuadricula sea mas gris y estilo trazado de tiza, como si fuera un lienzo y se le traza una tiza gris en las cuadriculas, y en las laterales de la pagina de inicio pon SVG profesionales de herramientas textiles"
+
+- La cuadrícula de la portada ahora parece tiza gris sobre lienzo: líneas irregulares con grano y textura de tela.
+- A los lados, herramientas de costura dibujadas en tiza como plano técnico con medidas: tijera de sastre, cinta métrica, hilo y aguja, escuadra, maniquí (busto y cintura), botón, tiza y alfileres.
+- Se dibujan solas al cargar la página. En celulares se ocultan para no tapar el texto.
+
+### 23:14 — Sin botones transparentes
+> "no quiero botones con fondos transparentes en mi pagina"
+
+- Todos los botones tienen fondo sólido.
+- "Arma tu conjunto" de la portada ahora es magenta.
+- También: buscar, carrito, pestañas, tamaño de tarjetas, cantidades, "Quitar", "Volver al carrito" y "Quitar filtros".
+
+### 23:17 — Cambio de lienzos entre Inicio y Hogar
+> "intercambia el color de lienzo de la cuadricula, del inicio con el de hogar"
+
+- **Inicio:** lienzo hielo (azul claro) con la cuadrícula de tiza gris. "tu casa." pasó a magenta, porque el cian casi no se leía.
+- **Hogar:** azul de plano con cuadrícula blanca, en su página, en su tarjeta del inicio y en su encabezado de la tienda.
+
+### 23:57 — Logo oficial en la página
+- Se eligió la **opción 2** de Flow: la más limpia, con el "+" que no toca la "a".
+- Se recortó el fondo y se dejó en versión oscura y blanca.
+- Está en el menú (versión blanca en modo oscuro), el pie de página y el ícono de la pestaña.
+- El "Da+ Lab" gigante de la portada sigue siendo texto con la tipografía de la página.
+
+---
+
+## 4 de diciembre de 2026
+
+### 06:39 — Primer commit y esta bitácora
+> "guarda todo has commit, y genera la bitacora"
+
+- Se creó el repositorio git y se guardó todo el proyecto en el primer commit, incluidas las copias v1–v3 y todas las imágenes.
+- Se escribió esta bitácora.
+
+---
+
+## Cómo se probó
+
+Cada cambio se revisó con capturas automáticas de Chrome sin ventana:
+- escritorio 1440 px y 1920 px, y celular 390 px;
+- modo oscuro y "reducir movimiento";
+- sin errores en la consola.
+
+## Pendiente / ideas
+
+- Decidir si el "Da+ Lab" gigante de la portada usa la imagen del logo oficial en lugar del texto.
+- Borrar las fotos de Pexels que ya no se usan si se eliminan las copias v1 y v2.
+- Borrar los zips de Flow (`descarga*.zip`) que quedaron en Descargas: las imágenes ya están en `img/ai/`.
+- Las fotos son de ejemplo: cambiarlas por fotos reales de los productos antes de publicar.
