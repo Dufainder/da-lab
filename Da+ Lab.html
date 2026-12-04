@@ -122,8 +122,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* héroe */
 .hero{position:relative;min-height:100svh;display:grid;align-items:center;padding:calc(var(--navh) + clamp(20px,4svh,48px)) 0 clamp(36px,6svh,72px);overflow:hidden;
   /* lienzo color hielo con la cuadrícula trazada en tiza gris */
-  --cv:light-dark(#CDEFF5,#0B2630);--chalk:light-dark(#7D8C96,#7F97A4);background-color:var(--cv)}
-.h-chalk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--chalk);will-change:transform}
+  --cv:light-dark(#CDEFF5,#0B2630);--chalk:light-dark(#7D8C96,#7F97A4);--grid:light-dark(rgba(255,255,255,.95),rgba(215,233,240,.3));background-color:var(--cv)}
+.h-chalk{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;color:var(--grid);will-change:transform}
 .hero::after{content:"";position:absolute;inset:calc(var(--navh) + 10px) 12px 12px;pointer-events:none;border:1.5px solid color-mix(in srgb,var(--chalk) 50%,transparent);outline:1px solid color-mix(in srgb,var(--chalk) 25%,transparent);outline-offset:5px}
 .h-tools{position:absolute;inset:0;pointer-events:none;color:var(--chalk);overflow:hidden;--tk-ink:light-dark(#1B2B36,#35505F);--tk-sh:light-dark(rgba(11,31,42,.22),rgba(0,0,0,.55))}
 /* herramientas de costura a color: volumen con degradados, sombra suave y anotaciones en tiza */
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px circle at var(--sx,72%) var(--sy,45%),light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06)),transparent 65%)}
 .h-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "vis logo" "vis copy";column-gap:clamp(32px,4.4vw,80px);align-items:start}
 .h-top{grid-area:top;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-bottom:clamp(14px,2.4svh,28px)}
-.h-top .live{margin:0;background:light-dark(#0B1F2A,#16404D);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.h-top .live{margin:0;background:#059AB2;color:#fff;font-weight:700;box-shadow:0 0 0 1px rgba(255,255,255,.18)}   /* el cian oscuro de la sombra de la cruz */
 .h-top .live i{background:#fff;animation-name:pulseW}
 @keyframes pulseW{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 .h-logo{grid-area:logo;justify-self:end;display:flex;align-items:baseline;margin:0 0 clamp(18px,3.4svh,40px);font-size:var(--lg,clamp(52px,9vw,150px));font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.9;white-space:nowrap;will-change:transform}
@@ -696,7 +696,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
       </filter>
     </defs>
     <rect width="100%" height="100%" filter="url(#weave)" opacity=".55"/>
-    <g filter="url(#chalk)"><rect width="100%" height="100%" fill="url(#gMin)" opacity=".4"/><rect width="100%" height="100%" fill="url(#gMaj)" opacity=".8"/></g>
+    <g filter="url(#chalk)" class="h-grid"><rect width="100%" height="100%" fill="url(#gMin)" opacity=".75"/><rect width="100%" height="100%" fill="url(#gMaj)" opacity="1"/></g>
   </svg>
   <div class="h-tools" id="hTools" aria-hidden="true"></div>
   <div class="wrap h-in">

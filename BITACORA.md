@@ -232,6 +232,17 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 - Bajo el ojo de la tarjeta del carrusel ahora dice **"Ver"**, en el mismo cian. En pantallas chicas, el ojo y la palabra se achican un poco para que la tarjeta siga sin tocar la cruz. Se midió de nuevo: de 9 a 20 px de espacio, entre 920 y 1440 px de ancho.
 - Se quitó la línea **"Medellín, Colombia — Ed. 01"** que estaba sobre el logo de la portada, con sus estilos. Arriba de la portada queda solo la etiqueta "Tanda 03 disponible".
 
+### 07:37 — Cuadrícula blanca y etiqueta "Tanda 03" en cian
+> "las líneas grises de las cuadrículas del lienzo en la página de inicio, quiero que sean un poco más blancas y transparentes"
+> "el indicativo del carrusel de la cruz, superior izquierda, que sea del color cian oscuro de la sombra de la cruz"
+
+- **Cuadrícula del lienzo:** pasa de gris a **blanco**.
+  - En claro es blanco casi puro: se ve suave sobre el celeste, sin perderse.
+  - En oscuro es un blanco azulado con 30 % de opacidad, más transparente que antes.
+  - Tiene su propio color (`--grid`). Las anotaciones en tiza de las herramientas y el marco del lienzo siguen en gris para que se lean.
+  - La transparencia del modo oscuro va dentro del color, así también respeta el botón de tema claro/oscuro.
+- **Etiqueta "Tanda 03 disponible · pocas unidades":** ahora es del **cian oscuro de la sombra de la cruz** (`#059AB2`, medido sobre la sombra tal como se ve). El texto y el punto que late siguen en blanco, con el texto un poco más grueso. Es igual en claro y en oscuro.
+
 ---
 
 ## Cómo se probó
