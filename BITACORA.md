@@ -286,6 +286,32 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 - `vercel.json`: la dirección raíz `/` abre `Da+ Lab.html` sin cambiarle el nombre al archivo. Las imágenes quedan en caché una semana.
 - `.vercelignore`: a la web solo sube la página y sus imágenes. Las versiones anteriores (`original`, `v1`–`v3`) y esta bitácora quedan solo en el repositorio.
 
+### 12:08 — Cabecera de categoría a la mitad de alto
+> "cuando se selecciona una categoría, la primera sección, la que contiene el título, me parece que ocupa mucho espacio en vertical; rediseña y que su largo disminuya un 50 %"
+
+| Ancho | Antes | Ahora |
+|---|---|---|
+| Computador (1024–1920 px) | ~703 px | 330–372 px |
+| Tablet (768 px) | ~975 px | ~378 px |
+| Celular (360–390 px) | ~833 px | 431–452 px |
+
+**Computador**
+- Miga ("Inicio / Tienda / Ropa mujer") y código de la línea ("M-01 — Diario · Oficina · Fin de semana") van **en una sola fila**.
+- Título en **una línea**, más contenido: hasta 74 px, antes 168 px.
+- Descripción con la nota "Productos y precios de ejemplo" justo debajo.
+- Ficha compacta en una fila: etiqueta pequeña y valor al lado (PRODUCTOS **5** · DESDE **$129.000** …).
+- Pestañas de categorías un poco más bajas.
+- La foto queda a la derecha **con la misma altura que el texto**, pegada abajo. Sticker y dibujo plano más chicos.
+
+**Tablet (561–900 px):** la foto acompaña al título, la descripción y la ficha, así no queda un hueco entre la descripción y la ficha.
+
+**Celular**
+- La foto pasa a ser una **miniatura al lado del título**, sin el sticker.
+- Se ocultan el código de línea y la nota de ejemplo, que ya está en el pie de página.
+- Las pestañas siguen deslizándose con el dedo.
+
+Revisado en las tres categorías, en claro y oscuro, de 360 a 1920 px: sin desbordes ni errores.
+
 ---
 
 ## Cómo se probó
