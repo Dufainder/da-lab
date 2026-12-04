@@ -219,6 +219,13 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
   - Los números quedan en un rojo un poco más intenso (`#D9685C`), para que se lean.
 - **Cinta del cuello del maniquí:** se cambió igual, para que las dos combinen.
 
+### 07:32 — Ojo de la tarjeta: solo trazo cian
+> "el ojo de la mini card, que sea solo líneas, sin relleno y del color cian sombra de la cruz de carrusel"
+
+- El ojo ya no va dentro de un círculo oscuro: es **solo el trazo**, en el cian de la sombra de la cruz (`#00BCD8`) y un poco más grande.
+- Al pasar el mouse crece. Es la única excepción pedida a la regla "sin botones transparentes", porque queda sobre la tarjeta blanca.
+- Se revisó en escritorio, en modo oscuro y en celular.
+
 ---
 
 ## Cómo se probó
