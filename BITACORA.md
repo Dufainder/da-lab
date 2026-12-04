@@ -226,6 +226,12 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 - Al pasar el mouse crece. Es la única excepción pedida a la regla "sin botones transparentes", porque queda sobre la tarjeta blanca.
 - Se revisó en escritorio, en modo oscuro y en celular.
 
+### 07:35 — "Ver" bajo el ojo y fuera la línea de Medellín
+> "y que el ojo abajo diga ver. Por otra parte, arriba del logo principal, quita esta sección 'Medellín, Colombia — Ed. 01', no es necesario"
+
+- Bajo el ojo de la tarjeta del carrusel ahora dice **"Ver"**, en el mismo cian. En pantallas chicas, el ojo y la palabra se achican un poco para que la tarjeta siga sin tocar la cruz. Se midió de nuevo: de 9 a 20 px de espacio, entre 920 y 1440 px de ancho.
+- Se quitó la línea **"Medellín, Colombia — Ed. 01"** que estaba sobre el logo de la portada, con sus estilos. Arriba de la portada queda solo la etiqueta "Tanda 03 disponible".
+
 ---
 
 ## Cómo se probó
