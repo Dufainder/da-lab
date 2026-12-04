@@ -21,6 +21,7 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `Da+ Lab.v3.html` | Copia antes de la tiza, el cambio de lienzos y el logo oficial. |
 | `img/ai/` | Fotos de ejemplo hechas con Google Flow (IA): 15 productos con 2 fotos cada uno, portada y categorías. |
 | `img/ai/hero-blanco.webp` | Foto 1 del carrusel: el vestido de `hero-magenta.webp` recoloreado a lino blanco. |
+| `img/sticker-da.svg` | Sticker "De ti, da todo" (diseño del cliente), que gira junto a la cruz de la portada. |
 | `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
 | `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
 | `img/favicon.png` | Ícono de la pestaña. |
@@ -167,6 +168,23 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 - Más de 1400 px: las seis.
 - De 1101 a 1400 px: solo la tijera y el carrete, más pequeños, porque el margen lateral es angosto.
 - Hasta 1100 px: ninguna.
+
+### 07:15 — Nada tapa la cruz del carrusel, y el sticker "De ti, da todo"
+> "la mini card que muestra el precio de la prenda está tapando parte de la cruz del carrusel, asegúrate que la cruz del carrusel sea visible y nada la tape"
+> "el círculo que gira en la parte posterior de la cruz del carrusel en el inicio, reemplázalo por este SVG y que gire también"
+
+- La cruz (foto, marco blanco y sombra cian) queda libre. Todo lo demás va en sus **cuatro esquinas vacías**:
+  - arriba a la izquierda, el sticker;
+  - arriba a la derecha, el contador "01 / 04";
+  - abajo a la izquierda, la tarjeta de la prenda;
+  - abajo a la derecha, los botones del carrusel.
+- La **tarjeta de precio** ahora es compacta y vertical: referencia, nombre, precio y botón +. Su tamaño sigue al del carrusel para caber siempre en su esquina.
+- Al **cambiar de foto**, la cruz ya no gira 90°: al girar barría las esquinas. Ahora late suave.
+- El **mouse** mueve la cruz menos. Bajo 1000 px de ancho no la mueve.
+- Al **bajar** con el scroll la cruz gira y se aleja. Lo de las esquinas se desvanece antes de que ella llegue.
+- Se verificó **midiendo** la distancia entre cada pieza y la cruz en 1920, 1440, 1366, 1280, 1024 y 920 px: siempre hay espacio libre, de 8 a 51 px.
+- En **celular**, la tarjeta y los botones van debajo de la cruz.
+- El sello que giraba se reemplazó por el **sticker "De ti, da todo"** del cliente (`img/sticker-da.svg`). Va dentro de la página para que use su tipografía, Montserrat, que se carga desde Google Fonts igual que las otras. Gira despacio, una vuelta cada 24 s; la sombra queda quieta. Con "reducir movimiento" no gira.
 
 ---
 
