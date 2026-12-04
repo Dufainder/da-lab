@@ -312,6 +312,47 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 
 Revisado en las tres categorías, en claro y oscuro, de 360 a 1920 px: sin desbordes ni errores.
 
+### 12:24 — Rosa pastel, foto enmarcada y riel lateral de subcategorías
+> "quiero que acomodes mejor la imagen de esa sección, y el color que sea más rosa pastel, algo cálido y no tan vivo. Además, cuando esté en estas categorías, que aparezca en una lateral las subcategorías (todo, camisa, pantalón, etc.) con un estilo bien original y usa SVG, una transición de aparición bien brutal, que sea flotante, que pueda hacer scroll y ésta va a seguir ahí; solo desaparece cuando vaya al inicio"
+
+**Color de Ropa mujer**
+- Pasa de magenta a un **rosa pastel cálido** (`#F6C7C0`) con texto azul tinta. La cuadrícula es blanca y suave.
+- En modo oscuro es un rosa apagado (`#4A2B2D`).
+- El cambio también aplica al relleno de la tarjeta "Ropa mujer" en la portada. El magenta sigue en el resto de la marca.
+
+**Foto de la cabecera**
+- Ya no queda pegada al borde: es una **tarjeta enmarcada** con borde blanco, esquinas redondeadas, un leve giro y una **sombra desplazada** en un tono más oscuro de la categoría, igual que la cruz de la portada. Las sombras son rosa en mujer, cian en hombre y azul en hogar.
+- El sticker queda pegado sobre la esquina superior y el dibujo plano sobre la esquina inferior.
+- Al pasar el mouse se endereza.
+- En celular es una miniatura con el mismo marco.
+- El título se ajusta al ancho de su columna para ir siempre en una línea en computador. Por eso el código de línea se oculta bajo 1.180 px.
+
+**Riel lateral de subcategorías (nuevo)**
+- Es una **cinta métrica retráctil**, toda en SVG:
+  - arriba, la carcasa cian con el "+" de Da+, que gira como si enrollara la cinta;
+  - de ella cuelga la cinta blanca con marcas y números en rojo pastel (10, 20, 30…);
+  - cada subcategoría es una ficha blanca **prendida con un alfiler** dorado, con el dibujo de la prenda en el color de su producto (para "Todo", un gancho con el "+") y un contador.
+- La subcategoría activa tiene borde cian y una **muesca** roja en la cinta que salta hasta ella.
+- Al pasar el mouse sale una **etiqueta colgante** cian con el nombre. Al tocar la carcasa se muestran todas las etiquetas.
+- **Entrada brutal:**
+  - el riel entra volando desde la izquierda, girado y desenfocado, se pasa y rebota;
+  - la carcasa gira varias vueltas, la cinta se desenrolla hacia abajo y cada ficha llega girando con rebote, una tras otra;
+  - al final todo se sacude y sale una onda expansiva cian.
+- Al cambiar de categoría las fichas vuelven a entrar. Al elegir una, la ficha hace un "sello" y la carcasa da una vuelta.
+- **Flotante y fijo:** sigue ahí al hacer scroll, también en el detalle de un producto al que llegaste desde la categoría. Al tocar una ficha desde el detalle vuelves a la categoría ya filtrada.
+- **Se va al volver al inicio**, con una salida rápida hacia la izquierda. Tampoco aparece en el Laboratorio, que es otra herramienta.
+- Reemplaza los botones de tipo de la barra de filtros, que se ocultan para no repetirlos. Color, orden y tamaño de tarjetas siguen ahí.
+- **En celular y tablet** (menos de 1.000 px) es un botón con la carcasa abajo a la izquierda. Al tocarlo, la cinta sube con todas las fichas y sus nombres, sobre un fondo oscurecido. Al elegir una se cierra; también se cierra con Esc o tocando afuera.
+- En computador se deja un margen lateral para que la cinta no tape productos ni el pie de página.
+
+| Ancho | Altura de la cabecera |
+|---|---|
+| 1.232–1.920 px | 347–366 px |
+| 1.024 px | 374 px |
+| Celular | 431–452 px |
+
+Revisado sin errores ni desbordes en celular, tablet y computador, en claro y oscuro.
+
 ---
 
 ## Cómo se probó
