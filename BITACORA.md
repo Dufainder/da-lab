@@ -20,6 +20,7 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `Da+ Lab.v2.html` | Copia después del rediseño, antes del Laboratorio. |
 | `Da+ Lab.v3.html` | Copia antes de la tiza, el cambio de lienzos y el logo oficial. |
 | `img/ai/` | Fotos de ejemplo hechas con Google Flow (IA): 15 productos con 2 fotos cada uno, portada y categorías. |
+| `img/ai/hero-blanco.webp` | Foto 1 del carrusel: el vestido de `hero-magenta.webp` recoloreado a lino blanco. |
 | `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
 | `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
 | `img/favicon.png` | Ícono de la pestaña. |
@@ -144,6 +145,29 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
   - De 761 a 1180 px: se oculta también la cinta.
   - Celulares: ninguna.
 
+
+### 06:55 — Portada nueva: logo oficial a la derecha, carrusel grande y blanco en vez de magenta
+> "de la pagina de inicio lo que esta en magenta ponlo blanco, y el Da+ Lab principal, que no ocupe todo el espacio lateral solo la mitad en la derecha, y pon el logo original Da+ el carrusel en cruz hazlo mas grande quiero que este llame mas la atencion"
+
+**Distribución de la portada**
+- El "Da+ Lab" grande ya no ocupa todo el ancho: queda en la **mitad derecha**. El "Da+" es ahora la **imagen del logo oficial**, y "Lab" va al lado en la tipografía de la página, a la misma altura que la D. El texto, los botones y los beneficios van debajo, en la misma columna.
+- El **carrusel en cruz** pasa a la izquierda y es mucho más grande: unos 610 px en vez de 500 en una pantalla de 1440 px. Tiene marco blanco, sombra suave y una cruz cian desplazada detrás, como sombra de impresión. El contador "01 / 04" es más grande.
+- En celular todo va en una columna: logo alineado a la derecha, texto, botones y luego el carrusel.
+
+**Magenta → blanco en el inicio**
+- "tu casa.": letras blancas sobre una etiqueta tinta un poco girada. Sin ese fondo, el blanco no se leería sobre el lienzo hielo.
+- "Arma tu conjunto": botón blanco sólido con letras tinta.
+- "Tanda 03 disponible": etiqueta tinta con el punto que late en blanco.
+- Herramientas: el hilo y la aguja, la escuadra, el botón y un alfiler pasaron a blanco. Los números de la cinta métrica quedaron en tinta, porque en blanco no se leen sobre el amarillo.
+- Foto 1 del carrusel: el vestido magenta se pasó a **lino blanco** con un recoloreo por tono (Python, PIL y numpy), cuidando el cabello y las sombras. Nueva foto: `img/ai/hero-blanco.webp`. La original `hero-magenta.webp` se conserva.
+- Íconos de las tarjetas de categoría (Mujer y Hogar) y dibujo de la tarjeta del Laboratorio en la tienda: de magenta a blanco.
+- No se tocaron, porque son parte del catálogo y no de la decoración: el color "Magenta" que se puede elegir en los productos, las fotos de producto en ese color y la página de la categoría Mujer, que conserva su color.
+
+**Herramientas según el ancho**
+- Más de 1400 px: las seis.
+- De 1101 a 1400 px: solo la tijera y el carrete, más pequeños, porque el margen lateral es angosto.
+- Hasta 1100 px: ninguna.
+
 ---
 
 ## Cómo se probó
@@ -155,7 +179,6 @@ Cada cambio se revisó con capturas automáticas de Chrome sin ventana:
 
 ## Pendiente / ideas
 
-- Decidir si el "Da+ Lab" gigante de la portada usa la imagen del logo oficial en lugar del texto.
 - Borrar las fotos de Pexels que ya no se usan si se eliminan las copias v1 y v2.
 - Borrar los zips de Flow (`descarga*.zip`) que quedaron en Descargas: las imágenes ya están en `img/ai/`.
 - Las fotos son de ejemplo: cambiarlas por fotos reales de los productos antes de publicar.

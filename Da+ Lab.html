@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/ai/hero-magenta.webp">
+<link rel="preload" as="image" href="img/ai/hero-blanco.webp">
 <style>
 /* VOICE  tienda de marca: directa, enérgica, fácil de usar
    FLOW   héroe (qué vendemos + comprar) → categorías → historia corta → tienda completa
@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn:hover .ar{transform:translateX(5px)}
 .btn.big{min-height:60px;padding:0 30px;font-size:18px}
 .btn.ghost{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
-.btn.alt{background:var(--magenta);color:#fff}
+.btn.alt{background:#fff;color:var(--tinta);box-shadow:0 14px 30px -16px rgba(11,31,42,.5)}
 .btn.cy{background:var(--cyan);color:var(--tinta)}.btn.cy::before{background:#fff}
 
 /* grano, cursor, revelados */
@@ -137,7 +137,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .h-tool .hl{fill:none;stroke:#7C97A8;stroke-width:2;stroke-linecap:round;opacity:.85}
 .h-tool .hole{fill:var(--cv)}
 .h-tool .pin{fill:none;stroke:#9AA6AE;stroke-width:1.6;stroke-linecap:round}
-.h-tool .tn{font:700 8px var(--mono);fill:#C2006F}
+.h-tool .tn{font:700 8px var(--mono);fill:#1B2B36}
 @keyframes toolIn{from{opacity:0;translate:0 26px;scale:.86}}
 @keyframes toolFloat{to{transform:translateY(-7px) rotate(1.2deg)}}
 @keyframes chalkIn{to{opacity:1}}
@@ -147,37 +147,42 @@ button{font:inherit;color:inherit;cursor:pointer}
 .t-form{right:clamp(14px,1.8vw,40px);top:36%;width:clamp(112px,9.6vw,185px)}
 .t-kit{right:clamp(14px,1.6vw,36px);bottom:3%;width:clamp(104px,8.4vw,156px);rotate:5deg}
 .t-kit2{right:clamp(10px,2vw,44px);top:calc(var(--navh) + 30px);width:clamp(88px,6.8vw,132px);rotate:-10deg}
-@media(max-width:1400px){.t-form,.t-kit2{display:none}.t-tape{top:41%;height:34%}}
-@media(max-width:1180px){.h-tools{opacity:.9}.t-tape{display:none}}
-@media(max-width:760px){.h-tools{display:none}}
+@media(max-width:1400px){.t-form,.t-kit,.t-kit2,.t-tape{display:none}.t-shears{width:130px}.t-spool{width:86px;left:-24px}}   /* margen lateral angosto: solo dos herramientas pequeñas */
+@media(max-width:1100px){.h-tools{display:none}}
 .rm .h-tool,.rm .h-tool *{animation:none!important}.rm .h-tool .lb,.rm .h-tool .dim{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px circle at var(--sx,72%) var(--sy,45%),light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06)),transparent 65%)}
-.h-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);grid-template-areas:"top top" "logo logo" "copy vis";column-gap:clamp(28px,4vw,72px);align-items:end}
+.h-in{position:relative;width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "vis logo" "vis copy";column-gap:clamp(32px,4.4vw,80px);align-items:start}
 .h-top{grid-area:top;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-bottom:clamp(14px,2.4svh,28px)}
-.h-top .live{margin:0}
+.h-top .live{margin:0;background:light-dark(#0B1F2A,#16404D);color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+.h-top .live i{background:#fff;animation-name:pulseW}
+@keyframes pulseW{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}70%,100%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
 .h-top .mono{margin:0;color:var(--mute);animation:fade .9s .3s backwards}
-.h-logo{grid-area:logo;display:flex;align-items:baseline;margin:0 0 clamp(20px,3.6svh,40px) -.045em;font-size:var(--lg,clamp(70px,17vw,250px));font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.82;white-space:nowrap;clip-path:inset(-.4em -.4em 0 -.4em);will-change:transform}
+.h-logo{grid-area:logo;justify-self:end;display:flex;align-items:baseline;margin:0 0 clamp(18px,3.4svh,40px);font-size:var(--lg,clamp(52px,9vw,150px));font-weight:900;font-stretch:125%;letter-spacing:-.045em;line-height:.9;white-space:nowrap;will-change:transform}
+.h-logo .hl-mk{display:block}
+.h-logo .hl-mk img{display:block;height:.746em;width:auto;margin-bottom:-.025em;animation:mkIn 1.2s .15s var(--io) backwards}
+.h-logo .hl-lab{display:flex;margin-left:.16em;clip-path:inset(-.4em -.4em 0 -.4em)}
+@keyframes mkIn{from{opacity:0;transform:translateY(16%) scale(.9) rotate(-5deg)}}
 .h-logo>*,.logo>*{flex:none}
-.h-logo .lc{display:inline-block;animation:wup 1.1s var(--ease) backwards;animation-delay:calc(.12s + var(--i)*70ms)}
-.h-logo b{display:inline-block;margin-left:-.02em;color:var(--cyan);animation:plusIn 1.3s .3s var(--io) backwards;transition:transform .9s var(--ease);cursor:default}
-.h-logo b:hover{transform:rotate(90deg)}
-.h-logo .gap{margin-left:.12em}
+.h-logo .lc{display:inline-block;animation:wup 1.1s var(--ease) backwards;animation-delay:calc(.4s + var(--i)*70ms)}
 @keyframes plusIn{from{transform:scale(0) rotate(-270deg)}}
 .h-copy{will-change:transform}
 .live{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 12px;border-radius:999px;background:var(--bg);box-shadow:0 0 0 1px var(--rule);font-size:13px;font-weight:600;margin:0 0 22px;animation:up .9s .15s var(--ease) backwards}
 .live i{width:9px;height:9px;border-radius:50%;background:var(--magenta);animation:pulse 1.8s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(217,0,126,.5)}70%,100%{box-shadow:0 0 0 10px rgba(217,0,126,0)}}
-.h-copy{grid-area:copy;align-self:center}
+.h-copy{grid-area:copy;align-self:end}
 .h-title{margin:0;font-size:clamp(26px,2.7vw,42px);font-stretch:118%;font-weight:800;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
 .h-title .w>span{animation:wup 1s var(--ease) backwards;animation-delay:calc(.55s + var(--i)*50ms)}
-.h-title .hl{color:var(--magenta)}
+.h-title .hl{display:inline-block;color:#fff;background:light-dark(#0B1F2A,#16404D);padding:.04em .22em .12em;margin-left:.04em;border-radius:.16em;rotate:-2deg;box-shadow:0 14px 26px -14px rgba(11,31,42,.6)}
 .h-sub{font-size:clamp(16px,1.25vw,19px);color:var(--mute);max-width:44ch;margin:14px 0 26px;animation:up .9s .7s var(--ease) backwards}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;animation:up .9s .8s var(--ease) backwards}
 .perks{display:flex;flex-wrap:wrap;gap:10px 22px;list-style:none;padding:0;margin:24px 0 0;font-size:14px;font-weight:600;animation:up .9s .9s var(--ease) backwards}
 .perks li{display:flex;align-items:center;gap:8px}
 .perks li::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:var(--tinta);font-weight:900;font-size:15px;line-height:1}
-.h-vis{grid-area:vis;position:relative;justify-self:end;width:min(100%,500px,max(300px,calc(100svh - var(--navh) - var(--lg,200px)*.82 - 150px)));aspect-ratio:1}
-.px-wrap{position:absolute;inset:0;display:block;will-change:transform;animation:pxIn 1.4s .15s var(--io) backwards}
+.h-vis{grid-area:vis;position:relative;justify-self:start;align-self:center;width:min(100%,820px,max(320px,calc(100svh - var(--navh) - 150px)));aspect-ratio:1;--xf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2.2 -2.2 104.4 104.4'%3E%3Crect x='28.8' y='-2.2' width='42.4' height='104.4' rx='8'/%3E%3Crect x='-2.2' y='28.8' width='104.4' height='42.4' rx='8'/%3E%3C/svg%3E")}
+.h-vis::before{content:"";position:absolute;inset:-2.2%;background:var(--cyan);-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat;translate:4.5% 4.5%;animation:xIn 1.2s .5s var(--io) backwards}
+@keyframes xIn{from{opacity:0;translate:0 0}}
+.px-wrap{position:absolute;inset:0;display:block;will-change:transform;animation:pxIn 1.4s .15s var(--io) backwards;filter:drop-shadow(0 30px 34px light-dark(rgba(11,31,42,.28),rgba(0,0,0,.55)))}
+.px-wrap::before{content:"";position:absolute;inset:-2.2%;background:#fff;-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat}
 @keyframes pxIn{from{transform:scale(.2) rotate(-180deg);opacity:0}}
 .px{position:absolute;inset:0;background:var(--panel);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='31' y='0' width='38' height='100' rx='6'/%3E%3Crect x='0' y='31' width='100' height='38' rx='6'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='31' y='0' width='38' height='100' rx='6'/%3E%3Crect x='0' y='31' width='100' height='38' rx='6'/%3E%3C/svg%3E") center/100% 100% no-repeat;transition:transform 1.2s var(--io)}
 .px-in{position:absolute;inset:-8%;transition:transform 1.2s var(--io)}
@@ -193,7 +198,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sp-tx b a{text-decoration:none}
 .sp-tx span{font-weight:600;color:var(--mute)}
 .sl-num{position:absolute;right:2%;top:5%;z-index:3;display:grid;gap:8px;justify-items:end;animation:fade .8s 1.2s backwards}
-.sl-num .mono{font-size:13px;font-weight:600}
+.sl-num .mono{font-size:15px;font-weight:700}
 .sl-bar{display:block;width:96px;height:3px;border-radius:2px;background:var(--rule);overflow:hidden}
 .sl-bar i{display:block;height:100%;background:var(--ink);transform-origin:0 50%;animation:slbar 4.8s linear forwards}
 @keyframes slbar{from{transform:scaleX(0)}}
@@ -202,7 +207,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sl-ctl button{width:46px;height:46px;border-radius:50%;border:0;background:var(--bg);box-shadow:0 0 0 1px var(--rule);display:grid;place-items:center;transition:background .25s,color .25s,translate .4s var(--ease)}
 .sl-ctl button:hover{background:var(--ink);color:var(--bg)}
 html:not(.ready) .hero *{animation-play-state:paused!important}
-@media(max-width:900px){.h-in{grid-template-columns:1fr;grid-template-areas:"top" "logo" "copy" "vis"}.h-vis{justify-self:center;width:min(100%,520px);margin-top:28px}.h-top .mono{display:none}}
+@media(max-width:900px){.h-in{grid-template-columns:1fr;grid-template-rows:none;grid-template-areas:"top" "logo" "copy" "vis"}.h-vis{justify-self:center;width:min(94%,540px);margin-top:36px}.h-top .mono{display:none}}
 @media(max-width:560px){.ctas .btn{flex:1 1 100%}.perks{gap:10px 16px;font-size:13px}.hero{padding-top:calc(var(--navh) + 18px)}}
 .h-vis{container:hv/inline-size}
 @container hv (max-width:460px){.spot{grid-template-columns:52px minmax(0,1fr) auto;width:min(300px,84%);padding:8px;bottom:-1%}.sp-im{width:52px}.sp-tx b{font-size:15px}.sp-tx small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sl-ctl{bottom:auto;top:30%;right:-1%;flex-direction:column}.sl-ctl button{width:40px;height:40px}.sl-num{top:2%}}
@@ -685,7 +690,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
   <div class="h-tools" id="hTools" aria-hidden="true"></div>
   <div class="wrap h-in">
     <div class="h-top"><p class="live"><i aria-hidden="true"></i>Tanda 03 disponible · pocas unidades</p><p class="mono">Medellín, Colombia — Ed. 01</p></div>
-    <h1 class="h-logo" id="ht" aria-label="Da+ Lab"><span class="lc" style="--i:0" aria-hidden="true">D</span><span class="lc" style="--i:1" aria-hidden="true">a</span><b id="hPlus" aria-hidden="true">+</b><span class="lc gap" style="--i:3" aria-hidden="true">L</span><span class="lc" style="--i:4" aria-hidden="true">a</span><span class="lc" style="--i:5" aria-hidden="true">b</span></h1>
+    <h1 class="h-logo" id="ht" aria-label="Da+ Lab"><picture class="hl-mk"><source srcset="img/logo-da-blanco.png" media="(prefers-color-scheme: dark)"><img src="img/logo-da.png" alt="" width="433" height="240"></picture><span class="hl-lab" aria-hidden="true"><span class="lc" style="--i:0">L</span><span class="lc" style="--i:1">a</span><span class="lc" style="--i:2">b</span></span></h1>
     <div class="h-copy" id="hCopy">
       <p class="h-title" id="hTitle">Ropa para ti y cosas para <span class="hl">tu casa.</span></p>
       <p class="h-sub">Diseño propio, hecho en Medellín y en tandas cortas. Elige, combina y recíbelo en tu casa.</p>
@@ -885,9 +890,9 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4'};
 const ROPA = ['XS','S','M','L','XL'];
 const CAT = {
-  mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones y faldas para el día a día.', hero:['vestido','Magenta'], im:'ai/cat-mujer'},
+  mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones y faldas para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
   hombre: {n:'Ropa hombre', h:'ropa-hombre', tag:'Diario · Trabajo · Fin de semana', code:'H-02', d:'Camisas, camisetas, pantalones y básicos que aguantan el día entero.', hero:['camisa','Cian'], im:'ai/cat-hombre'},
-  hogar: {n:'Hogar', h:'hogar', tag:'Sala · Cocina · Baño', code:'C-03', d:'Mantas, cojines, tazas y toallas para que tu casa también sea Da+.', hero:['cojin','Magenta'], im:'ai/cat-hogar'}
+  hogar: {n:'Hogar', h:'hogar', tag:'Sala · Cocina · Baño', code:'C-03', d:'Mantas, cojines, tazas y toallas para que tu casa también sea Da+.', hero:['cojin','Hielo'], im:'ai/cat-hogar'}
 };
 const P = [
   {id:'vestido-lino', n:'Vestido Lino', cat:'mujer', t:'vestido', p:219000, c:['Arena','Hielo','Magenta'], tag:'Nuevo', d:'Lino lavado, botones en la espalda y lazo en la cintura. Fresco de día, elegante de noche.'},
@@ -983,13 +988,13 @@ function card(p, i = 0, shown) {
 }
 const promo = (shown) => `<article class="promo${shown ? ' in' : ''}" data-rv style="--i:2">
   <p class="mono">Laboratorio</p>
-  <div class="promo-art">${art('blusa', 'Magenta')}${art('falda', 'Hielo')}</div>
+  <div class="promo-art">${art('blusa', 'Hielo')}${art('falda', 'Hielo')}</div>
   <div><h3>Arma tu conjunto</h3><p style="margin-top:10px">Combina arriba y abajo, mira cómo te queda en el probador y llévate las dos en un clic.</p></div>
   <a class="btn cy mag" href="#laboratorio"><span>Entrar al laboratorio</span><span class="ar" aria-hidden="true">→</span></a>
 </article>`;
 
 /* ---------- héroe: el + muestra los productos ---------- */
-const SL = [['vestido-lino', 'img/ai/hero-magenta.webp'], ['camisa-lino', 'img/ai/camisa-lino.webp'], ['blusa-aire', 'img/ai/blusa-aire.webp'], ['manta-pausa', 'img/ai/manta-pausa.webp']];
+const SL = [['vestido-lino', 'img/ai/hero-blanco.webp'], ['camisa-lino', 'img/ai/camisa-lino.webp'], ['blusa-aire', 'img/ai/blusa-aire.webp'], ['manta-pausa', 'img/ai/manta-pausa.webp']];
 const hVis = $('#hVis'), px = $('#px'), pxIn = $('#pxIn'), pxWrap = $('#pxWrap'), spot = $('#spot');
 pxIn.innerHTML = SL.map(([id, src], i) => `<img src="${src}" alt=""${i ? ' loading="lazy"' : ''}${i ? '' : ' class="on"'}>`).join('');
 $('#heroBadge').innerHTML = badge('HECHO EN MEDELLÍN + ED. 01 + TANDA CORTA + ', 'b1');
@@ -1038,14 +1043,14 @@ spot.innerHTML = spotHTML(byId[SL[0][0]]);
     ${rg('tkBrass', [[0, '#FFF3C4'], [.45, '#E4B440'], [1, '#93650F']])}
     ${lg('tkWood', H, [[0, '#9C6A37'], [.35, '#EBC48C'], [.7, '#C8935A'], [1, '#86552A']])}
     ${rg('tkWoodTop', [[0, '#F8E2BC'], [1, '#D9A86A']], 'cx=".45" cy=".4" r=".7"')}
-    ${lg('tkThread', H, [[0, '#6E003F'], [.28, '#D9007E'], [.42, '#FF6FB9'], [.58, '#D9007E'], [1, '#62003A']])}
-    <pattern id="tkWind" width="9" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><path d="M0 1H9" stroke="#fff" stroke-opacity=".24"/><path d="M0 3H9" stroke="#3A0022" stroke-opacity=".2" stroke-width=".8"/></pattern>
+    ${lg('tkThread', H, [[0, '#8C9DA8'], [.26, '#E4EAEE'], [.42, '#FFFFFF'], [.6, '#E7ECEF'], [1, '#7F909B']])}
+    <pattern id="tkWind" width="9" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><path d="M0 1H9" stroke="#fff" stroke-opacity=".24"/><path d="M0 3H9" stroke="#4E606C" stroke-opacity=".22" stroke-width=".8"/></pattern>
     ${rg('tkForm', [[0, '#9BEAF5'], [.42, '#1DB8D2'], [1, '#075B71']], 'cx=".36" cy=".28" r=".85"')}
-    ${rg('tkBtn', [[0, '#FF94CC'], [.45, '#D9007E'], [1, '#76003F']])}
-    ${rg('tkBtnIn', [[0, '#F23A9E'], [1, '#9C005A']], 'cx=".62" cy=".66" r=".8"')}
+    ${rg('tkBtn', [[0, '#FFFFFF'], [.5, '#EEF2F4'], [1, '#AEBCC5']])}
+    ${rg('tkBtnIn', [[0, '#FBFCFD'], [1, '#C6D1D8']], 'cx=".62" cy=".66" r=".8"')}
     ${lg('tkChalk', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#B4F0F8'], [.55, '#4CC6DC'], [1, '#138FA8']])}
-    ${lg('tkRuler', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#FF62B3'], [.5, '#D9007E'], [1, '#9E005C']])}
-    ${rg('tkPinA', [[0, '#FFD3EA'], [.35, '#FF3FA0'], [1, '#850050']])}
+    ${lg('tkRuler', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#FFFFFF'], [.55, '#EEF3F5'], [1, '#C3CFD6']])}
+    ${rg('tkPinA', [[0, '#FFFFFF'], [.4, '#E9EEF1'], [1, '#8FA0AB']])}
     ${rg('tkPinB', [[0, '#B5C8D4'], [.35, '#2C465A'], [1, '#0A1620']])}
     ${rg('tkPinC', [[0, '#FFF7D8'], [.35, '#F4C93E'], [1, '#9C710C']])}
   </defs></svg>`;
@@ -1066,9 +1071,9 @@ spot.innerHTML = spotHTML(byId[SL[0][0]]);
       <path d="M32 46V176c0 5 18.8 9 42 9s42-4 42-9V46Z" fill="url(#tkThread)"/><path d="M32 46V176c0 5 18.8 9 42 9s42-4 42-9V46Z" fill="url(#tkWind)"/>
       <path d="M22 34v10c0 7.2 23.3 13 52 13s52-5.8 52-13V34Z" fill="url(#tkWood)"/><ellipse cx="74" cy="34" rx="52" ry="13" fill="url(#tkWoodTop)"/>
       <ellipse cx="74" cy="34" rx="36" ry="9" fill="none" stroke="#C08A4E" stroke-opacity=".45"/><ellipse cx="74" cy="34" rx="22" ry="5.5" fill="none" stroke="#C08A4E" stroke-opacity=".35"/><ellipse cx="74" cy="34" rx="9" ry="2.8" fill="#5A3A1E"/>
-      <path d="M116 120C146 126 158 96 148 66S142 28 154 21" fill="none" stroke="#D9007E" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M116 120C146 126 158 96 148 66S142 28 154 21" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
       <path d="M150 10C150 5 158 5 158 10L161 150L156 172L152 150Z" fill="url(#tkSteelH)" stroke="#7D8A94" stroke-width=".8"/><ellipse class="hole" cx="154.5" cy="19" rx="1.6" ry="5"/>
-      <path d="M155 15C163 26 168 40 163 54" fill="none" stroke="#D9007E" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M155 15C163 26 168 40 163 54" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
       <path class="dim" d="M22 222H126M22 217v10M126 217v10"/>${LB(74, 216, 'HILO 40/2', MID)}`],
     ['t-form', '0 0 172 338', `<rect x="82" y="176" width="6" height="110" rx="2" fill="url(#tkBrassH)"/><rect x="78" y="208" width="14" height="11" rx="3" fill="url(#tkBrass)"/>
       <path d="M85 286L48 308M85 286L122 308M85 286V312" fill="none" stroke-width="4.5" stroke-linecap="round" style="stroke:var(--tk-ink)"/>
@@ -1088,12 +1093,12 @@ spot.innerHTML = spotHTML(byId[SL[0][0]]);
     ['t-kit', '0 0 160 204', `<circle cx="52" cy="48" r="27" fill="url(#tkBtn)"/><circle cx="52" cy="48" r="20" fill="url(#tkBtnIn)"/>
       <path d="M33 37A22 22 0 0 1 60 27" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
       <circle class="hole" cx="45" cy="41" r="3.2"/><circle class="hole" cx="59" cy="41" r="3.2"/><circle class="hole" cx="45" cy="55" r="3.2"/><circle class="hole" cx="59" cy="55" r="3.2"/>
-      <path d="M45 41L59 55M59 41L45 55" stroke="#F7E09A" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M45 41L59 55M59 41L45 55" stroke="#1B2B36" stroke-width="2.4" stroke-linecap="round"/>
       <path class="dim" d="M25 88H79M25 83v10M79 83v10"/>${LB(52, 102, 'Ø 2,6 CM', MID)}
       <path d="M28 186Q22 184 26 179L68 134Q73 129 76 135L99 182Q101 188 95 188H31Z" fill="url(#tkChalk)"/><path d="M33 179L69 141" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
       <path class="pin" d="M109 120L156 106M118 152L158 156"/><circle cx="104" cy="122" r="6" fill="url(#tkPinB)"/><circle cx="112" cy="152" r="6" fill="url(#tkPinC)"/>`],
-    ['t-kit2', '0 0 120 120', `<path d="M14 106V14H106V34H34V106Z" fill="url(#tkRuler)" stroke="#8A0050" stroke-width=".8" stroke-linejoin="round"/>
-      <path d="M16.5 104V16.5H104" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="${rt}" stroke="#fff" stroke-width="1.4"/>
+    ['t-kit2', '0 0 120 120', `<path d="M14 106V14H106V34H34V106Z" fill="url(#tkRuler)" stroke="#9AAAB4" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M16.5 104V16.5H104" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="${rt}" stroke="#1B2B36" stroke-width="1.4"/>
       <circle class="hole" cx="24" cy="24" r="4"/>${LB(68, 58, 'ESCUADRA', MID)}`]
   ];
   $('#hTools').innerHTML = DEF + T.map(([c, vb, body], i) => `<svg class="h-tool ${c}" viewBox="${vb}" style="--i:${i}"><g class="tk-f">${body}</g></svg>`).join('');
@@ -1484,7 +1489,7 @@ function route() {
 }
 
 /* ---------- escenas con scroll ---------- */
-const hero = $('#hero'), hCopy = $('#hCopy'), hLogo = $('#ht'), hPlus = $('#hPlus'), story = $('#story'), stBg = $('#stBg'), stImg = $('#stImg'), prog = $('#prog');
+const hero = $('#hero'), hCopy = $('#hCopy'), hLogo = $('#ht'), story = $('#story'), stBg = $('#stBg'), stImg = $('#stImg'), prog = $('#prog');
 const pm = {x: 0, y: 0, tx: 0, ty: 0};
 function plusPoly(cx, cy, s, deg) {
   const t = s * .16, h = s * .5, a = deg * Math.PI / 180, co = Math.cos(a), si = Math.sin(a);
@@ -1503,7 +1508,7 @@ function tick() {
     const k = clamp(-hr.top / hr.height), wide = innerWidth > 900;
     pxWrap.style.transform = wide ? `translate3d(${pm.x * -16}px,${k * 140 + pm.y * -12}px,0) rotate(${k * 30 + pm.x * 5}deg) scale(${1 - k * .2})` : `translate3d(0,${k * 40}px,0)`;
     hCopy.style.transform = wide ? `translate3d(0,${k * -70}px,0)` : ''; hCopy.style.opacity = wide ? 1 - k * 1.1 : '';
-    hLogo.style.transform = `translate3d(0,${k * -60}px,0)`; hPlus.style.rotate = `${k * 270}deg`;
+    hLogo.style.transform = `translate3d(0,${k * -60}px,0)`;
   }
   /* historia: el + se abre sobre Medellín mientras la sección entra */
   const sr = story.getBoundingClientRect();
@@ -1564,11 +1569,12 @@ function loop(t) {
   if (FINE) { cp.x = lerp(cp.x, cp.tx, .22); cp.y = lerp(cp.y, cp.ty, .22); cur.style.transform = `translate3d(${cp.x}px,${cp.y}px,0)`; }
   requestAnimationFrame(loop);
 }
-function fitLogo() {
-  const el = hLogo, kids = el.children, a = kids[0], b = kids[kids.length - 1];
+function fitLogo() {   // el logo ocupa la columna derecha (en móvil, unas tres cuartas partes del ancho)
+  const el = hLogo, a = el.firstElementChild, b = el.lastElementChild, wide = innerWidth > 900;
   el.style.fontSize = '100px';
-  const w = b.offsetLeft + b.offsetWidth - a.offsetLeft, avail = el.parentElement.clientWidth - parseFloat(getComputedStyle(el.parentElement).paddingLeft) * 2;
-  const size = Math.max(56, Math.min(100 * avail * .985 / (w + 4), (innerHeight - navH()) * (innerWidth > 900 ? .34 : .3), 320));
+  const w = b.offsetLeft + b.offsetWidth - a.offsetLeft, cols = getComputedStyle(el.parentElement).gridTemplateColumns.split(' ').map(parseFloat);
+  const avail = cols[cols.length - 1] * (wide ? 1 : .76);
+  const size = Math.max(44, Math.min(100 * avail * .99 / (w + 2), (innerHeight - navH()) * (wide ? .21 : .16), 220));
   el.style.fontSize = '';
   hero.style.setProperty('--lg', size.toFixed(1) + 'px');
 }
@@ -1666,7 +1672,7 @@ document.fonts && document.fonts.ready.then(() => { tk.w = 0; dirty = true; fitL
   const num = $('#ldNum'), t0 = performance.now(), MIN = 900;
   const wait = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
   let loaded = false;
-  Promise.race([Promise.all([wait('img/ai/hero-magenta.webp'), wait(img(byId['vestido-lino'])), document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 3000))]).then(() => loaded = true);
+  Promise.race([Promise.all([wait('img/ai/hero-blanco.webp'), wait(img(byId['vestido-lino'])), document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 3000))]).then(() => loaded = true);
   const step = now => {
     const k = clamp((now - t0) / MIN);
     num.textContent = Math.round((loaded ? 1 : .92) * (1 - (1 - k) ** 3) * 100);
