@@ -204,6 +204,13 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
   - prensatela y una tela cian con pespunte blanco;
   - la anotación en tiza "MÁQUINA PLANA · 1 AGUJA".
 
+### 07:29 — Ojo para ver la prenda en la tarjeta del carrusel
+> "en la minicard que muestra el precio en el inicio, en vez del + que agrega al carrito, pon un ícono de ojo, que significa ver el producto, que redirija a la página en el detalle de ese producto"
+
+- El botón **+** de la tarjeta del carrusel (agregar al carrito) se cambió por un **ojo**. Es un enlace al detalle de la prenda que se está mostrando: por ejemplo, `#producto-vestido-lino`.
+- Al pasar el mouse, el ojo crece un poco en vez de girar como el +.
+- Se probó haciendo clic: abre la página de detalle de "Vestido Lino". También se revisó en celular.
+
 ---
 
 ## Cómo se probó
