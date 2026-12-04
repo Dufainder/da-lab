@@ -241,7 +241,16 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
   - En oscuro es un blanco azulado con 30 % de opacidad, más transparente que antes.
   - Tiene su propio color (`--grid`). Las anotaciones en tiza de las herramientas y el marco del lienzo siguen en gris para que se lean.
   - La transparencia del modo oscuro va dentro del color, así también respeta el botón de tema claro/oscuro.
-- **Etiqueta "Tanda 03 disponible · pocas unidades":** ahora es del **cian oscuro de la sombra de la cruz** (`#059AB2`, medido sobre la sombra tal como se ve). El texto y el punto que late siguen en blanco, con el texto un poco más grueso. Es igual en claro y en oscuro.
+- **Etiqueta "Tanda 03 disponible · pocas unidades":** *(malentendido, se revirtió en la entrada siguiente)* se pasó al **cian oscuro de la sombra de la cruz** (`#059AB2`, medido sobre la sombra tal como se ve). El texto y el punto que late siguen en blanco, con el texto un poco más grueso. Es igual en claro y en oscuro.
+
+### 07:39 — El cian va en el contador del carrusel
+> "perdón, quise decir superior derecha, el '01/04' etc., este es el indicativo del carrusel; lo otro déjalo como estaba"
+
+- La etiqueta "Tanda 03 disponible" volvió a su color de antes: azul tinta en claro y verde azulado oscuro en oscuro.
+- El **contador "01 / 04"** de la esquina superior derecha de la cruz ahora va en el **cian oscuro de la sombra de la cruz** (`#059AB2`).
+  - La barrita que avanza también es de ese cian.
+  - El fondo de la barrita es el mismo cian, transparente.
+  - Es igual en claro y en oscuro.
 
 ---
 
