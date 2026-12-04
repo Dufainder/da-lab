@@ -258,6 +258,34 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
 - La etiqueta "Tanda 03 disponible · pocas unidades" vuelve al **cian oscuro de la sombra de la cruz** (`#059AB2`), con texto blanco un poco más grueso. Es igual en claro y en oscuro.
 - El contador "01 / 04" también sigue en ese cian. Ahora los dos indicadores del carrusel combinan.
 
+### 08:02 — Revisión completa antes de publicar (GitHub + Vercel)
+> "vamos a guardar, hacer commit, hacer un repositorio en GitHub y quiero esta página gratis en la web, usa Vercel"
+> "pero asegúrate de todo, que no haya bugs, responsive, que se vea bien en dispositivos móviles y demás"
+
+**Revisión.** La página se sirvió por HTTP, como en la web, y se probó en 360, 390, 768, 1024, 1366 y 1920 px. Se revisaron portada, categorías, detalle de producto, laboratorio, Hogar y pie de página, en claro, oscuro y con movimiento reducido.
+- Sin errores de JavaScript, sin imágenes rotas (404) y sin scroll horizontal en ningún tamaño.
+- Flujos probados con clics reales:
+  - carrusel (siguiente y pausa);
+  - agregar desde la tienda y desde el detalle (guarda la talla y el color elegidos);
+  - carrito (total, quitar y guardado entre visitas);
+  - buscador (con y sin resultados);
+  - ojo → detalle;
+  - laboratorio (Sorpréndeme, guardar, agregar conjunto y vista de fotos);
+  - filtros por tipo y color, y limpiar filtros.
+
+**Bug encontrado y corregido: barra de filtros de las categorías.**
+- La barra intentaba ir en una sola línea, pero no cabía: Ropa mujer necesita ~1.295 px y Ropa hombre ~1.490 px, y el contenedor mide ~1.180 px.
+- Por eso, en cualquier computador quedaban **filtros escondidos** (en Ropa mujer no se veía "Buzos"; en Ropa hombre, "Bermudas", "Buzos" y "Ropa interior"). Con mouse no había forma cómoda de deslizar esa fila.
+- Ahora, desde 821 px, la barra tiene dos filas fijas:
+  - arriba, todos los tipos (si no caben, pasan a otra línea);
+  - abajo, el color a la izquierda y cantidad, orden y tamaño de tarjetas a la derecha.
+- En celular sigue siendo una fila que se desliza con el dedo.
+
+**Para publicar.**
+- `<head>`: descripción y etiquetas para compartir (título y descripción al pegar el enlace en WhatsApp o redes) y color de barra del navegador en claro y oscuro.
+- `vercel.json`: la dirección raíz `/` abre `Da+ Lab.html` sin cambiarle el nombre al archivo. Las imágenes quedan en caché una semana.
+- `.vercelignore`: a la web solo sube la página y sus imágenes. Las versiones anteriores (`original`, `v1`–`v3`) y esta bitácora quedan solo en el repositorio.
+
 ---
 
 ## Cómo se probó
