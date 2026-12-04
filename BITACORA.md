@@ -252,6 +252,12 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
   - El fondo de la barrita es el mismo cian, transparente.
   - Es igual en claro y en oscuro.
 
+### 07:40 — La etiqueta "Tanda 03" vuelve al cian
+> "sabes, pensándolo bien, queda mejor la etiqueta con ese color cian oscuro 'Tanda 03 disponible'"
+
+- La etiqueta "Tanda 03 disponible · pocas unidades" vuelve al **cian oscuro de la sombra de la cruz** (`#059AB2`), con texto blanco un poco más grueso. Es igual en claro y en oscuro.
+- El contador "01 / 04" también sigue en ese cian. Ahora los dos indicadores del carrusel combinan.
+
 ---
 
 ## Cómo se probó
