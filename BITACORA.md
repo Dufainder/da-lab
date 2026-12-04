@@ -179,12 +179,30 @@ Las herramientas de los lados de la portada dejaron de ser trazos de tiza: ahora
   - abajo a la izquierda, la tarjeta de la prenda;
   - abajo a la derecha, los botones del carrusel.
 - La **tarjeta de precio** ahora es compacta y vertical: referencia, nombre, precio y botón +. Su tamaño sigue al del carrusel para caber siempre en su esquina.
-- Al **cambiar de foto**, la cruz ya no gira 90°: al girar barría las esquinas. Ahora late suave.
+- Al **cambiar de foto**, la cruz dejó de girar y latía suave. Se revirtió en la entrada siguiente.
 - El **mouse** mueve la cruz menos. Bajo 1000 px de ancho no la mueve.
 - Al **bajar** con el scroll la cruz gira y se aleja. Lo de las esquinas se desvanece antes de que ella llegue.
 - Se verificó **midiendo** la distancia entre cada pieza y la cruz en 1920, 1440, 1366, 1280, 1024 y 920 px: siempre hay espacio libre, de 8 a 51 px.
 - En **celular**, la tarjeta y los botones van debajo de la cruz.
 - El sello que giraba se reemplazó por el **sticker "De ti, da todo"** del cliente (`img/sticker-da.svg`). Va dentro de la página para que use su tipografía, Montserrat, que se carga desde Google Fonts igual que las otras. Gira despacio, una vuelta cada 24 s; la sombra queda quieta. Con "reducir movimiento" no gira.
+
+### 07:25 — Vuelve el giro de la cruz y llega la máquina plana
+> "me gusta la transición que tenía antes el carrusel que giraba la cruz cuando cambiaba"
+> "no quiero la transición donde disminuye su tamaño y luego vuelve al tamaño original, solo el giro está bien"
+> "el SVG último, inferior a la derecha, que son las agujas, quiero que lo cambies por un SVG de una máquina plana de coser"
+
+- **Giro al cambiar de foto:** la cruz vuelve a girar 90°, como antes, pero sin achicarse.
+  - Ahora gira completa: foto, marco blanco y sombra cian. La foto se contragira para quedar derecha.
+  - Mientras gira, la cruz pasa **por delante** de lo que está en las esquinas (sticker, tarjeta, contador y botones). Así nada la tapa en ningún momento.
+  - Durante el giro, la cruz deja pasar los clics a los botones que quedan debajo.
+  - Al terminar, todo vuelve a quedar libre en sus esquinas.
+  - Se verificó deteniendo el giro a la mitad (45°).
+- **Máquina plana de coser:** reemplaza el botón, la tiza y los alfileres de la esquina inferior derecha. Es una máquina industrial recta de una aguja, sobre mesa de madera. Tiene:
+  - cuerpo blanco perla con franja cian y el "Da+" en el brazo;
+  - volante oscuro y regulador de puntada;
+  - cono de hilo cian con el hilo blanco pasando por el tensor hasta la aguja;
+  - prensatela y una tela cian con pespunte blanco;
+  - la anotación en tiza "MÁQUINA PLANA · 1 AGUJA".
 
 ---
 

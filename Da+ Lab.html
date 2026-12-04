@@ -145,9 +145,9 @@ button{font:inherit;color:inherit;cursor:pointer}
 .t-tape{left:clamp(4px,1vw,28px);top:29%;height:43%;width:auto;rotate:3deg}
 .t-spool{left:-16px;bottom:3%;width:clamp(104px,8.8vw,165px);rotate:-7deg}
 .t-form{right:clamp(14px,1.8vw,40px);top:36%;width:clamp(112px,9.6vw,185px)}
-.t-kit{right:clamp(14px,1.6vw,36px);bottom:3%;width:clamp(104px,8.4vw,156px);rotate:5deg}
+.t-maq{right:clamp(10px,1.4vw,32px);bottom:2.5%;width:clamp(150px,11.2vw,215px);rotate:-2deg}
 .t-kit2{right:clamp(10px,2vw,44px);top:calc(var(--navh) + 30px);width:clamp(88px,6.8vw,132px);rotate:-10deg}
-@media(max-width:1400px){.t-form,.t-kit,.t-kit2,.t-tape{display:none}.t-shears{width:130px}.t-spool{width:86px;left:-24px}}   /* margen lateral angosto: solo dos herramientas pequeñas */
+@media(max-width:1400px){.t-form,.t-maq,.t-kit2,.t-tape{display:none}.t-shears{width:130px}.t-spool{width:86px;left:-24px}}   /* margen lateral angosto: solo dos herramientas pequeñas */
 @media(max-width:1100px){.h-tools{display:none}}
 .rm .h-tool,.rm .h-tool *{animation:none!important}.rm .h-tool .lb,.rm .h-tool .dim{opacity:1}
 .hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px circle at var(--sx,72%) var(--sy,45%),light-dark(rgba(255,255,255,.5),rgba(255,255,255,.06)),transparent 65%)}
@@ -180,7 +180,10 @@ button{font:inherit;color:inherit;cursor:pointer}
 .perks li::before{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--cyan);color:var(--tinta);font-weight:900;font-size:15px;line-height:1}
 .h-vis{grid-area:vis;position:relative;justify-self:start;align-self:center;width:min(100%,820px,max(320px,calc(100svh - var(--navh) - 150px)));aspect-ratio:1;--xf:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-2.2 -2.2 104.4 104.4'%3E%3Crect x='28.8' y='-2.2' width='42.4' height='104.4' rx='8'/%3E%3Crect x='-2.2' y='28.8' width='104.4' height='42.4' rx='8'/%3E%3C/svg%3E")}
 /* la cruz ocupa el centro del cuadrado; todo lo demás vive en las cuatro esquinas libres (o debajo, en móvil) */
-.h-vis{--k:0}
+.h-vis{--k:0;--turn:0deg}
+/* giro de la cruz al cambiar de foto: gira toda la cruz (foto, marco y sombra); la foto se contragira para quedar derecha */
+.px,.px-wrap::before,.h-stage::before{rotate:var(--turn)}.px-in{rotate:calc(var(--turn) * -1)}
+.h-vis.turning .px-wrap{z-index:6;pointer-events:none}.h-vis.turning .h-stage::before{z-index:5}
 .h-stage{position:absolute;inset:0}
 .h-stage::before{content:"";position:absolute;inset:-2.2%;background:var(--cyan);-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat;translate:4.5% 4.5%;animation:xIn 1.2s .5s var(--io) backwards}
 @keyframes xIn{from{opacity:0;translate:0 0}}
@@ -1003,9 +1006,21 @@ const promo = (shown) => `<article class="promo${shown ? ' in' : ''}" data-rv st
 
 /* ---------- héroe: el + muestra los productos ---------- */
 const SL = [['vestido-lino', 'img/ai/hero-blanco.webp'], ['camisa-lino', 'img/ai/camisa-lino.webp'], ['blusa-aire', 'img/ai/blusa-aire.webp'], ['manta-pausa', 'img/ai/manta-pausa.webp']];
-const hVis = $('#hVis'), px = $('#px'), pxIn = $('#pxIn'), pxWrap = $('#pxWrap'), spot = $('#spot');
+const hVis = $('#hVis'), px = $('#px'), pxIn = $('#pxIn'), pxWrap = $('#pxWrap'), spot = $('#spot'), hStage = $('.h-stage');
 pxIn.innerHTML = SL.map(([id, src], i) => `<img src="${src}" alt=""${i ? ' loading="lazy"' : ''}${i ? '' : ' class="on"'}>`).join('');
-let sl = 0, turn = 0, slUser = false, slHover = false, heroSeen = true;
+let sl = 0, turn = 0, slUser = false, slHover = false, heroSeen = true, spins = [];
+function spinCross(to) {   // la cruz gira 90°; mientras gira pasa por delante de lo que está en las esquinas, así nada la tapa
+  if (RM) return;
+  const r0 = parseFloat(getComputedStyle(px).rotate), from = isNaN(r0) ? to - 90 : r0;
+  spins.forEach(a => a.cancel());
+  hVis.style.setProperty('--turn', to + 'deg');
+  const o = {duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)'};
+  const kf = [{rotate: from + 'deg'}, {rotate: to + 'deg'}];
+  spins = [px.animate(kf, o), pxWrap.animate(kf, {...o, pseudoElement: '::before'}), hStage.animate(kf, {...o, pseudoElement: '::before'}),
+    pxIn.animate([{rotate: -from + 'deg'}, {rotate: -to + 'deg'}], o)];
+  hVis.classList.add('turning');
+  const mine = spins[0]; mine.finished.then(() => { if (spins[0] === mine) hVis.classList.remove('turning'); }, () => {});
+}
 function spotHTML(p) {
   return `<a class="sp-im" href="#producto-${p.id}" tabindex="-1" aria-hidden="true"><img src="${img(p)}" alt=""></a>
     <div class="sp-tx"><small class="mono">${CAT[p.cat].n} · ${ref(p)}</small><b><a href="#producto-${p.id}">${esc(p.n)}</a></b></div><span class="sp-pr">${fmt(p.p)}</span>
@@ -1015,7 +1030,7 @@ function showSlide(i, dir = 1) {
   sl = (i + SL.length) % SL.length; turn += dir;
   const p = byId[SL[sl][0]];
   $$('img', pxIn).forEach((im, j) => im.classList.toggle('on', j === sl));
-  if (!RM) px.animate([{scale: 1}, {scale: .955}, {scale: 1}], {duration: 900, easing: 'cubic-bezier(.4,0,.2,1)'});
+  spinCross(turn * 90);
   pxWrap.href = '#producto-' + p.id; pxWrap.setAttribute('aria-label', 'Ver ' + p.n);
   spot.innerHTML = spotHTML(p);
   if (!RM) spot.animate([{opacity: 0, transform: 'translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)'});
@@ -1053,9 +1068,8 @@ spot.innerHTML = spotHTML(byId[SL[0][0]]);
     ${lg('tkThread', H, [[0, '#8C9DA8'], [.26, '#E4EAEE'], [.42, '#FFFFFF'], [.6, '#E7ECEF'], [1, '#7F909B']])}
     <pattern id="tkWind" width="9" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-7)"><path d="M0 1H9" stroke="#fff" stroke-opacity=".24"/><path d="M0 3H9" stroke="#4E606C" stroke-opacity=".22" stroke-width=".8"/></pattern>
     ${rg('tkForm', [[0, '#9BEAF5'], [.42, '#1DB8D2'], [1, '#075B71']], 'cx=".36" cy=".28" r=".85"')}
-    ${rg('tkBtn', [[0, '#FFFFFF'], [.5, '#EEF2F4'], [1, '#AEBCC5']])}
-    ${rg('tkBtnIn', [[0, '#FBFCFD'], [1, '#C6D1D8']], 'cx=".62" cy=".66" r=".8"')}
-    ${lg('tkChalk', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#B4F0F8'], [.55, '#4CC6DC'], [1, '#138FA8']])}
+    ${lg('tkBody', V, [[0, '#FFFFFF'], [.55, '#EEF3F6'], [1, '#C3CED5']])}
+    ${lg('tkCone', H, [[0, '#0B7C93'], [.38, '#5FD6EA'], [.62, '#1DB8D2'], [1, '#0A6F86']])}
     ${lg('tkRuler', 'x1="0" y1="0" x2="1" y2="1"', [[0, '#FFFFFF'], [.55, '#EEF3F5'], [1, '#C3CFD6']])}
     ${rg('tkPinA', [[0, '#FFFFFF'], [.4, '#E9EEF1'], [1, '#8FA0AB']])}
     ${rg('tkPinB', [[0, '#B5C8D4'], [.35, '#2C465A'], [1, '#0A1620']])}
@@ -1097,13 +1111,24 @@ spot.innerHTML = spotHTML(byId[SL[0][0]]);
       <rect x="58" y="108" width="8" height="5" rx="1" fill="url(#tkBrassH)"/><rect x="102" y="126" width="8" height="5" rx="1" fill="url(#tkBrassH)" transform="rotate(9 106 128)"/>
       <path class="pin" d="M58 64L49 57M116 96L125 91M98 150L107 145"/><circle cx="49" cy="57" r="3.4" fill="url(#tkPinA)"/><circle cx="125" cy="91" r="3.4" fill="url(#tkPinC)"/><circle cx="107" cy="145" r="3.4" fill="url(#tkPinB)"/>
       ${LB(139, 81, 'BUSTO')}${LB(121, 131, 'CINTURA')}${LB(85, 334, 'MANIQUÍ · TALLA M', MID)}`],
-    ['t-kit', '0 0 160 204', `<circle cx="52" cy="48" r="27" fill="url(#tkBtn)"/><circle cx="52" cy="48" r="20" fill="url(#tkBtnIn)"/>
-      <path d="M33 37A22 22 0 0 1 60 27" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
-      <circle class="hole" cx="45" cy="41" r="3.2"/><circle class="hole" cx="59" cy="41" r="3.2"/><circle class="hole" cx="45" cy="55" r="3.2"/><circle class="hole" cx="59" cy="55" r="3.2"/>
-      <path d="M45 41L59 55M59 41L45 55" stroke="#1B2B36" stroke-width="2.4" stroke-linecap="round"/>
-      <path class="dim" d="M25 88H79M25 83v10M79 83v10"/>${LB(52, 102, 'Ø 2,6 CM', MID)}
-      <path d="M28 186Q22 184 26 179L68 134Q73 129 76 135L99 182Q101 188 95 188H31Z" fill="url(#tkChalk)"/><path d="M33 179L69 141" stroke="#fff" stroke-opacity=".6" stroke-width="3" stroke-linecap="round"/>
-      <path class="pin" d="M109 120L156 106M118 152L158 156"/><circle cx="104" cy="122" r="6" fill="url(#tkPinB)"/><circle cx="112" cy="152" r="6" fill="url(#tkPinC)"/>`],
+    ['t-maq', '0 0 224 196', `<rect x="0" y="150" width="224" height="13" rx="2.5" fill="url(#tkWood)"/><rect x="0" y="160" width="224" height="3" fill="#7A4E26" opacity=".45"/>
+      <path d="M12 150v-16a7 7 0 0 1 7-7h168a7 7 0 0 1 7 7v16Z" fill="url(#tkBody)" stroke="#9FB0BB" stroke-width=".8"/><path d="M16 130h174" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".9"/>
+      <rect x="36" y="125.5" width="32" height="2.5" rx="1" fill="url(#tkSteel)" stroke="#8C99A3" stroke-width=".5"/>
+      <path d="M30 104V46a16 16 0 0 1 16-16h130a16 16 0 0 1 16 16v81h-42V72a8 8 0 0 0-8-8H74v40a4 4 0 0 1-4 4H34a4 4 0 0 1-4-4Z" fill="url(#tkBody)" stroke="#9FB0BB" stroke-width=".8"/>
+      <path d="M156 70v54" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".8"/><path d="M42 33.5h134" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <path d="M80 51h62" stroke="#19B9D3" stroke-width="3.5" stroke-linecap="round"/>
+      <text x="111" y="46" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="12" fill="#0B1F2A">Da<tspan fill="#00BCD8">+</tspan></text>
+      <rect x="160" y="84" width="22" height="14" rx="3" fill="#EAF0F3" stroke="#9FB0BB" stroke-width=".6"/><circle cx="171" cy="91" r="4.2" fill="url(#tkSteel)" stroke="#7D8A94" stroke-width=".6"/><path d="M171 87.5v3.5" stroke="#1B2B36" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M36 44h11" stroke="#1B2B36" stroke-width="3.2" stroke-linecap="round"/><circle cx="52" cy="64" r="7.5" fill="url(#tkSteel)" stroke="#8C99A3" stroke-width=".8"/><circle cx="52" cy="64" r="2.6" fill="#1B2B36"/>
+      <path d="M33 98h38" stroke="#9FB0BB" stroke-width=".8"/>
+      <rect x="49.5" y="108" width="5" height="10" fill="url(#tkSteelH)"/><rect x="47.5" y="116" width="9" height="4" rx="1" fill="#6B7984"/><path d="M52 120v6" stroke="#7D8A94" stroke-width="1.4" stroke-linecap="round"/>
+      <rect x="59" y="108" width="4" height="13" fill="url(#tkSteelH)"/><path d="M49 121h18v2.5a3 3 0 0 1-3 3H49Z" fill="url(#tkSteel)" stroke="#7D8A94" stroke-width=".6"/>
+      <path d="M0 127.5Q18 124.5 36 126.5T70 126.5T104 127.5l2 4.5H0Z" fill="url(#tkCone)"/><path d="M2 129.4H50" stroke="#fff" stroke-width="1.1" stroke-dasharray="3 2.2"/>
+      <ellipse cx="200" cy="58" rx="7" ry="22" fill="url(#tkSteelD)"/><ellipse cx="198.5" cy="58" rx="4.5" ry="18" fill="#1B2B36"/><ellipse cx="198" cy="58" rx="1.6" ry="5" fill="url(#tkSteel)"/>
+      <path d="M122 30V10" stroke="#8C99A3" stroke-width="1.8" stroke-linecap="round"/><path d="M112 30l4.5-21h11l4.5 21Z" fill="url(#tkCone)"/><path d="M116.5 9h11" stroke="#0B7C93" stroke-width="1.2"/>
+      <path class="pin" style="stroke-width:1.4" d="M122 6V1"/>
+      <path d="M122 9C104 2 72 4 60 18C54 26 56 44 53 57M52 71.5C50.5 88 52.5 104 52 121" fill="none" stroke="#fff" stroke-width="1.05" stroke-linecap="round"/>
+      <path class="dim" d="M12 176H194M12 171v10M194 171v10"/>${LB(103, 192, 'MÁQUINA PLANA · 1 AGUJA', MID)}`],
     ['t-kit2', '0 0 120 120', `<path d="M14 106V14H106V34H34V106Z" fill="url(#tkRuler)" stroke="#9AAAB4" stroke-width=".8" stroke-linejoin="round"/>
       <path d="M16.5 104V16.5H104" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.5"/><path d="${rt}" stroke="#1B2B36" stroke-width="1.4"/>
       <circle class="hole" cx="24" cy="24" r="4"/>${LB(68, 58, 'ESCUADRA', MID)}`]
