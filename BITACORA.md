@@ -363,6 +363,24 @@ Revisado sin errores ni desbordes en celular, tablet y computador, en claro y os
   - sube solo la página y sus imágenes, sin la bitácora ni las versiones viejas.
 - `vercel.json` y `.vercelignore` se mantienen por si más adelante se vuelve a Vercel.
 
+
+## 7 de diciembre de 2026
+
+### 07:59 — Riel de tipos rediseñado: panel limpio con nombres
+> "el submenú quedó horrendo y muy pegado al contenido. Rediseña, haz algo más profesional, no exageres con los SVG y acompáñalos con el nombre de cada prenda"
+
+Se quitó la cinta métrica con fichas, chinches, etiquetas colgantes y la carcasa. En su lugar:
+- **En computador** (desde 1.180 px) es un panel blanco flotante, con esquinas redondeadas y sombra suave. Arriba dice "Filtra por tipo" y el nombre de la categoría.
+- **Cada fila** tiene un icono de línea fino (un solo trazo, del color del texto), el nombre de la prenda y la cantidad. Todo, Vestidos, Blusas, Pantalones, Faldas, Buzos, Camisas, Camisetas, Bermudas, Ropa interior, Mantas, Cojines, Tazas y Toallas tienen su propio icono.
+- **La elegida** queda sobre una píldora tinta, como el menú de arriba, con el icono en cian. La píldora se desliza de una fila a otra al cambiar.
+- **Más aire con el contenido:** hay 44 px entre el panel y los productos. El contenido se corre lo justo para que nada quede debajo; en pantallas anchas el panel usa el margen que ya sobraba y los productos no se mueven.
+- **Entrada más sobria:** el panel entra deslizándose desde la izquierda, las filas aparecen en cascada y la píldora se abre en la elegida. Sin giros ni sacudidas.
+- **En celular y tablet** es un botón abajo a la izquierda que dice qué tipo estás viendo (por ejemplo "Tipo · Pantalones", con su icono). Al tocarlo se abre la misma lista encima, se cierra al elegir, con Esc o tocando afuera.
+- En celular, el pie de página y los avisos suben un poco para que el botón no los tape.
+- Sigue apareciendo en las categorías y en el detalle de un producto, y se va al volver al inicio.
+
+Revisado en 390, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro, con "reducir movimiento" y en el detalle de producto. Sin errores ni desbordes.
+
 ---
 
 ## Cómo se probó
