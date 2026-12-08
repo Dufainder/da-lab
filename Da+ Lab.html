@@ -387,7 +387,9 @@ svg.art .st{opacity:var(--f,1)}
 .cat-pic img{position:absolute;inset:0;width:100%;height:100%;border-radius:17px;object-fit:cover;object-position:50% 30%;animation:catPic 1.3s var(--io) backwards}
 @keyframes catPic{from{transform:scale(1.3);opacity:0}}
 .cat-pic .flat{left:-16px;bottom:-14px;width:58px;rotate:-7deg;animation:up .9s .5s var(--ease) backwards}
-.cat-pic .spin{position:absolute;right:-22px;top:-20px;z-index:2;width:clamp(62px,5.2vw,84px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.25));--bdg-bg:var(--cc);--bdg-fg:var(--ct)}
+.cat-stk{position:absolute;right:-26px;top:-24px;z-index:2;width:clamp(84px,7.4vw,118px);aspect-ratio:1;filter:drop-shadow(0 8px 10px rgba(11,31,42,.32));animation:stkIn .9s .55s cubic-bezier(.2,.9,.3,1.2) backwards}   /* la sombra no gira; el sticker sí */
+.cat-stk .spin{display:block;width:100%;height:100%;animation:spin 24s linear infinite;will-change:transform}
+@keyframes stkIn{from{transform:scale(.2) rotate(-160deg);opacity:0}}
 .ctools .tools-in{gap:10px 14px}
 @media(min-width:821px){.ctools .chips{flex:1 1 100%;min-width:0;flex-wrap:wrap}.ctools .cfil{border-left:0;padding-left:0}.cfil,.clr,.ctools select,.dens,.ctools .rcount{flex:none}.clr{white-space:nowrap}}
 .cfil{display:flex;align-items:center;gap:10px;padding-left:14px;border-left:1px solid var(--rule)}
@@ -408,7 +410,7 @@ svg.art .st{opacity:var(--f,1)}
 .lab-mini{position:absolute;inset:7% 20% 24%;--mq:rgba(255,255,255,.4);--line:#0B1F2A;transition:transform .8s var(--ease)}
 .lab-mini svg{width:100%;height:100%}
 .c-lab:hover .lab-mini{transform:scale(1.05) translateY(-2%)}
-@media(max-width:900px){.cat-in{grid-template-columns:minmax(0,1fr) clamp(104px,28vw,230px);grid-template-areas:"meta meta" "txt pic" "stats stats" "tabs tabs";column-gap:16px}.cat-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:22px}.cat-tabs a{flex:none}.cat-tabs{margin-top:14px}.cat-tabs a{min-height:44px}.cat-kick{display:none}.cat-txt h1{font-size:clamp(34px,10.5vw,56px)}.cat-d{font-size:15px;margin-top:8px}.cat-d span{display:none}.cat-pic{align-self:start;aspect-ratio:4/5;margin:4px 8px 0 0;border-width:3px;border-radius:16px;box-shadow:7px 7px 0 var(--cs);rotate:2deg}.cat-pic img{border-radius:13px}.cat-pic .spin{display:none}.cat-pic .flat{width:38px;left:-10px;bottom:-10px;padding:4px;border-radius:10px}.cat-stats{margin-top:14px;gap:6px 18px}}
+@media(max-width:900px){.cat-in{grid-template-columns:minmax(0,1fr) clamp(104px,28vw,230px);grid-template-areas:"meta meta" "txt pic" "stats stats" "tabs tabs";column-gap:16px}.cat-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:22px}.cat-tabs a{flex:none}.cat-tabs{margin-top:14px}.cat-tabs a{min-height:44px}.cat-kick{display:none}.cat-txt h1{font-size:clamp(34px,10.5vw,56px)}.cat-d{font-size:15px;margin-top:8px}.cat-d span{display:none}.cat-pic{align-self:start;aspect-ratio:4/5;margin:4px 8px 0 0;border-width:3px;border-radius:16px;box-shadow:7px 7px 0 var(--cs);rotate:2deg}.cat-pic img{border-radius:13px}.cat-stk{width:clamp(48px,13vw,72px);right:-14px;top:-16px}.cat-pic .flat{width:38px;left:-10px;bottom:-10px;padding:4px;border-radius:10px}.cat-stats{margin-top:14px;gap:6px 18px}}
 @media(min-width:561px) and (max-width:900px){.cat-in{grid-template-areas:"meta meta" "txt pic" "stats pic" "tabs tabs"}.cat-pic{aspect-ratio:auto;align-self:stretch;min-height:150px;margin-bottom:6px}}
 @media(max-width:820px){.cfil{border-left:0;padding-left:0}.dens{display:none}.ctools .rcount{display:block;margin-left:auto}}
 @media(max-width:560px){.ctools .chips{width:100%}}
@@ -1044,9 +1046,7 @@ function drawIn(s, ms) {
   const step = now => { const k = clamp((now - t0) / ms), e = 1 - (1 - k) ** 3; s.style.setProperty('--d', e); s.style.setProperty('--f', clamp(e * 1.6 - .5)); if (k < 1) requestAnimationFrame(step); };
   requestAnimationFrame(step);
 }
-function badge(txt, id) {
-  return `<svg class="spin" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="${id}" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><circle cx="100" cy="100" r="99" fill="var(--bdg-bg)"/><text font-family="IBM Plex Mono,monospace" font-size="15" font-weight="600" fill="var(--bdg-fg)"><textPath href="#${id}" textLength="486" lengthAdjust="spacing">${txt}</textPath></text><path d="M89 64h22v25h25v22h-25v25H89v-25H64V89h25z" fill="#00BCD8"/></svg>`;
-}
+const CSTK = `<span class="cat-stk" aria-hidden="true">${$('#heroBadge svg').outerHTML.replace(/(id="|url\(#|href="#)stk-/g, '$1cstk-')}</span>`;   // el sticker "De ti, da todo" también en la foto de cada categoría
 const words = s => s.trim().split(/\s+/).map((w, i) => `<span class="w"><span style="--i:${i}">${esc(w)}</span></span>`).join(' ');
 const chars = s => s.split(' ').map((w, wi, a) => `<span class="wd">${[...w].map((ch, i) => `<span class="ch" style="--i:${a.slice(0, wi).join('').length + i}">${esc(ch)}</span>`).join('')}</span>`).join(' ');
 const PLUS = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 1h4v6h6v4h-6v6H7v-6H1V7h6z" fill="currentColor"/></svg>';
@@ -1467,7 +1467,7 @@ function renderCatHead() {
   $('#catTitle').innerHTML = chars(c.n); $('#catTitle').setAttribute('aria-label', c.n);
   $('#catDesc').innerHTML = `${esc(c.d)} <span>Productos y precios de ejemplo.</span>`;
   $('#catStats').innerHTML = [['Productos', all.length], ['Desde', fmt(Math.min(...all.map(p => p.p)))], ['Colores', cols.length], ['Tallas', k === 'hogar' ? 'Única' : 'XS–XL']].map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-  $('#catPic').innerHTML = `<img src="img/${c.im}.webp" alt="">${badge(`${c.n.toUpperCase()} + DA+ LAB + ED. 01 + `, 'cb-' + k)}<span class="flat">${art(c.hero[0], c.hero[1])}</span>`;
+  $('#catPic').innerHTML = `<img src="img/${c.im}.webp" alt="">${CSTK}<span class="flat">${art(c.hero[0], c.hero[1])}</span>`;
   $('#catTabs').innerHTML = order.map(x => `<a href="#${CAT[x].h}"${x === k ? ' aria-current="page"' : ''}>${CAT[x].n}<small>${inCat(x).length}</small></a>`).join('') + `<a href="#tienda">Toda la tienda<small>${P.length}</small></a>`;
   $('#cSw').innerHTML = cols.map(n => `<button data-cc="${n}" style="background:${COL[n]}" aria-label="${n}" aria-pressed="false"></button>`).join('');
   $('#cSort').value = CS.sort;

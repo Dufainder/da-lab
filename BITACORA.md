@@ -430,6 +430,17 @@ Revisado con capturas a mitad del giro.
 
 Revisado en 360, 390, 768, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro: sin desbordes ni imágenes rotas. En una página corta (un solo producto filtrado en 1.920 px) el riel no se esconde antes de tiempo.
 
+
+### El sticker "De ti, da todo" en la foto de cada categoría
+> "en las categorías, en la imagen de la primera sección, cambia la cruz que gira en la esquina superior derecha de esas imágenes por el SVG y que este gire"
+
+- El sello redondo con la cruz que giraba arriba a la derecha de la foto se reemplazó por el **sticker "De ti, da todo"** del cliente (`img/sticker-da.svg`), el mismo de la portada.
+- Gira despacio, una vuelta cada 24 segundos como en la portada. La sombra no gira; solo el sticker.
+- Al entrar a la categoría aparece con un giro corto y un pequeño rebote.
+- Se ve en computador (84–118 px) y ahora también en celular y tablet (48–72 px); el sello anterior se ocultaba en pantallas pequeñas.
+- Es una copia del sticker de la portada con sus propios ids, así los degradados de los dos no se mezclan.
+- Con "reducir movimiento" el sticker queda quieto.
+
 ---
 
 ## Cómo se probó
