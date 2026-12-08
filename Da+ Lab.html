@@ -187,8 +187,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* la cruz ocupa el centro del cuadrado; todo lo demás vive en las cuatro esquinas libres (o debajo, en móvil) */
 .h-vis{--k:0;--turn:0deg}
 /* giro de la cruz al cambiar de foto: gira toda la cruz (foto, marco y sombra); la foto se contragira para quedar derecha */
-.px,.px-wrap::before,.h-stage::before{rotate:var(--turn)}.px-in{rotate:calc(var(--turn) * -1)}
-.h-vis.turning .px-wrap{z-index:6;pointer-events:none}.h-vis.turning .h-stage::before{z-index:5}
+.px,.px-wrap::before{rotate:var(--turn)}.px-in{rotate:calc(var(--turn) * -1)}
+.h-vis.turning .px-wrap{z-index:6;pointer-events:none}
 .h-stage{position:absolute;inset:0}
 .h-stage::before{content:"";position:absolute;inset:-2.2%;background:var(--cyan);-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat;translate:4.5% 4.5%;animation:xIn 1.2s .5s var(--io) backwards}
 @keyframes xIn{from{opacity:0;translate:0 0}}
@@ -1074,17 +1074,17 @@ const promo = (shown) => `<article class="promo${shown ? ' in' : ''}" data-rv st
 
 /* ---------- héroe: el + muestra los productos ---------- */
 const SL = [['vestido-lino', 'img/ai/hero-blanco.webp'], ['camisa-lino', 'img/ai/camisa-lino.webp'], ['blusa-aire', 'img/ai/blusa-aire.webp'], ['manta-pausa', 'img/ai/manta-pausa.webp']];
-const hVis = $('#hVis'), px = $('#px'), pxIn = $('#pxIn'), pxWrap = $('#pxWrap'), spot = $('#spot'), hStage = $('.h-stage');
+const hVis = $('#hVis'), px = $('#px'), pxIn = $('#pxIn'), pxWrap = $('#pxWrap'), spot = $('#spot');
 pxIn.innerHTML = SL.map(([id, src], i) => `<img src="${src}" alt=""${i ? ' loading="lazy"' : ''}${i ? '' : ' class="on"'}>`).join('');
 let sl = 0, turn = 0, slUser = false, slHover = false, heroSeen = true, spins = [];
-function spinCross(to) {   // la cruz gira 90°; mientras gira pasa por delante de lo que está en las esquinas, así nada la tapa
+function spinCross(to) {   // la cruz blanca gira 90° y pasa por delante de lo que está en las esquinas; la sombra cian se queda quieta
   if (RM) return;
   const r0 = parseFloat(getComputedStyle(px).rotate), from = isNaN(r0) ? to - 90 : r0;
   spins.forEach(a => a.cancel());
   hVis.style.setProperty('--turn', to + 'deg');
   const o = {duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)'};
   const kf = [{rotate: from + 'deg'}, {rotate: to + 'deg'}];
-  spins = [px.animate(kf, o), pxWrap.animate(kf, {...o, pseudoElement: '::before'}), hStage.animate(kf, {...o, pseudoElement: '::before'}),
+  spins = [px.animate(kf, o), pxWrap.animate(kf, {...o, pseudoElement: '::before'}),
     pxIn.animate([{rotate: -from + 'deg'}, {rotate: -to + 'deg'}], o)];
   hVis.classList.add('turning');
   const mine = spins[0]; mine.finished.then(() => { if (spins[0] === mine) hVis.classList.remove('turning'); }, () => {});

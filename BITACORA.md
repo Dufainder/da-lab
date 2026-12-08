@@ -397,6 +397,16 @@ Revisado en 390, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro, con "reducir
 
 Revisado en computador y celular: el riel, el filtro, la tarjeta y el detalle muestran el producto nuevo.
 
+
+### Sombra cian quieta en el giro de la cruz
+> "con respecto a la animación de la cruz de la página de inicio, quiero que la sombra cian de la cruz no gire, solo gira la blanca que es donde se muestran las imágenes del carrusel"
+
+- Al cambiar de foto, solo gira la cruz blanca con la imagen; la sombra cian se queda quieta detrás.
+- La sombra ya no sube por delante de las herramientas de las esquinas durante el giro: siempre está en la misma capa.
+- Al terminar el giro todo queda igual que antes, porque la cruz es la misma cada 90°.
+
+Revisado con capturas a mitad del giro.
+
 ---
 
 ## Cómo se probó
