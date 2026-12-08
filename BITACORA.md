@@ -381,6 +381,22 @@ Se quitó la cinta métrica con fichas, chinches, etiquetas colgantes y la carca
 
 Revisado en 390, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro, con "reducir movimiento" y en el detalle de producto. Sin errores ni desbordes.
 
+
+## 8 de diciembre de 2026
+
+### 17:50 — Subcategoría de ropa interior para mujer y hombre
+> "agrega la subcategoría interior (íntima) para hombre y mujer"
+
+- **Hombre** ya tenía la subcategoría "Ropa interior" con el Bóxer Da+ x3; se deja igual.
+- **Mujer** estrena "Ropa interior" con un producto nuevo, el **Conjunto Brisa**: bralette sin varillas y panty de tiro medio.
+  - Cuesta $99.000, viene en arena, magenta y tinta, en tallas XS a XL, y lleva la etiqueta "Nuevo".
+  - Tiene su dibujo de ficha técnica (bralette arriba, panty abajo, con el Da+ en el elástico) y su icono de línea en el riel.
+- Va al final de la lista de productos para no cambiar las referencias de los demás. Su referencia es M-01-16.
+- Las descripciones de ambas categorías ahora mencionan la ropa interior. Mujer pasa a 6 productos, "desde $99.000", y la tienda a 16.
+- **Fotos provisionales:** `img/ai/conjunto-brisa.webp` y `-2.webp` son ilustraciones planas sobre fondo de estudio, hechas aquí mismo. Hay que cambiarlas por fotos reales o de Flow, con el mismo nombre de archivo.
+
+Revisado en computador y celular: el riel, el filtro, la tarjeta y el detalle muestran el producto nuevo.
+
 ---
 
 ## Cómo se probó
@@ -395,3 +411,4 @@ Cada cambio se revisó con capturas automáticas de Chrome sin ventana:
 - Borrar las fotos de Pexels que ya no se usan si se eliminan las copias v1 y v2.
 - Borrar los zips de Flow (`descarga*.zip`) que quedaron en Descargas: las imágenes ya están en `img/ai/`.
 - Las fotos son de ejemplo: cambiarlas por fotos reales de los productos antes de publicar.
+- Cambiar las dos imágenes provisionales del Conjunto Brisa (`img/ai/conjunto-brisa*.webp`) por fotos.

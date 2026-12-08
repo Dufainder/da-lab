@@ -966,8 +966,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4'};
 const ROPA = ['XS','S','M','L','XL'];
 const CAT = {
-  mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones y faldas para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
-  hombre: {n:'Ropa hombre', h:'ropa-hombre', tag:'Diario · Trabajo · Fin de semana', code:'H-02', d:'Camisas, camisetas, pantalones y básicos que aguantan el día entero.', hero:['camisa','Cian'], im:'ai/cat-hombre'},
+  mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones, faldas y ropa interior para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
+  hombre: {n:'Ropa hombre', h:'ropa-hombre', tag:'Diario · Trabajo · Fin de semana', code:'H-02', d:'Camisas, camisetas, pantalones y ropa interior que aguantan el día entero.', hero:['camisa','Cian'], im:'ai/cat-hombre'},
   hogar: {n:'Hogar', h:'hogar', tag:'Sala · Cocina · Baño', code:'C-03', d:'Mantas, cojines, tazas y toallas para que tu casa también sea Da+.', hero:['cojin','Hielo'], im:'ai/cat-hogar'}
 };
 const P = [
@@ -985,7 +985,8 @@ const P = [
   {id:'manta-pausa', n:'Manta Pausa', cat:'hogar', t:'manta', p:189000, c:['Arena','Cian','Tinta'], d:'Tejida en algodón, 130 × 170 cm. Para el sofá, la cama o la siesta del domingo.'},
   {id:'cojin-mas', n:'Cojín Más', cat:'hogar', t:'cojin', p:69000, c:['Hielo','Magenta','Tinta'], tag:'Nuevo', d:'45 × 45 cm, funda con cremallera oculta y el + bordado.'},
   {id:'taza-da', n:'Taza Da+', cat:'hogar', t:'taza', p:49000, c:['Hielo','Tinta','Magenta'], d:'Cerámica de 350 ml. Va al microondas y al lavaplatos.'},
-  {id:'toalla-respiro', n:'Toalla Respiro', cat:'hogar', t:'toalla', p:69000, c:['Magenta','Hielo','Cian'], d:'Algodón de 500 g, 70 × 140 cm. Suave desde la primera lavada.'}
+  {id:'toalla-respiro', n:'Toalla Respiro', cat:'hogar', t:'toalla', p:69000, c:['Magenta','Hielo','Cian'], d:'Algodón de 500 g, 70 × 140 cm. Suave desde la primera lavada.'},
+  {id:'conjunto-brisa', n:'Conjunto Brisa', cat:'mujer', t:'intima', p:99000, c:['Arena','Magenta','Tinta'], tag:'Nuevo', d:'Bralette sin varillas y panty de tiro medio en algodón con elastano. Elástico suave que no marca. Hecho en Medellín.'}
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const pick = {};               // color elegido por producto
@@ -1017,6 +1018,8 @@ function art(t, name, draw, at) {
     leggings: () => F('M64 22 L136 22 L140 70 L132 210 L110 210 L100 96 L90 210 L68 210 L60 70 Z') + F('M64 22 L136 22 L137 40 L63 40 Z', sh) + S('M100 40 L100 96') + S('M70 202 H89') + S('M111 202 H130') + S('M62 74 L70 200') + logo(132, 36, 9, st, 'end'),
     jogger: () => F('M60 26 L140 26 L146 80 L136 196 L112 196 L100 100 L88 196 L64 196 L54 80 Z') + F('M60 26 L140 26 L141 42 L59 42 Z', sh) + F('M64 196 L88 196 L87 212 L65 212 Z') + F('M112 196 L136 196 L135 212 L113 212 Z') + L('M96 42 L92 64 M104 42 L108 64') + S('M60 52 Q72 60 74 82') + S('M140 52 Q128 60 126 82') + S('M100 42 V100'),
     shorts: () => F('M56 50 L144 50 L156 150 L110 158 L100 110 L90 158 L44 150 Z') + F('M56 50 L144 50 L146 66 L54 66 Z', sh) + L('M96 66 L93 86 M104 66 L107 86') + S('M47 142 L89 149') + S('M153 142 L111 149') + S('M100 66 V110'),
+    intima: () => L('M76 36 L70 12') + L('M124 36 L130 12') + F('M60 88 Q63 58 76 34 Q94 52 100 82 Z') + F('M140 88 Q137 58 124 34 Q106 52 100 82 Z') + S('M67 84 Q70 60 77 44') + S('M133 84 Q130 60 123 44') + F('M56 84 Q100 92 144 84 L146 104 Q100 112 54 104 Z') + F('M56 84 Q100 92 144 84 L146 104 Q100 112 54 104 Z', 'rgba(0,0,0,.24)') + logo(100, 102, 9, '#fff', 'middle')
+      + F('M54 124 Q100 130 146 124 L150 146 Q122 152 110 204 L90 204 Q78 152 50 146 Z') + F('M54 124 Q100 130 146 124 L147 138 Q100 144 53 138 Z', 'rgba(0,0,0,.24)') + S('M53 150 Q80 156 88 198') + S('M147 150 Q120 156 112 198') + S('M92 200 H108'),
     boxer: () => F('M54 66 L146 66 L150 156 L114 166 L100 128 L86 166 L50 156 Z') + F('M54 66 L146 66 L146 88 L54 88 Z', 'rgba(0,0,0,.28)') + logo(100, 82, 13, '#fff', 'middle') + S('M86 88 Q100 136 114 88') + S('M52 148 L86 157') + S('M148 148 L114 157'),
     top: () => F('M70 60 L76 26 L86 26 L88 54 Q100 78 112 54 L114 26 L124 26 L130 60 L144 150 L56 150 Z') + F('M58 128 L142 128 L144 150 L56 150 Z', sh) + S('M58 132 H142') + S('M80 30 L82 56') + S('M120 30 L118 56'),
     manta: () => F('M30 70 H170 Q176 70 176 76 V178 Q176 184 170 184 H30 Q24 184 24 178 V76 Q24 70 30 70 Z') + F('M24 108 H176 V146 H24 Z', 'rgba(0,0,0,.08)') + S('M24 108 H176') + S('M24 146 H176') + Array.from({length: 18}, (_, i) => L(`M${32 + i * 8} 184 V198`)).join('') + S('M60 84 v12 M54 90 h12 M140 160 v12 M134 166 h12'),
@@ -1446,7 +1449,7 @@ function setFilter(k, how) {
 }
 
 /* ---------- páginas de categoría ---------- */
-const TN = {vestido:'Vestidos', blusa:'Blusas', pantalon:'Pantalones', falda:'Faldas', hoodie:'Buzos', camisa:'Camisas', tee:'Camisetas', shorts:'Bermudas', boxer:'Ropa interior', manta:'Mantas', cojin:'Cojines', taza:'Tazas', toalla:'Toallas', tapete:'Tapetes', top:'Tops', leggings:'Leggings', jogger:'Joggers', jacket:'Chaquetas'};
+const TN = {vestido:'Vestidos', blusa:'Blusas', pantalon:'Pantalones', falda:'Faldas', hoodie:'Buzos', camisa:'Camisas', tee:'Camisetas', shorts:'Bermudas', boxer:'Ropa interior', intima:'Ropa interior', manta:'Mantas', cojin:'Cojines', taza:'Tazas', toalla:'Toallas', tapete:'Tapetes', top:'Tops', leggings:'Leggings', jogger:'Joggers', jacket:'Chaquetas'};
 const CS = {cat: null, type: null, color: null, sort: 'f', dense: false};
 function catList() {
   let l = inCat(CS.cat).filter(p => (!CS.type || p.t === CS.type) && (!CS.color || p.c.includes(CS.color)));
@@ -1507,6 +1510,7 @@ const RIC = {   // iconos de línea, 24×24, un solo trazo
   falda: 'M8 4h8l3.5 15.3C17.2 20.4 14.6 21 12 21s-5.2-.6-7.5-1.7zM8 6.5h8M10.5 6.5 9.5 20.5M13.5 6.5l1 14',
   shorts: 'M6 5h12l1.5 11h-5.2L12 10.5 9.7 16H4.5zM6 7.5h12',
   boxer: 'M5 6h14v3H5zM5.5 9 6 17h4.5L12 13l1.5 4H18l.5-8',
+  intima: 'M8.2 9.5 7.5 3M15.8 9.5l.7-6.5M3.5 13c.2-2.6 1.9-4.4 4.2-4.4 2.2 0 3.6 1.8 4.3 3.9.7-2.1 2.1-3.9 4.3-3.9 2.3 0 4 1.8 4.2 4.4M3.5 13v2.8h17V13M12 12.5v3.3',
   manta: 'M3.5 5.5h17v12.5h-17zM3.5 10h17M6.5 18v2.2M10 18v2.2M14 18v2.2M17.5 18v2.2',
   cojin: 'M4.5 5.5c2.5 1 12.5 1 15 0-1 2.5-1 10.5 0 13-2.5-1-12.5-1-15 0 1-2.5 1-10.5 0-13zM12 11.2a.8.8 0 1 0 0 1.6.8.8 0 1 0 0-1.6',
   taza: 'M5 8h11v7.5a4.5 4.5 0 0 1-4.5 4.5h-2A4.5 4.5 0 0 1 5 15.5zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M9 2.8c-.8 1 .8 2 0 3M12.5 2.8c-.8 1 .8 2 0 3',
