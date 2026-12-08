@@ -407,6 +407,29 @@ Revisado en computador y celular: el riel, el filtro, la tarjeta y el detalle mu
 
 Revisado con capturas a mitad del giro.
 
+
+### Riel de tipos más grande, más separado y que se esconde en el pie de página
+> "en el menú de las subcategorías, hazlo más grande, un poquito más alejado del contenido y que sea dinámico: cuando se llegue al final de la página desaparezca; si se vuelve a hacer scroll hacia arriba, al contenido, vuelve a aparecer"
+
+- **Más grande en computador:**
+  - el panel pasa de 188 a 216 px de ancho;
+  - las filas pasan de 38 a 46 px de alto;
+  - texto de 15,5 px e iconos de 24 px;
+  - el título de la categoría pasa a 19 px.
+- **Más separado:** 64 px entre el panel y los productos, antes 44.
+- **En celular:**
+  - el botón crece a 58 px de alto;
+  - las filas de la lista pasan a 48 px;
+  - el texto pasa a 16 px.
+- **Se esconde al llegar al pie de página:**
+  - cuando el pie asoma 120 px, el panel se va hacia la izquierda (en celular, el botón baja);
+  - al volver a subir regresa con un pequeño rebote;
+  - si la lista estaba abierta en el celular, se cierra;
+  - mientras está escondido no recibe el foco del teclado.
+- Como el riel ya no tapa el pie de página, el pie vuelve a su alineación normal, sin el margen extra que tenía.
+
+Revisado en 360, 390, 768, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro: sin desbordes ni imágenes rotas. En una página corta (un solo producto filtrado en 1.920 px) el riel no se esconde antes de tiempo.
+
 ---
 
 ## Cómo se probó
