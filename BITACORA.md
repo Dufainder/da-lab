@@ -441,6 +441,34 @@ Revisado en 360, 390, 768, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro: si
 - Es una copia del sticker de la portada con sus propios ids, así los degradados de los dos no se mezclan.
 - Con "reducir movimiento" el sticker queda quieto.
 
+
+## 10 de diciembre de 2026
+
+### Categorías: tallas XS a L en las tarjetas, cabecera sin pastillas y selector de categoría en el riel
+> "en las visuales de categorías vamos a mejorar la sección principal: por ahora cada prenda va a tener 3 colores distintos, tallas de XS a M"
+> "pero la talla va hasta la L"
+> "además quita las subcategorías al final de la sección inicial, no es necesario, y en el menú lateral que se pueda seleccionar la categoría en el título; haz algo novedoso"
+
+**Tallas XS, S, M y L**
+- Toda la ropa va ahora de XS a L, antes XS a XL. Esto aplica al detalle del producto, al Laboratorio, a la guía de tallas (se quitó la columna XL) y a la cabecera ("Tallas XS–L"). Hogar sigue con talla única.
+- Cada prenda tiene sus 3 colores; ya los tenían y no se cambiaron.
+- **En cada tarjeta** hay una fila con los 3 colores a la izquierda y las tallas XS · S · M · L a la derecha, como pastillas pequeñas. En celular las tallas bajan a una segunda línea. En Hogar dice "Talla única".
+- El **+** de la tarjeta agrega la talla y el color elegidos; antes siempre agregaba M.
+- La talla se recuerda entre la tarjeta y el detalle, en los dos sentidos.
+- Los conjuntos guardados del Laboratorio con una talla que ya no existe pasan a M.
+
+**Cabecera de categoría sin las pastillas**
+- Se quitaron las pastillas "Ropa mujer · Ropa hombre · Hogar · Toda la tienda" del final de la cabecera, que queda más baja. Para cambiar de categoría están el menú de arriba y el nuevo selector del riel.
+
+**Selector de categoría en el título del riel**
+- El título del panel ("Ropa mujer") ahora es un botón. Lleva una crucecita del color de la categoría: rosa, tinta o azul.
+- **Al tocarlo,** la lista de tipos se desenfoca y las tres categorías salen **como fichas que se reparten**: caen girando una tras otra y quedan un poco torcidas. Cada ficha tiene los colores de la cabecera de su categoría y su sombra desplazada, como la foto enmarcada. Al pasar el mouse se enderezan. La categoría actual va con borde cian.
+- **Al elegir otra,** la página va a esa categoría, el nombre del título sube como un rodillo y la crucecita gira 90°, como la cruz de la portada.
+- Se cierra con Esc, tocando afuera o eligiendo la misma categoría. En celular funciona igual dentro de la lista que se abre con el botón.
+- El panel pasa a 228 px de ancho para que "Ropa hombre" quepa completo.
+
+Revisado en 360, 390, 768, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro: sin desbordes ni imágenes rotas. El + agrega la talla y el color elegidos, y la talla queda igual en la tarjeta y el detalle.
+
 ---
 
 ## Cómo se probó
