@@ -504,6 +504,14 @@ Cada prenda tenía 3 colores, pero no los mismos en todas, así que la categorí
 - Ojo: hoy ningún producto cuesta $35.000. Los más baratos son $99.000 en mujer, $79.000 en hombre y $49.000 en hogar.
 - El filtro de color de la barra de abajo sigue igual, con sus 3 colores.
 
+
+### Tallas de S a XL
+> "pon la talla hasta XL"
+
+- La ropa va ahora en **S, M, L y XL**. Esto aplica a las tarjetas, al detalle, al Laboratorio y a la cabecera ("Tallas S–XL").
+- La guía de tallas recupera la columna XL.
+- Las cuatro tallas caben junto a los colores en las tarjetas de computador; en celular van en la segunda línea.
+
 ---
 
 ## Cómo se probó
