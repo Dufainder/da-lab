@@ -991,26 +991,26 @@ const ROPA = ['XS','S','M','L'];   // por ahora toda la ropa va de XS a L
 const szPick = {};               // talla elegida por prenda en las tarjetas
 const CAT = {
   mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones, faldas y ropa interior para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
-  hombre: {n:'Ropa hombre', h:'ropa-hombre', tag:'Diario · Trabajo · Fin de semana', code:'H-02', d:'Camisas, camisetas, pantalones y ropa interior que aguantan el día entero.', hero:['camisa','Cian'], im:'ai/cat-hombre'},
+  hombre: {n:'Ropa hombre', h:'ropa-hombre', tag:'Diario · Trabajo · Fin de semana', code:'H-02', d:'Camisas, camisetas, pantalones y ropa interior que aguantan el día entero.', hero:['camisa','Arena'], im:'ai/cat-hombre'},
   hogar: {n:'Hogar', h:'hogar', tag:'Sala · Cocina · Baño', code:'C-03', d:'Mantas, cojines, tazas y toallas para que tu casa también sea Da+.', hero:['cojin','Hielo'], im:'ai/cat-hogar'}
 };
 const P = [
-  {id:'vestido-lino', n:'Vestido Lino', cat:'mujer', t:'vestido', p:219000, c:['Arena','Hielo','Magenta'], tag:'Nuevo', d:'Lino lavado, botones en la espalda y lazo en la cintura. Fresco de día, elegante de noche.'},
-  {id:'blusa-aire', n:'Blusa Aire', cat:'mujer', t:'blusa', p:129000, c:['Hielo','Magenta','Tinta'], d:'Satín suave de caída amplia y puños con botón. Va por dentro o por fuera.'},
-  {id:'pantalon-ancho', n:'Pantalón Ancho', cat:'mujer', t:'pantalon', p:169000, c:['Tinta','Arena','Cian'], d:'Tiro alto, bota ancha y pretina con cordón. Cómodo como sudadera, se ve como sastre.'},
-  {id:'falda-ola', n:'Falda Ola', cat:'mujer', t:'falda', p:139000, c:['Tinta','Gris','Arena'], d:'Midi, con pliegues que se mueven al caminar y pretina elástica atrás.'},
-  {id:'buzo-calma', n:'Buzo Calma', cat:'mujer', t:'hoodie', p:179000, c:['Arena','Hielo','Magenta'], d:'Oversize, felpa por dentro y capota amplia. Para los días de calma.'},
-  {id:'camisa-lino', n:'Camisa Lino', cat:'hombre', t:'camisa', p:159000, c:['Arena','Hielo','Tinta'], tag:'Nuevo', d:'Lino y algodón, cuello clásico y botones de concha. Se arruga bonito.'},
-  {id:'camiseta-ritmo', n:'Camiseta Ritmo', cat:'hombre', t:'tee', p:79000, c:['Hielo','Tinta','Cian'], d:'Algodón peinado de 180 g, corte recto y cuello que no se deforma.'},
-  {id:'pantalon-chino', n:'Pantalón Chino', cat:'hombre', t:'pantalon', p:179000, c:['Arena','Magenta','Tinta'], d:'Algodón con un toque de elastano, bota recta y bolsillos profundos.'},
-  {id:'bermuda-puerto', n:'Bermuda Puerto', cat:'hombre', t:'shorts', p:109000, c:['Hielo','Arena','Tinta'], d:'Largo a la rodilla, pretina con cordón y bolsillos laterales.'},
-  {id:'buzo-norte', n:'Buzo Norte', cat:'hombre', t:'hoodie', p:189000, c:['Gris','Tinta','Cian'], d:'Felpa por dentro, capota con cordón y bolsillo canguro.'},
-  {id:'boxer-da', n:'Bóxer Da+ x3', cat:'hombre', t:'boxer', p:79000, c:['Tinta','Cian','Gris'], tag:'Hecho en Medellín', d:'Pack de tres. Algodón con elastano y costuras planas que no rozan. Hechos en Medellín.'},
-  {id:'manta-pausa', n:'Manta Pausa', cat:'hogar', t:'manta', p:189000, c:['Arena','Cian','Tinta'], d:'Tejida en algodón, 130 × 170 cm. Para el sofá, la cama o la siesta del domingo.'},
-  {id:'cojin-mas', n:'Cojín Más', cat:'hogar', t:'cojin', p:69000, c:['Hielo','Magenta','Tinta'], tag:'Nuevo', d:'45 × 45 cm, funda con cremallera oculta y el + bordado.'},
-  {id:'taza-da', n:'Taza Da+', cat:'hogar', t:'taza', p:49000, c:['Hielo','Tinta','Magenta'], d:'Cerámica de 350 ml. Va al microondas y al lavaplatos.'},
-  {id:'toalla-respiro', n:'Toalla Respiro', cat:'hogar', t:'toalla', p:69000, c:['Magenta','Hielo','Cian'], d:'Algodón de 500 g, 70 × 140 cm. Suave desde la primera lavada.'},
-  {id:'conjunto-brisa', n:'Conjunto Brisa', cat:'mujer', t:'intima', p:99000, c:['Arena','Magenta','Tinta'], tag:'Nuevo', d:'Bralette sin varillas y panty de tiro medio en algodón con elastano. Elástico suave que no marca. Hecho en Medellín.'}
+  {id:'vestido-lino', n:'Vestido Lino', cat:'mujer', t:'vestido', p:219000, c:['Arena','Hielo','Tinta'], tag:'Nuevo', d:'Lino lavado, botones en la espalda y lazo en la cintura. Fresco de día, elegante de noche.'},
+  {id:'blusa-aire', n:'Blusa Aire', cat:'mujer', t:'blusa', p:129000, c:['Hielo','Tinta','Arena'], d:'Satín suave de caída amplia y puños con botón. Va por dentro o por fuera.'},
+  {id:'pantalon-ancho', n:'Pantalón Ancho', cat:'mujer', t:'pantalon', p:169000, c:['Tinta','Arena','Hielo'], d:'Tiro alto, bota ancha y pretina con cordón. Cómodo como sudadera, se ve como sastre.'},
+  {id:'falda-ola', n:'Falda Ola', cat:'mujer', t:'falda', p:139000, c:['Tinta','Arena','Hielo'], d:'Midi, con pliegues que se mueven al caminar y pretina elástica atrás.'},
+  {id:'buzo-calma', n:'Buzo Calma', cat:'mujer', t:'hoodie', p:179000, c:['Arena','Hielo','Tinta'], d:'Oversize, felpa por dentro y capota amplia. Para los días de calma.'},
+  {id:'camisa-lino', n:'Camisa Lino', cat:'hombre', t:'camisa', p:159000, c:['Arena','Hielo','Gris'], tag:'Nuevo', d:'Lino y algodón, cuello clásico y botones de concha. Se arruga bonito.'},
+  {id:'camiseta-ritmo', n:'Camiseta Ritmo', cat:'hombre', t:'tee', p:79000, c:['Hielo','Gris','Arena'], d:'Algodón peinado de 180 g, corte recto y cuello que no se deforma.'},
+  {id:'pantalon-chino', n:'Pantalón Chino', cat:'hombre', t:'pantalon', p:179000, c:['Arena','Gris','Hielo'], d:'Algodón con un toque de elastano, bota recta y bolsillos profundos.'},
+  {id:'bermuda-puerto', n:'Bermuda Puerto', cat:'hombre', t:'shorts', p:109000, c:['Hielo','Arena','Gris'], d:'Largo a la rodilla, pretina con cordón y bolsillos laterales.'},
+  {id:'buzo-norte', n:'Buzo Norte', cat:'hombre', t:'hoodie', p:189000, c:['Gris','Arena','Hielo'], d:'Felpa por dentro, capota con cordón y bolsillo canguro.'},
+  {id:'boxer-da', n:'Bóxer Da+ x3', cat:'hombre', t:'boxer', p:79000, c:['Gris','Hielo','Arena'], tag:'Hecho en Medellín', d:'Pack de tres. Algodón con elastano y costuras planas que no rozan. Hechos en Medellín.'},
+  {id:'manta-pausa', n:'Manta Pausa', cat:'hogar', t:'manta', p:189000, c:['Arena','Hielo','Magenta'], d:'Tejida en algodón, 130 × 170 cm. Para el sofá, la cama o la siesta del domingo.'},
+  {id:'cojin-mas', n:'Cojín Más', cat:'hogar', t:'cojin', p:69000, c:['Hielo','Arena','Magenta'], tag:'Nuevo', d:'45 × 45 cm, funda con cremallera oculta y el + bordado.'},
+  {id:'taza-da', n:'Taza Da+', cat:'hogar', t:'taza', p:49000, c:['Hielo','Arena','Magenta'], d:'Cerámica de 350 ml. Va al microondas y al lavaplatos.'},
+  {id:'toalla-respiro', n:'Toalla Respiro', cat:'hogar', t:'toalla', p:69000, c:['Magenta','Hielo','Arena'], d:'Algodón de 500 g, 70 × 140 cm. Suave desde la primera lavada.'},
+  {id:'conjunto-brisa', n:'Conjunto Brisa', cat:'mujer', t:'intima', p:99000, c:['Arena','Tinta','Hielo'], tag:'Nuevo', d:'Bralette sin varillas y panty de tiro medio en algodón con elastano. Elástico suave que no marca. Hecho en Medellín.'}
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const pick = {};               // color elegido por producto
@@ -1242,7 +1242,7 @@ $$('[data-split]').forEach(el => el.innerHTML = words(el.textContent));
 
 /* ---------- laboratorio ---------- */
 const OUT = {mujer: {top: ['blusa-aire','buzo-calma'], bot: ['pantalon-ancho','falda-ola']}, hombre: {top: ['camisa-lino','camiseta-ritmo','buzo-norte'], bot: ['pantalon-chino','bermuda-puerto']}};
-const LAB = {g: 'mujer', top: 'blusa-aire', tc: 1, ts: 'M', bot: 'falda-ola', bc: 0, bs: 'M', view: 'fig'};
+const LAB = {g: 'mujer', top: 'blusa-aire', tc: 0, ts: 'M', bot: 'falda-ola', bc: 0, bs: 'M', view: 'fig'};
 const stepsDone = new Set();
 let looks = [];
 try { looks = JSON.parse(localStorage.getItem('daLabLooks') || '[]').filter(l => OUT[l.g] && byId[l.top] && byId[l.bot]).map(l => ({...l, ts: ROPA.includes(l.ts) ? l.ts : 'M', bs: ROPA.includes(l.bs) ? l.bs : 'M'})); } catch (e) { looks = []; }
@@ -1366,7 +1366,10 @@ const observe = (r = document) => $$('[data-rv]:not(.in)', r).forEach(el => RM ?
 
 /* ---------- carrito ---------- */
 let cart = [];
-try { cart = JSON.parse(localStorage.getItem('daLabCart') || '[]').filter(x => byId[x.id]).map(x => x.color === 'Coral' ? {...x, color: 'Magenta'} : x); } catch (e) { cart = []; }
+try {   // lo guardado con colores o tallas que ya no se ofrecen pasa al primer color y a la talla M
+  cart = JSON.parse(localStorage.getItem('daLabCart') || '[]').filter(x => byId[x.id]).map(x => { const p = byId[x.id]; return {...x, color: p.c.includes(x.color) ? x.color : p.c[0], size: p.cat === 'hogar' ? 'Única' : ROPA.includes(x.size) ? x.size : 'M'}; })
+    .reduce((a, x) => { const h = a.find(y => y.id === x.id && y.color === x.color && y.size === x.size); if (h) h.qty += x.qty; else a.push(x); return a; }, []);
+} catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem('daLabCart', JSON.stringify(cart)); } catch (e) {} };
 const FREE = 200000, SHIP = 12000;
 let checkout = false, barW = 0;

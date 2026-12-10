@@ -469,6 +469,24 @@ Revisado en 360, 390, 768, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro: si
 
 Revisado en 360, 390, 768, 1.024, 1.180, 1.366 y 1.920 px, en claro y oscuro: sin desbordes ni imágenes rotas. El + agrega la talla y el color elegidos, y la talla queda igual en la tarjeta y el detalle.
 
+
+### Tres colores por categoría, no seis
+> "dije 3 colores, ¿por qué aparecen 6?"
+
+Cada prenda tenía 3 colores, pero no los mismos en todas, así que la categoría juntaba 6 en el filtro y en "Colores 6". Ahora cada categoría tiene **una sola paleta de 3 colores** y todas sus prendas vienen en esos 3:
+
+| Categoría | Colores | Por qué |
+|---|---|---|
+| Ropa mujer | Arena, Hielo, Tinta | son los colores de todas sus fotos |
+| Ropa hombre | Arena, Hielo, Gris | coinciden con las fotos (el buzo es gris) |
+| Hogar | Arena, Hielo, Magenta | coinciden con las fotos (la toalla es magenta) |
+
+- El primer color de cada prenda es el de su foto, así la tarjeta muestra la foto con el nombre de color correcto.
+- El sticker de la camisa en la cabecera de hombre pasa de cian a arena.
+- La segunda imagen provisional del Conjunto Brisa ahora muestra arena, hielo y tinta; antes mostraba magenta.
+- Lo guardado en el carrito con un color que ya no existe pasa al primer color de la prenda; con una talla que ya no existe (XL) pasa a M.
+- El Laboratorio arranca con la Blusa Aire en hielo y la Falda Ola en tinta.
+
 ---
 
 ## Cómo se probó
