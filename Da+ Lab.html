@@ -988,6 +988,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4'};
 const ROPA = ['S','M','L'];   // por ahora toda la ropa va de S a L
+const DESDE = 35000;              // precio "desde" que se muestra en la cabecera de todas las categorías
 const szPick = {};               // talla elegida por prenda en las tarjetas
 const CAT = {
   mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones, faldas y ropa interior para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
@@ -1491,7 +1492,7 @@ function renderCatHead() {
   $('#catKick').textContent = `${c.code} — ${c.tag}`;
   $('#catTitle').innerHTML = chars(c.n); $('#catTitle').setAttribute('aria-label', c.n);
   $('#catDesc').innerHTML = `${esc(c.d)} <span>Productos y precios de ejemplo.</span>`;
-  $('#catStats').innerHTML = [['Productos', all.length], ['Desde', fmt(Math.min(...all.map(p => p.p)))], ['Colores', cols.length], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]].map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#catStats').innerHTML = [['Productos', all.length], ['Desde', fmt(DESDE)], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]].map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('#catPic').innerHTML = `<img src="img/${c.im}.webp" alt="">${CSTK}<span class="flat">${art(c.hero[0], c.hero[1])}</span>`;
   $('#cSw').innerHTML = cols.map(n => `<button data-cc="${n}" style="background:${COL[n]}" aria-label="${n}" aria-pressed="false"></button>`).join('');
   $('#cSort').value = CS.sort;

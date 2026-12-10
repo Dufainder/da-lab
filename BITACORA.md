@@ -495,6 +495,15 @@ Cada prenda tenía 3 colores, pero no los mismos en todas, así que la categorí
 - La guía de tallas quedó con las columnas S, M y L.
 - Lo guardado en el carrito o en "Tus conjuntos" con talla XS pasa a M.
 
+
+### Cabecera de categoría: sin "Colores" y "Desde $35.000" en todas
+> "ahora quita la parte que dice colores en la sección inicial de la visual de cada categoría. Solo quedan productos, desde 35 mil para todo, y tallas"
+
+- La cabecera de cada categoría muestra solo **Productos**, **Desde** y **Tallas**; se quitó "Colores". En celular los tres datos caben ahora en una sola línea.
+- "Desde" dice **$35.000** en las tres categorías. Es un valor fijo (`DESDE` en el código), ya no se calcula del producto más barato.
+- Ojo: hoy ningún producto cuesta $35.000. Los más baratos son $99.000 en mujer, $79.000 en hombre y $49.000 en hogar.
+- El filtro de color de la barra de abajo sigue igual, con sus 3 colores.
+
 ---
 
 ## Cómo se probó
