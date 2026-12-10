@@ -487,6 +487,14 @@ Cada prenda tenía 3 colores, pero no los mismos en todas, así que la categorí
 - Lo guardado en el carrito con un color que ya no existe pasa al primer color de la prenda; con una talla que ya no existe (XL) pasa a M.
 - El Laboratorio arranca con la Blusa Aire en hielo y la Falda Ola en tinta.
 
+
+### Tallas de S a L
+> "las tallas son de S a L"
+
+- La ropa va ahora en **S, M y L**: se quitó XS. Esto aplica a las tarjetas, al detalle, al Laboratorio y a la cabecera ("Tallas S–L").
+- La guía de tallas quedó con las columnas S, M y L.
+- Lo guardado en el carrito o en "Tus conjuntos" con talla XS pasa a M.
+
 ---
 
 ## Cómo se probó

@@ -922,10 +922,10 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
         <div class="lab-size"><span>Abajo</span><div class="sizes" id="szBot" role="group" aria-label="Talla de abajo"></div></div>
         <details class="guide"><summary>Guía de tallas</summary>
           <table><caption>Medidas del cuerpo en centímetros. Valores de ejemplo.</caption>
-            <tr><th>Talla</th><th>XS</th><th>S</th><th>M</th><th>L</th></tr>
-            <tr><td>Pecho</td><td>82–86</td><td>87–92</td><td>93–98</td><td>99–105</td></tr>
-            <tr><td>Cintura</td><td>62–66</td><td>67–72</td><td>73–78</td><td>79–85</td></tr>
-            <tr><td>Cadera</td><td>86–90</td><td>91–96</td><td>97–102</td><td>103–109</td></tr>
+            <tr><th>Talla</th><th>S</th><th>M</th><th>L</th></tr>
+            <tr><td>Pecho</td><td>87–92</td><td>93–98</td><td>99–105</td></tr>
+            <tr><td>Cintura</td><td>67–72</td><td>73–78</td><td>79–85</td></tr>
+            <tr><td>Cadera</td><td>91–96</td><td>97–102</td><td>103–109</td></tr>
           </table></details></div>
       <div class="lab-tools">
         <button class="tbtn" id="labRandom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Sorpréndeme</button>
@@ -987,7 +987,7 @@ const fmt = n => '$' + n.toLocaleString('es-CO');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4'};
-const ROPA = ['XS','S','M','L'];   // por ahora toda la ropa va de XS a L
+const ROPA = ['S','M','L'];   // por ahora toda la ropa va de S a L
 const szPick = {};               // talla elegida por prenda en las tarjetas
 const CAT = {
   mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones, faldas y ropa interior para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
