@@ -54,6 +54,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .btn.ghost{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .btn.alt{background:#fff;color:var(--tinta);box-shadow:0 14px 30px -16px rgba(11,31,42,.5)}
 .btn.cy{background:var(--cyan);color:var(--tinta)}.btn.cy::before{background:#fff}
+.btn.wa{background:#25D366;color:var(--tinta)}.btn.wa::before{background:var(--tinta)}.btn.wa:hover{color:#25D366}
+.btn.wa svg{width:22px;height:22px;flex:none}
 
 /* grano, cursor, revelados */
 .grain{position:fixed;inset:-50%;z-index:150;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain .9s steps(4) infinite}
@@ -625,6 +627,7 @@ html.has-rail #cChips{display:none}
 .sizes button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .buy{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 28px}
 .buy .btn{flex:1;min-height:58px;font-size:17px;white-space:nowrap}
+.buy .btn.wa{flex:1 1 100%}
 @media(max-width:560px){.buy .btn{padding:0 18px;font-size:16px}}
 @media(max-width:420px){.buy .btn .ar{display:none}.buy .step button{width:40px}}
 .step{display:inline-flex;align-items:center;border:1.5px solid var(--rule);border-radius:999px;height:58px}
@@ -966,7 +969,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
   <div class="wrap foot-in">
     <div><a class="logo" href="#inicio" aria-label="Da+ Lab, inicio"><img class="logo-mk" src="img/logo-da-blanco.png" alt="" width="433" height="240"><span>Lab</span></a><p style="max-width:34ch">De ti, da todo. Ropa y hogar en ediciones cortas, desde Medellín, Colombia.</p></div>
     <div><h3>Comprar</h3><ul><li><a href="#ropa-mujer">Ropa mujer</a></li><li><a href="#ropa-hombre">Ropa hombre</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#tienda">Toda la tienda</a></li><li><a href="#laboratorio">Laboratorio: arma tu conjunto</a></li></ul></div>
-    <div><h3>Ayuda</h3><ul><li><span>Envío gratis desde $200.000</span></li><li><span>Cambios en 30 días</span></li><li><span>Medellín, Colombia</span></li></ul></div>
+    <div><h3>Ayuda</h3><ul><li><span>Envío gratis desde $200.000</span></li><li><span>Cambios en 30 días</span></li><li><span>Medellín, Colombia</span></li><li><a href="https://wa.me/573001183534?text=Hola%20Da%2B%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 300 118 3534</a></li></ul></div>
     <div class="legal"><span>© 2026 Da+ Lab</span><span>Sitio de muestra: productos, precios y envíos son de ejemplo. Fotos de ejemplo: Google Flow (IA) y Pexels.</span></div>
   </div>
   <div class="bigword" data-rv="word" aria-hidden="true"><span style="--i:0">D</span><span style="--i:1">a</span><span class="bp" style="--i:2">+</span><span style="--i:3">L</span><span style="--i:4">a</span><span style="--i:5">b</span></div>
@@ -985,6 +988,12 @@ const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const fmt = n => '$' + n.toLocaleString('es-CO');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* WhatsApp Business de Da+ (300 118 3534): los enlaces abren el chat con el mensaje ya escrito */
+const WA = '573001183534', SHOP = 'https://dufainder.github.io/da-lab/';
+const waUrl = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const shopUrl = () => location.protocol.startsWith('http') ? location.origin + location.pathname : SHOP;
+const waLine = (p, color, size, qty) => `${p.n} — ${color}${size !== 'Única' ? ', talla ' + size : ''} × ${qty}: ${fmt(p.p * qty)}`;
+const WA_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2-.4.5-.6.8-.6h.5l1 2.1-.7.8a5.4 5.4 0 0 0 2.5 2.5l.8-.7 2.1 1v.5c0 .3-.2.6-.6.8-.6.3-1.5.4-2.5-.1a9 9 0 0 1-3.9-3.9c-.5-1-.4-1.9 0-2.4z"/></svg>';
 
 const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4'};
 const ROPA = ['S','M','L','XL'];   // por ahora toda la ropa va de S a XL
@@ -1408,9 +1417,13 @@ function renderCart() {
     <div class="row"><span>Envío</span><span>${ship ? fmt(ship) : 'Gratis'}</span></div>
     <div class="row tot"><span>Total</span><span>${fmt(sub + ship)}</span></div>
     ${checkout
-      ? `<p class="ship">Esta tienda es una muestra: el pago en línea todavía no está conectado. Tu pedido queda guardado en este navegador.</p><button class="btn ghost" id="back">Volver al carrito</button>`
+      ? `<p class="ship">El pago en línea todavía no está conectado: envíanos el pedido por WhatsApp y te confirmamos el pago y el envío.</p><a class="btn wa" href="${orderWa(sub, ship)}" target="_blank" rel="noopener">${WA_IC}<span>Enviar pedido por WhatsApp</span></a><button class="btn ghost" id="back">Volver al carrito</button>`
       : `<button class="btn" id="go"><span>Finalizar compra</span><span class="ar" aria-hidden="true">→</span></button>`}`;
   const bar = $('#shipBar'); void bar.offsetWidth; bar.style.width = w + '%'; barW = w;
+}
+function orderWa(sub, ship) {
+  const lines = cart.map((x, i) => `${i + 1}. ${waLine(byId[x.id], x.color, x.size, x.qty)}`).join('\n');
+  return waUrl(`Hola Da+, quiero hacer este pedido:\n${lines}\nSubtotal: ${fmt(sub)}\nEnvío: ${ship ? fmt(ship) : 'Gratis'}\nTotal: ${fmt(sub + ship)}`);
 }
 const drawer = $('#drawer'), scrim = $('#scrim');
 function openCart(on) {
@@ -1679,7 +1692,7 @@ function renderProd(id) {
       <p class="desc">${esc(p.d)}</p>
       <fieldset class="opt"><legend>Color <span id="pvColor">${esc(p.c[ci])}</span></legend><div class="sw" role="group">${p.c.map((n, i) => `<button data-psw="${i}" style="background:${COL[n]};width:40px;height:40px" aria-label="${n}" aria-pressed="${i === ci}"></button>`).join('')}</div></fieldset>
       <fieldset class="opt"><legend>Talla</legend><div class="sizes">${sizes.map(s => `<button data-size="${s}" aria-pressed="${s === pSize}">${s}</button>`).join('')}</div></fieldset>
-      <div class="buy"><span class="step"><button data-pq="-1" aria-label="Menos">−</button><output id="pq">${pQty}</output><button data-pq="1" aria-label="Más">+</button></span><button class="btn" id="padd"><span>Agregar al carrito</span><span class="ar" aria-hidden="true">+</span></button></div>
+      <div class="buy"><span class="step"><button data-pq="-1" aria-label="Menos">−</button><output id="pq">${pQty}</output><button data-pq="1" aria-label="Más">+</button></span><button class="btn" id="padd"><span>Agregar al carrito</span><span class="ar" aria-hidden="true">+</span></button><a class="btn wa" id="pwa" href="${prodWa()}" target="_blank" rel="noopener">${WA_IC}<span>Pedir por WhatsApp</span></a></div>
       ${(l => l ? `<a class="lab-link" id="labLink" href="${l.href}"><i aria-hidden="true">+</i><span>Combínalo en el Laboratorio<small>Pruébalo con ${esc(l.other)} u otra prenda y llévate las dos.</small></span><span aria-hidden="true">→</span></a>` : '')(labLinkFor(id))}
       <details><summary>Materiales y cuidado</summary><p>${p.cat === 'hogar' ? 'Revisa la etiqueta de cada pieza. Lavar en frío y secar a la sombra.' : 'Lavar a máquina en frío, máximo 30 °C. No usar blanqueador. Secar a la sombra. Planchar a baja temperatura.'}</p></details>
       <details><summary>Envíos y cambios</summary><p>Envío gratis desde $200.000; si no, $12.000. Cambios dentro de los 30 días con la etiqueta intacta. Condiciones de ejemplo.</p></details>
@@ -1687,6 +1700,11 @@ function renderProd(id) {
     <section class="related"><h2>También en ${c.n}</h2><div class="grid">${rel.map((x, i) => card(x, i)).join('')}</div></section>`;
   observe($('#pv'));
 }
+function prodWa() {   // mensaje con la prenda, el color, la talla y la cantidad elegidos
+  const p = byId[curProd];
+  return waUrl(`Hola Da+, quiero pedir:\n${waLine(p, p.c[pick[curProd]], pSize, pQty)}\nRef. ${ref(p)}\n${shopUrl()}#producto-${p.id}`);
+}
+function syncWa() { const a = $('#pwa'); if (a && curProd) a.href = prodWa(); }
 function setMedia(i) {
   const ms = $$('#pvMain .pm'); if (!ms.length) return;
   ms.forEach((m, j) => m.classList.toggle('on', j === i));
@@ -1881,10 +1899,10 @@ document.addEventListener('click', e => {
     $('#pvFlat').innerHTML = art(p.t, p.c[i], true); $('#pvFlatThumb').innerHTML = art(p.t, p.c[i]);
     $('#pvColor').textContent = p.c[i];
     $$('[data-psw]').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    setMedia(2); syncLabLink(); return;
+    setMedia(2); syncLabLink(); syncWa(); return;
   }
-  if (t.dataset.size) { pSize = t.dataset.size; if (ROPA.includes(pSize)) { szPick[curProd] = pSize; $$(`[data-csz="${curProd}"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.z === pSize)); } $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', b === t)); syncLabLink(); return; }
-  if (t.dataset.pq) { pQty = clamp(pQty + +t.dataset.pq, 1, 9); $('#pq').textContent = pQty; return; }
+  if (t.dataset.size) { pSize = t.dataset.size; if (ROPA.includes(pSize)) { szPick[curProd] = pSize; $$(`[data-csz="${curProd}"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.z === pSize)); } $$('[data-size]').forEach(b => b.setAttribute('aria-pressed', b === t)); syncLabLink(); syncWa(); return; }
+  if (t.dataset.pq) { pQty = clamp(pQty + +t.dataset.pq, 1, 9); $('#pq').textContent = pQty; syncWa(); return; }
   if (t.id === 'padd') { addItem(curProd, pick[curProd], pSize, pQty); fly(t, byId[curProd]); return; }
   if (t.dataset.q) { const x = cart[+t.dataset.q]; x.qty += +t.dataset.v; if (x.qty < 1) cart.splice(+t.dataset.q, 1); save(); renderCart(); return; }
   if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); save(); renderCart(); return; }
@@ -1921,7 +1939,7 @@ document.addEventListener('click', e => {
   if (t.dataset.lkTry) { const {g, top, tc, ts, bot, bc, bs} = looks[+t.dataset.lkTry]; Object.assign(LAB, {g, top, tc, ts, bot, bc, bs, view: 'fig'}); renderLab(['top', 'bot']); scrollToY(0); return; }
   if (t.dataset.lkAdd) { addLook(looks[+t.dataset.lkAdd], t); markStep('lleva'); return; }
   if (t.dataset.lkDel) { looks.splice(+t.dataset.lkDel, 1); saveLooks(); renderSaved(); toast('Conjunto quitado'); return; }
-  if (t.closest('#drawer') && t.matches('a')) openCart(false);
+  if (t.closest('#drawer') && t.matches('a') && !t.matches('.wa')) openCart(false);   // el pedido por WhatsApp deja el carrito abierto
   if (t.matches('a[href^="#"]') && t.getAttribute('href') === location.hash) route();   // mismo enlace: vuelve a llevar al sitio
 });
 scrim.addEventListener('click', () => openCart(false));

@@ -512,6 +512,19 @@ Cada prenda tenía 3 colores, pero no los mismos en todas, así que la categorí
 - La guía de tallas recupera la columna XL.
 - Las cuatro tallas caben junto a los colores en las tarjetas de computador; en celular van en la segunda línea.
 
+
+## 13 de diciembre de 2026
+
+### Pedidos por WhatsApp
+> "deja también links a mensajes al whatsapp" (en la tienda web)
+
+Los botones abren el chat del WhatsApp Business de Da+ (**300 118 3534**) con el mensaje ya escrito; el cliente solo toca enviar.
+
+- **Detalle del producto:** botón verde **Pedir por WhatsApp**, debajo de "Agregar al carrito". El mensaje lleva la prenda, el color, la talla, la cantidad, el precio, la referencia y el enlace al producto. Si el cliente cambia el color, la talla o la cantidad, el mensaje se actualiza.
+- **Carrito → Finalizar compra:** botón **Enviar pedido por WhatsApp** con la lista completa, el subtotal, el envío y el total. El aviso cambia a "El pago en línea todavía no está conectado: envíanos el pedido por WhatsApp y te confirmamos el pago y el envío". Tocar el botón no cierra el carrito.
+- **Pie de página:** en "Ayuda" aparece **WhatsApp 300 118 3534**, que abre el chat con "Hola Da+, quiero información".
+- El número y la dirección de la tienda están arriba en el código (`WA` y `SHOP`). El enlace al producto usa la dirección desde donde se abre la tienda; si se abre como archivo local, usa la de GitHub Pages.
+
 ---
 
 ## Cómo se probó
