@@ -543,7 +543,7 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
   - se suavizó el grano del negro para que las telas claras no salieran manchadas;
   - las puntadas del centro de la costura se rellenaron;
   - se quitó el reflejo cian que la foto tenía junto a las costuras.
-- **Pintar en vivo con CSS.** La tela y la costura son rellenos de color recortados por las máscaras. Encima van la sombra (multiplicar) y el brillo (trama). El cambio de color se anima. En telas claras la sombra se suaviza para que no parezcan plateadas.
+- **Pintar en vivo con SVG.** La tela y la costura son rellenos de color recortados por máscaras SVG. Encima van la sombra (multiplicar) y el brillo (trama). El cambio de color se anima. En telas claras la sombra se suaviza para que no parezcan plateadas. Se usan máscaras SVG y no CSS porque Chrome bloquea las máscaras CSS cuando la página se abre como archivo local; así funciona igual con doble clic y en GitHub Pages.
 - **"Hazla tuya", en la página de la prenda.** Tiene:
   - una fila **Tela** y una fila **Costuras**, cada una con 17 colores: los de la casa, más negro, blanco, rojo, naranja, amarillo, verde, verde lima, azul rey, azul marino, morado y rosado;
   - un botón **+** para cualquier otro color ("Color libre #3A7BD5");

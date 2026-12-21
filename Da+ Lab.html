@@ -602,21 +602,17 @@ html.has-rail #cChips{display:none}
 .pm-flat{display:grid;place-items:center;padding:9%}
 .pm-flat svg{width:100%;height:100%}
 @media (hover:hover){.pv-main.zoom img.pm.on,.pv-main.zoom .pm-tee.on{transform:scale(1.8);transform-origin:var(--ox,50%) var(--oy,50%)}}
-/* Camiseta Trazo: la prenda en capas. La silueta recorta todo; la tela y la costura son rellenos de color
-   y encima van la sombra (multiplicar) y el brillo (trama) sacados de la foto original */
-.tee{position:relative;width:100%;height:100%;filter:drop-shadow(0 16px 20px rgba(11,31,42,.2))}
-.tee-in{position:absolute;inset:0;isolation:isolate;-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
-.tee-in>*{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tee-t,.tee-c{transition:background-color .55s var(--ease)}
-.tee-s{transition:opacity .55s var(--ease)}
-.tee-c{-webkit-mask:center/contain no-repeat;mask:center/contain no-repeat}
-.tee-in img{object-fit:contain!important}   /* las capas deben calzar con la máscara aunque la galería o el carrito pidan cover */
-.tee-s{mix-blend-mode:multiply}
+/* Camiseta Trazo: la prenda en capas dentro de un SVG. La silueta recorta todo; la tela y la costura son rellenos de color
+   y encima van la sombra (multiplicar) y el brillo (trama) sacados de la foto original. Son máscaras SVG y no CSS
+   porque Chrome bloquea las máscaras CSS cuando la página se abre como archivo local */
+.tee{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 20px rgba(11,31,42,.2))}
+.tee-t,.tee-c{transition:fill .55s var(--ease)}
+.tee-s{mix-blend-mode:multiply;transition:opacity .55s var(--ease)}
 .tee-b{mix-blend-mode:screen}
 .pm-tee{padding:7% 6% 5%}
 .pv-thumbs .tee{filter:none;padding:5px}
 .it .mini .tee{padding:4px;filter:none}
-@media (prefers-reduced-motion:reduce){.tee-t,.tee-c{transition:none}}
+@media (prefers-reduced-motion:reduce){.tee-t,.tee-c,.tee-s{transition:none}}
 .mix{margin:0 0 26px;padding:18px 18px 6px;border-radius:24px;background:var(--panel)}
 .mix-k{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0 0 14px;font-size:12px;color:var(--mute)}
 .mix-k b{color:var(--ink);font-family:Archivo,sans-serif;font-size:15px;font-stretch:110%;white-space:nowrap}
@@ -1044,9 +1040,12 @@ const colWa = h => { const n = palName(h), x = normHex(h).toUpperCase(); return 
 const mixWa = m => `tela ${colWa(m.tela)}, costuras ${colWa(m.costura)}`;
 const mixQuery = m => `tela=${normHex(m.tela).slice(1)}&costura=${normHex(m.costura).slice(1)}`;
 const teeShade = m => (1 - .32 * clamp((lum(normHex(m.tela)) - .45) / .55)).toFixed(2);   // en telas claras la sombra se suaviza para que no parezcan plateadas
-function teeStack(v, m) {   // v: 'frente' | 'espalda'
-  const mk = n => `-webkit-mask-image:url(${TEE}${v}-${n}.webp);mask-image:url(${TEE}${v}-${n}.webp)`;
-  return `<div class="tee"><div class="tee-in" style="${mk('silueta')}"><i class="tee-t" style="background-color:${m.tela}"></i><i class="tee-c" style="background-color:${m.costura};${mk('costura')}"></i><img class="tee-s" src="${TEE}${v}-sombra.webp" alt="" draggable="false" style="opacity:${teeShade(m)}"><img class="tee-b" src="${TEE}${v}-brillo.webp" alt="" draggable="false"></div></div>`;
+const TEE_H = 1094;   // las capas miden 1000 × 1094
+const TEE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${['frente', 'espalda'].map(v => ['silueta', 'costura'].map(n =>
+  `<mask id="tz-${n.slice(0, 3)}-${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${TEE_H}" style="mask-type:alpha"><image href="${TEE}${v}-${n}.webp" width="1000" height="${TEE_H}"/></mask>`).join('')).join('')}</defs></svg>`;
+function teeStack(v, m) {   // v: 'frente' | 'espalda'; m: {tela, costura}
+  const r = `width="1000" height="${TEE_H}"`;
+  return `<svg class="tee" viewBox="0 0 1000 ${TEE_H}" aria-hidden="true" focusable="false"><g mask="url(#tz-sil-${v})" style="isolation:isolate"><rect class="tee-t" ${r} style="fill:${m.tela}"/><rect class="tee-c" ${r} mask="url(#tz-cos-${v})" style="fill:${m.costura}"/><image class="tee-s" href="${TEE}${v}-sombra.webp" ${r} style="opacity:${teeShade(m)}"/><image class="tee-b" href="${TEE}${v}-brillo.webp" ${r}/></g></svg>`;
 }
 const ROPA = ['S','M','L','XL'];   // por ahora toda la ropa va de S a XL
 const DESDE = 35000;              // precio "desde" que se muestra en la cabecera de todas las categorías
@@ -1732,8 +1731,8 @@ function mixBlock() {   // "Hazla tuya": paleta para la tela y para las costuras
     <div class="mix-acts"><button class="tbtn" id="mxRand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Sorpréndeme</button><button class="tbtn" id="mxReset">Volver al original</button><button class="tbtn" id="mxShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>Compartir diseño</button></div></div>`;
 }
 function paintMix() {   // pinta la camiseta y la ficha con los colores elegidos y deja el enlace al día
-  $$('#pv .tee-t').forEach(e => e.style.backgroundColor = TZ.tela);
-  $$('#pv .tee-c').forEach(e => e.style.backgroundColor = TZ.costura);
+  $$('#pv .tee-t').forEach(e => e.style.fill = TZ.tela);
+  $$('#pv .tee-c').forEach(e => e.style.fill = TZ.costura);
   $$('#pv .tee-s').forEach(e => e.style.opacity = teeShade(TZ));
   $('#pvFlat').innerHTML = art('tee', TZ.tela, true); $('#pvFlatThumb').innerHTML = art('tee', TZ.tela);
   for (const k of ['tela', 'costura']) {
@@ -2057,6 +2056,7 @@ $('#cSort').addEventListener('change', e => catFilter(() => CS.sort = e.target.v
 addEventListener('hashchange', route);
 
 /* ---------- arranque ---------- */
+document.body.insertAdjacentHTML('beforeend', TEE_DEFS);   // máscaras de la Camiseta Trazo, una sola vez para toda la página
 renderStore(); observe(); renderCart(); route();
 requestAnimationFrame(loop);
 document.fonts && document.fonts.ready.then(() => { tk.w = 0; dirty = true; fitLogo(); });
