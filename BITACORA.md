@@ -25,7 +25,7 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
 | `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
 | `img/favicon.png` | Ícono de la pestaña. |
-| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura y mapa de luz; frente y espalda), sacadas de las fotos del cliente. |
+| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura y mapa de luz; frente, espalda y la foto con modelo), sacadas de las fotos del cliente. |
 | `img/*.webp` | Fotos de Pexels de la primera versión. Hoy solo se usa `medellin-noche.webp`; el resto lo usan las copias v1 y v2. |
 
 ---
@@ -590,6 +590,24 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
   - En el carrito, al revisar el pedido, **Enviar con fotos del diseño** manda una foto por cada camiseta.
   - La foto se prepara antes del clic, porque el navegador solo deja abrir el menú justo después de tocar.
   - En computador y al abrir el archivo local el botón no aparece. Ahí queda **Pedir por WhatsApp**, con el enlace al diseño exacto.
+
+### Camiseta Trazo: foto con modelo en la galería, también de colores
+> "podemos incluir esta imagen en la galería de camisa trazo, debe hacérsele nuevo mapeo y que también cambien de color, incluido la pantaloneta que medio se ve en el modelo"
+
+- **Galería.** Ahora tiene cuatro vistas: Frente, Espalda, **En el modelo** y Ficha técnica. La foto con modelo muestra frente y espalda.
+- **Qué se pinta.** La camiseta, las costuras y la **pantaloneta**. La pantaloneta toma el color de la tela para que se vea como conjunto. Piel, pelo, barba, reloj y fondo quedan como en la foto.
+- **Mapeo** (Python, sin máscaras a mano). La ropa es lo oscuro y sin color: la piel tiene color aunque esté en sombra.
+  - Se hace crecer desde puntos dentro de la camiseta y la pantaloneta, así lo que no está conectado (pelo, barba, reloj) queda fuera. La cabeza y el reloj además se excluyen por zona.
+  - Se rellenan los brillos grises de la tela que tocan el borde de la manga.
+  - El borde es suave: se calcula cuánto del píxel es tela frente al lado claro vecino.
+  - El mapa de luz se rellena junto al borde y junto a las costuras, para que la piel o el fondo no aclaren la tela.
+- **Capas:**
+  - `modelo-foto.webp`: la foto base;
+  - `modelo-ropa.webp`: la máscara de la ropa;
+  - `modelo-costura.webp`;
+  - `modelo-luz.webp`.
+- **Cómo se pinta.** Igual que las otras vistas: un SVG con la foto debajo y, encima, la ropa pintada con las mismas rampas. Funciona también como archivo local.
+- **Telas claras.** En blanco y hielo la sombra se suavizó un poco más (en todas las vistas) para que no se vean satinadas ni metálicas.
 
 ---
 

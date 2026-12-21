@@ -601,13 +601,14 @@ html.has-rail #cChips{display:none}
 .pm.on{visibility:visible;clip-path:inset(0);z-index:1;transition:clip-path .9s var(--io),visibility 0s,transform .7s var(--ease)}
 .pm-flat{display:grid;place-items:center;padding:9%}
 .pm-flat svg{width:100%;height:100%}
-@media (hover:hover){.pv-main.zoom img.pm.on,.pv-main.zoom .pm-tee.on{transform:scale(1.8);transform-origin:var(--ox,50%) var(--oy,50%)}}
+@media (hover:hover){.pv-main.zoom img.pm.on,.pv-main.zoom .pm-tee.on,.pv-main.zoom .pm-foto.on{transform:scale(1.8);transform-origin:var(--ox,50%) var(--oy,50%)}}
 /* Camiseta Trazo: un SVG con el mapa de luz de la foto. La silueta recorta todo; un filtro convierte la luz en el color de la
    tela y otro en el de las costuras (recortadas por su máscara). Son máscaras y filtros SVG porque Chrome bloquea las máscaras
    CSS cuando la página se abre como archivo local */
 .tee{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 20px rgba(11,31,42,.2))}
 .pm-tee{padding:7% 6% 5%}
 .pv-thumbs .tee{filter:none;padding:5px}
+.tee.tee-foto,.pv-thumbs .tee-foto{filter:none;padding:0}
 .it .mini .tee{padding:4px;filter:none}
 /* colores estándar y botón Personalizar */
 .std-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
@@ -1057,8 +1058,8 @@ const mixWa = (p, m) => { const i = stdIdx(p, m); return i >= 0 ? `color estánd
 const unitP = (p, m) => p.custom && m && stdIdx(p, m) < 0 ? p.pp : p.p;   // si la personalizada coincide con un color estándar, vale lo del estándar
 const mixQuery = m => `tela=${normHex(m.tela).slice(1)}&costura=${normHex(m.costura).slice(1)}`;
 const TEE_H = 1094;   // las capas miden 1000 × 1094
-const TEE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${['frente', 'espalda'].map(v => ['silueta', 'costura'].map(n =>
-  `<mask id="tz-${n.slice(0, 3)}-${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${TEE_H}" style="mask-type:alpha"><image href="${TEE}${v}-${n}.webp" width="1000" height="${TEE_H}"/></mask>`).join('')).join('')}</defs></svg>`;
+const TEE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${[['frente', 'silueta'], ['espalda', 'silueta'], ['modelo', 'ropa']].map(([v, sl]) => [['sil', sl], ['cos', 'costura']].map(([id, n]) =>
+  `<mask id="tz-${id}-${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${TEE_H}" style="mask-type:alpha"><image href="${TEE}${v}-${n}.webp" width="1000" height="${TEE_H}"/></mask>`).join('')).join('')}</defs></svg>`;
 /* Luz de la Camiseta Trazo. La foto se volvió un mapa de luz (gris = logaritmo de la luz de cada punto) y cada color elegido
    se convierte en una rampa: en la sombra el mismo color, más profundo y con un leve giro de tono lejos del amarillo
    (amarillo → ámbar, lima → verde, cian → azul); en la luz, un poco más claro. Así la sombra no se ve gris ni sucia.
@@ -1080,7 +1081,7 @@ const tzRamp = (() => {
     const c = [1, 3, 5].map(i => lin(parseInt(hex.slice(i, i + 2), 16) / 255)), Y0 = .2126 * c[0] + .7152 * c[1] + .0722 * c[2];
     const [L0, a0, b0] = lab(c), C0 = Math.hypot(a0, b0), h0 = Math.atan2(b0, a0), d = Math.atan2(Math.sin(h0 - 100 * D), Math.cos(h0 - 100 * D));
     const giro = 28 * D * Math.tanh((d - 12 * D) / (10 * D)) * cl(.55 + .45 * Math.cos(Math.abs(d) - 60 * D)) * cl(C0 / .06);
-    const tela = zona === 'tela', op = tela ? 1 - .32 * cl((Y0 - .45) / .55) : 1, hmax = .05 * cl((.85 - L0) / .35) + 1e-6;
+    const tela = zona === 'tela', op = tela ? 1 - .48 * cl((Y0 - .45) / .55) : 1, hmax = .05 * cl((.85 - L0) / .35) + 1e-6;
     const out = [[], [], []];
     for (let i = 0; i < n; i++) {
       const E = 2 ** (LMIN + i / (n - 1) * (LMAX - LMIN));
@@ -1097,9 +1098,9 @@ const tzRamp = (() => {
 const tv = a => a.map(x => x.toFixed(4)).join(' ');
 const teeFilt = (id, r) => `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, j) => `<feFunc${c} type="table" tableValues="${tv(r[j])}"/>`).join('')}</feComponentTransfer></filter>`;
 let teeN = 0;
-function teeStack(v, m) {   // v: 'frente' | 'espalda'; m: {tela, costura}
-  const n = ++teeN, r = `width="1000" height="${TEE_H}"`, src = `href="${TEE}${v}-luz.webp" ${r}`;
-  return `<svg class="tee" viewBox="0 0 1000 ${TEE_H}" aria-hidden="true" focusable="false"><defs>${teeFilt('tzt' + n, tzRamp(m.tela, 'tela'))}${teeFilt('tzc' + n, tzRamp(m.costura, 'costura'))}</defs><g mask="url(#tz-sil-${v})"><image ${src} filter="url(#tzt${n})"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-cos-${v})"/></g></svg>`;
+function teeStack(v, m) {   // v: 'frente' | 'espalda' | 'modelo' (la foto con modelo: solo se pinta la ropa, camiseta y pantaloneta); m: {tela, costura}
+  const n = ++teeN, r = `width="1000" height="${TEE_H}"`, src = `href="${TEE}${v}-luz.webp" ${r}`, foto = v === 'modelo';
+  return `<svg class="tee${foto ? ' tee-foto' : ''}" viewBox="0 0 1000 ${TEE_H}"${foto ? ' preserveAspectRatio="xMidYMid slice"' : ''} aria-hidden="true" focusable="false"><defs>${teeFilt('tzt' + n, tzRamp(m.tela, 'tela'))}${teeFilt('tzc' + n, tzRamp(m.costura, 'costura'))}</defs>${foto ? `<image href="${TEE}modelo-foto.webp" ${r}/>` : ''}<g mask="url(#tz-sil-${v})"><image ${src} filter="url(#tzt${n})"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-cos-${v})"/></g></svg>`;
 }
 let tzShown = null, tzAnim = 0;   // rampas que se ven en la página de la prenda y animación en curso
 function teePaint(svgs, m) {   // cambia los colores de las camisetas dadas, con una transición corta
@@ -1900,18 +1901,20 @@ function renderProd(id, qs) {
     <div class="pv-gal">
       <div class="pv-main bg-${p.cat}" id="pvMain" style="view-transition-name:art" data-cursor="Zoom">
         ${p.custom ? `<div class="pm pm-tee on" role="img" aria-label="${esc(p.n)} de frente, con los colores elegidos">${teeStack('frente', TZ)}</div>
-        <div class="pm pm-tee" role="img" aria-label="${esc(p.n)} de espalda, con los colores elegidos">${teeStack('espalda', TZ)}</div>`
+        <div class="pm pm-tee" role="img" aria-label="${esc(p.n)} de espalda, con los colores elegidos">${teeStack('espalda', TZ)}</div>
+        <div class="pm pm-foto" role="img" aria-label="${esc(p.n)} puesta en un modelo, de frente y de espalda, con los colores elegidos">${teeStack('modelo', TZ)}</div>`
         : `<img class="pm on" src="${img(p)}" alt="${esc(p.n)}, foto de ejemplo">
         <img class="pm" src="${img(p, 2)}" alt="${esc(p.n)}, otra vista de ejemplo">`}
         <div class="pm pm-flat paper" id="pvFlat">${art(p.t, p.custom ? TZ.tela : p.c[ci], true)}</div>
-        <span class="mono pv-idx" id="pvIdx">01 / 03 — ${p.custom ? 'Frente' : 'Foto'}</span>
+        <span class="mono pv-idx" id="pvIdx">01 / 0${p.custom ? 4 : 3} — ${p.custom ? 'Frente' : 'Foto'}</span>
       </div>
       <div class="pv-thumbs" role="group" aria-label="Vistas del producto">
         ${p.custom ? `<button data-m="0" aria-pressed="true" aria-label="Ver de frente">${teeStack('frente', TZ)}</button>
-        <button data-m="1" aria-pressed="false" aria-label="Ver de espalda">${teeStack('espalda', TZ)}</button>`
+        <button data-m="1" aria-pressed="false" aria-label="Ver de espalda">${teeStack('espalda', TZ)}</button>
+        <button data-m="2" aria-pressed="false" aria-label="Ver en el modelo">${teeStack('modelo', TZ)}</button>`
         : `<button data-m="0" aria-pressed="true" aria-label="Ver foto"><img src="${img(p)}" alt=""></button>
         <button data-m="1" aria-pressed="false" aria-label="Ver otra foto"><img src="${img(p, 2)}" alt=""></button>`}
-        <button data-m="2" aria-pressed="false" aria-label="Ver ficha técnica" class="paper" id="pvFlatThumb">${art(p.t, p.custom ? TZ.tela : p.c[ci])}</button>
+        <button data-m="${p.custom ? 3 : 2}" aria-pressed="false" aria-label="Ver ficha técnica" class="paper" id="pvFlatThumb">${art(p.t, p.custom ? TZ.tela : p.c[ci])}</button>
       </div>
     </div>
     <div>
@@ -1947,9 +1950,10 @@ function setMedia(i) {
   const ms = $$('#pvMain .pm'); if (!ms.length) return;
   ms.forEach((m, j) => m.classList.toggle('on', j === i));
   $$('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === i));
-  $('#pvIdx').textContent = `0${i + 1} / 03 — ${(byId[curProd].custom ? ['Frente', 'Espalda'] : ['Foto', 'Detalle']).concat('Ficha técnica')[i]}`;
-  $('#pvMain').dataset.cursor = i < 2 ? 'Zoom' : 'Ficha';
-  if (i === 2) drawIn($('#pvFlat svg'), 1100);
+  const n = ms.length;   // la ficha técnica siempre es la última
+  $('#pvIdx').textContent = `0${i + 1} / 0${n} — ${(byId[curProd].custom ? ['Frente', 'Espalda', 'En el modelo'] : ['Foto', 'Detalle']).concat('Ficha técnica')[i]}`;
+  $('#pvMain').dataset.cursor = i < n - 1 ? 'Zoom' : 'Ficha';
+  if (i === n - 1) drawIn($('#pvFlat svg'), 1100);
 }
 
 /* ---------- rutas ---------- */
