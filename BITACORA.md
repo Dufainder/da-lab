@@ -25,6 +25,7 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
 | `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
 | `img/favicon.png` | Ícono de la pestaña. |
+| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura, sombra y brillo; frente y espalda), sacadas de las fotos del cliente. |
 | `img/*.webp` | Fotos de Pexels de la primera versión. Hoy solo se usa `medellin-noche.webp`; el resto lo usan las copias v1 y v2. |
 
 ---
@@ -524,6 +525,35 @@ Los botones abren el chat del WhatsApp Business de Da+ (**300 118 3534**) con el
 - **Carrito → Finalizar compra:** botón **Enviar pedido por WhatsApp** con la lista completa, el subtotal, el envío y el total. El aviso cambia a "El pago en línea todavía no está conectado: envíanos el pedido por WhatsApp y te confirmamos el pago y el envío". Tocar el botón no cierra el carrito.
 - **Pie de página:** en "Ayuda" aparece **WhatsApp 300 118 3534**, que abre el chat con "Hola Da+, quiero información".
 - El número y la dirección de la tienda están arriba en el código (`WA` y `SHOP`). El enlace al producto usa la dirección desde donde se abre la tienda; si se abre como archivo local, usa la de GitHub Pages.
+
+## 20 de diciembre de 2026
+
+### Camiseta Trazo: el cliente elige el color de la tela y de las costuras
+> "quiero que mapees el color y las costuras, para que en la página para esta prenda en hombre en específico el usuario tenga una paleta de colores distintos, para las costuras y para el color [de la tela] que él pueda jugar con él y tener todas las opciones de colores"
+
+La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiva negra con costuras cian, **$89.000**. Las fotos son las del cliente, frente y espalda.
+
+- **Mapeo de la prenda.** Un script (Python con PIL y numpy) separa cada foto en cuatro capas. No hubo que dibujar máscaras a mano:
+  - silueta de la prenda;
+  - costuras (el cian);
+  - sombra de las arrugas;
+  - brillo de la tela.
+
+  Hubo tres ajustes:
+  - se suavizó el grano del negro para que las telas claras no salieran manchadas;
+  - las puntadas del centro de la costura se rellenaron;
+  - se quitó el reflejo cian que la foto tenía junto a las costuras.
+- **Pintar en vivo con CSS.** La tela y la costura son rellenos de color recortados por las máscaras. Encima van la sombra (multiplicar) y el brillo (trama). El cambio de color se anima. En telas claras la sombra se suaviza para que no parezcan plateadas.
+- **"Hazla tuya", en la página de la prenda.** Tiene:
+  - una fila **Tela** y una fila **Costuras**, cada una con 17 colores: los de la casa, más negro, blanco, rojo, naranja, amarillo, verde, verde lima, azul rey, azul marino, morado y rosado;
+  - un botón **+** para cualquier otro color ("Color libre #3A7BD5");
+  - **Sorpréndeme** (siempre con contraste entre tela y costura), **Volver al original** y **Compartir diseño**.
+
+  Las miniaturas **Frente** y **Espalda** también cambian de color. Con el mouse encima se puede hacer zoom.
+- **Enlace con la combinación:** `#producto-camiseta-trazo?tela=d7263d&costura=ffd23f`. Quien lo abre ve esa misma camiseta.
+- **Carrito y WhatsApp.** Cada combinación va en su propia línea, con dos puntos de color y una miniatura de la camiseta pintada. El mensaje dice, por ejemplo, "tela Rojo (#D7263D), costuras Amarillo (#FFD23F)". Desde la tarjeta o desde el Laboratorio se agrega con la tela elegida y costuras cian.
+- **Nombre viejo.** Los enlaces, carritos y conjuntos guardados con `camiseta-ritmo` pasan solos a la Camiseta Trazo. En la tienda y en el Laboratorio aparece con 3 colores destacados (Negro, Gris y Hielo). "Negro" se agregó a los colores de la tienda.
+- **Fotos de la tarjeta:** `img/ai/camiseta-trazo.webp` y `-2.webp`. Son la camiseta original sin fondo. Las fotos de la Camiseta Ritmo siguen en `img/ai/` por las copias viejas.
 
 ---
 
