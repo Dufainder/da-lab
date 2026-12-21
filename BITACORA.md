@@ -25,7 +25,7 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
 | `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
 | `img/favicon.png` | Ícono de la pestaña. |
-| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura, sombra y brillo; frente y espalda), sacadas de las fotos del cliente. |
+| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura y mapa de luz; frente y espalda), sacadas de las fotos del cliente. |
 | `img/*.webp` | Fotos de Pexels de la primera versión. Hoy solo se usa `medellin-noche.webp`; el resto lo usan las copias v1 y v2. |
 
 ---
@@ -554,6 +554,42 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - **Carrito y WhatsApp.** Cada combinación va en su propia línea, con dos puntos de color y una miniatura de la camiseta pintada. El mensaje dice, por ejemplo, "tela Rojo (#D7263D), costuras Amarillo (#FFD23F)". Desde la tarjeta o desde el Laboratorio se agrega con la tela elegida y costuras cian.
 - **Nombre viejo.** Los enlaces, carritos y conjuntos guardados con `camiseta-ritmo` pasan solos a la Camiseta Trazo. En la tienda y en el Laboratorio aparece con 3 colores destacados (Negro, Gris y Hielo). "Negro" se agregó a los colores de la tienda.
 - **Fotos de la tarjeta:** `img/ai/camiseta-trazo.webp` y `-2.webp`. Son la camiseta original sin fondo. Las fotos de la Camiseta Ritmo siguen en `img/ai/` por las copias viejas.
+
+### Camiseta Trazo: sombras con el color, 3 colores estándar y foto para WhatsApp
+> "podemos hacer un mejor tratamiento, que las sombras se vean más natural al color seleccionado. … para cada prenda se manejan 3 colores estándar. En la web el usuario debe escoger personalizar, para escoger colores. La camisa vale 60 mil color estándar y 80 mil personalizada, que al escribir al WhatsApp es posible que en el mensaje se incluya imagen del producto?"
+
+- **Sombras con el color.** Antes la sombra era un gris que se multiplicaba sobre el color, así que el amarillo y el verde lima se veían sucios (oliva) en los pliegues. Ahora:
+  - **Mapa de luz.** Las capas de sombra y brillo se cambiaron por un **mapa de luz** por vista (`*-luz.webp`, sin pérdida). Guarda cuánta luz recibe cada punto, en escala logarítmica, y está más suavizado para quitar el grano del negro de la foto.
+  - **Rampa por color.** Cada color elegido se vuelve una rampa, calculada en OKLab:
+    - en la sombra, el mismo color más profundo, que pierde poco croma;
+    - con un leve giro de tono lejos del amarillo: amarillo → ámbar, lima → verde, cian → azul, rojo → carmesí;
+    - en telas casi neutras, la sombra se enfría un poco;
+    - en la luz, un poco más claro.
+  - **Contraste igual.** Se conserva el contraste de la versión anterior.
+  - **En la página.** La rampa se aplica con un filtro SVG (`feComponentTransfer`), así sigue funcionando al abrir el archivo local. Al cambiar de color, la rampa se anima.
+  - **Verificación.** La misma cuenta está en el script de Python con el que se ajustó: las rampas de la página y las de Python dan exactamente lo mismo.
+- **3 colores estándar, $60.000:**
+  - Negro con costuras cian
+  - Tinta con costuras magenta
+  - Hielo con costuras tinta
+
+  Son las muestras de la tarjeta y de la página, con un anillo del color de la costura. En el producto: `c` es la tela, `cos` la costura, `p` el precio estándar y `pp` el personalizado.
+- **Personalizar, $80.000.** El botón **Personalizar** abre "Hazla tuya" (la paleta, el color libre, Sorpréndeme y Compartir diseño). **Volver a los estándar** lo cierra.
+  - El precio cambia en vivo y dice "Color estándar" o "Personalizada".
+  - Si la combinación personalizada es igual a una estándar, vale $60.000.
+  - Un enlace con colores que no son estándar abre la página con Personalizar abierto.
+- **Carrito y pedido.** Cada línea cobra su precio:
+  - el estándar dice "color estándar, Negro con costuras cian";
+  - la personalizada dice "personalizada, tela Rojo (#D7263D), costuras Blanco (#FFFFFF)".
+
+  Lo guardado de antes pasa solo al esquema nuevo. La Camiseta Ritmo toma el color estándar de su tela.
+- **Foto del diseño para WhatsApp.** Un enlace `wa.me` solo lleva texto. Por eso, en el celular (donde el navegador deja compartir archivos) aparece **Enviar con foto del diseño**:
+  - La página arma una imagen de 1080 × 1080 con frente y espalda, el nombre, la tela, las costuras, la talla y el precio. Usa las mismas rampas, en un canvas.
+  - Abre el menú de compartir del sistema con esa foto y el pedido escrito. El cliente elige WhatsApp y el chat de Da+.
+  - El texto también queda copiado, por si WhatsApp no lo pega.
+  - En el carrito, al revisar el pedido, **Enviar con fotos del diseño** manda una foto por cada camiseta.
+  - La foto se prepara antes del clic, porque el navegador solo deja abrir el menú justo después de tocar.
+  - En computador y al abrir el archivo local el botón no aparece. Ahí queda **Pedir por WhatsApp**, con el enlace al diseño exacto.
 
 ---
 
