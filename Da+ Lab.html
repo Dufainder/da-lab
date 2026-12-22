@@ -609,6 +609,7 @@ html.has-rail #cChips{display:none}
 .pm-tee{padding:7% 6% 5%}
 .pv-thumbs .tee{filter:none;padding:5px}
 .tee.tee-foto,.pv-thumbs .tee-foto{filter:none;padding:0}
+.pm-foto{background:#FEFEFE}   /* la foto del modelo se ve entera; lo que sobra del marco toma el blanco de su fondo */
 .it .mini .tee{padding:4px;filter:none}
 /* colores estándar y botón Personalizar */
 .std-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
@@ -1036,9 +1037,9 @@ const shopUrl = () => location.protocol.startsWith('http') ? location.origin + l
 const waLine = (p, color, size, qty, unit = p.p) => `${p.n} — ${color}${size !== 'Única' ? ', talla ' + size : ''} × ${qty}: ${fmt(unit * qty)}`;
 const WA_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2-.4.5-.6.8-.6h.5l1 2.1-.7.8a5.4 5.4 0 0 0 2.5 2.5l.8-.7 2.1 1v.5c0 .3-.2.6-.6.8-.6.3-1.5.4-2.5-.1a9 9 0 0 1-3.9-3.9c-.5-1-.4-1.9 0-2.4z"/></svg>';
 
-const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4', Negro:'#141414'};
+const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4', Negro:'#141414', 'Verde salvia':'#4D8F6D', Blanco:'#FFFFFF', 'Azul rey':'#2747B8'};
 /* Camiseta Trazo: el cliente elige el color de la tela y el de las costuras (de la paleta o uno libre) */
-const PAL = [['Negro','#141414'], ['Tinta','#1b2b36'], ['Azul marino','#1f2a56'], ['Azul rey','#2747b8'], ['Cian','#00bcd8'], ['Verde','#1e8c4e'], ['Verde lima','#9be22d'], ['Amarillo','#ffd23f'],
+const PAL = [['Negro','#141414'], ['Tinta','#1b2b36'], ['Azul marino','#1f2a56'], ['Azul rey','#2747b8'], ['Cian','#00bcd8'], ['Verde','#1e8c4e'], ['Verde salvia','#4d8f6d'], ['Verde lima','#9be22d'], ['Amarillo','#ffd23f'],
   ['Naranja','#ff7a1a'], ['Rojo','#d7263d'], ['Magenta','#d9007e'], ['Rosado','#f49ac1'], ['Morado','#6b3fa0'], ['Arena','#d9cbb0'], ['Gris','#8a9aa4'], ['Hielo','#eef7f9'], ['Blanco','#ffffff']];
 const TZ0 = {tela: '#141414', costura: '#00bcd8'};   // la camiseta tal como está en la foto
 const TZ = {...TZ0};                                  // la combinación que el cliente está armando
@@ -1098,9 +1099,9 @@ const tzRamp = (() => {
 const tv = a => a.map(x => x.toFixed(4)).join(' ');
 const teeFilt = (id, r) => `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, j) => `<feFunc${c} type="table" tableValues="${tv(r[j])}"/>`).join('')}</feComponentTransfer></filter>`;
 let teeN = 0;
-function teeStack(v, m) {   // v: 'frente' | 'espalda' | 'modelo' (la foto con modelo: solo se pinta la ropa, camiseta y pantaloneta); m: {tela, costura}
+function teeStack(v, m, entera) {   // v: 'frente' | 'espalda' | 'modelo' (la foto con modelo: solo se pinta la ropa, camiseta y pantaloneta); m: {tela, costura}; entera: la foto completa, sin recortar los lados
   const n = ++teeN, r = `width="1000" height="${TEE_H}"`, src = `href="${TEE}${v}-luz.webp" ${r}`, foto = v === 'modelo';
-  return `<svg class="tee${foto ? ' tee-foto' : ''}" viewBox="0 0 1000 ${TEE_H}"${foto ? ' preserveAspectRatio="xMidYMid slice"' : ''} aria-hidden="true" focusable="false"><defs>${teeFilt('tzt' + n, tzRamp(m.tela, 'tela'))}${teeFilt('tzc' + n, tzRamp(m.costura, 'costura'))}</defs>${foto ? `<image href="${TEE}modelo-foto.webp" ${r}/>` : ''}<g mask="url(#tz-sil-${v})"><image ${src} filter="url(#tzt${n})"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-cos-${v})"/></g></svg>`;
+  return `<svg class="tee${foto ? ' tee-foto' : ''}" viewBox="0 0 1000 ${TEE_H}"${foto ? ` preserveAspectRatio="xMidYMid ${entera ? 'meet' : 'slice'}"` : ''} aria-hidden="true" focusable="false"><defs>${teeFilt('tzt' + n, tzRamp(m.tela, 'tela'))}${teeFilt('tzc' + n, tzRamp(m.costura, 'costura'))}</defs>${foto ? `<image href="${TEE}modelo-foto.webp" ${r}/>` : ''}<g mask="url(#tz-sil-${v})"><image ${src} filter="url(#tzt${n})"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-cos-${v})"/></g></svg>`;
 }
 let tzShown = null, tzAnim = 0;   // rampas que se ven en la página de la prenda y animación en curso
 function teePaint(svgs, m) {   // cambia los colores de las camisetas dadas, con una transición corta
@@ -1187,7 +1188,7 @@ const P = [
   {id:'falda-ola', n:'Falda Ola', cat:'mujer', t:'falda', p:139000, c:['Tinta','Arena','Hielo'], d:'Midi, con pliegues que se mueven al caminar y pretina elástica atrás.'},
   {id:'buzo-calma', n:'Buzo Calma', cat:'mujer', t:'hoodie', p:179000, c:['Arena','Hielo','Tinta'], d:'Oversize, felpa por dentro y capota amplia. Para los días de calma.'},
   {id:'camisa-lino', n:'Camisa Lino', cat:'hombre', t:'camisa', p:159000, c:['Arena','Hielo','Gris'], tag:'Nuevo', d:'Lino y algodón, cuello clásico y botones de concha. Se arruga bonito.'},
-  {id:'camiseta-trazo', n:'Camiseta Trazo', cat:'hombre', t:'tee', p:60000, pp:80000, c:['Negro','Tinta','Hielo'], cos:['Cian','Magenta','Tinta'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, mangas raglán y costuras a contraste. Viene en tres colores, o personalízala: tú eliges el color de la tela y el de las costuras.'},
+  {id:'camiseta-trazo', n:'Camiseta Trazo', cat:'hombre', t:'tee', p:60000, pp:80000, c:['Negro','Negro','Blanco'], cos:['Cian','Verde salvia','Azul rey'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, mangas raglán y costuras a contraste. Viene en tres colores, o personalízala: tú eliges el color de la tela y el de las costuras.'},
   {id:'pantalon-chino', n:'Pantalón Chino', cat:'hombre', t:'pantalon', p:179000, c:['Arena','Gris','Hielo'], d:'Algodón con un toque de elastano, bota recta y bolsillos profundos.'},
   {id:'bermuda-puerto', n:'Bermuda Puerto', cat:'hombre', t:'shorts', p:109000, c:['Hielo','Arena','Gris'], d:'Largo a la rodilla, pretina con cordón y bolsillos laterales.'},
   {id:'buzo-norte', n:'Buzo Norte', cat:'hombre', t:'hoodie', p:189000, c:['Gris','Arena','Hielo'], d:'Felpa por dentro, capota con cordón y bolsillo canguro.'},
@@ -1208,15 +1209,16 @@ const ref = p => `${CAT[p.cat].code}-${String(P.indexOf(p) + 1).padStart(2, '0')
 
 /* ---------- dibujos de ficha técnica ---------- */
 const lum = h => { const n = parseInt(h.slice(1), 16); return .2126*((n>>16)/255) + .7152*((n>>8&255)/255) + .0722*((n&255)/255); };
-function art(t, name, draw, at) {
+function art(t, name, draw, at, cos) {   // cos: color de las costuras (Camiseta Trazo); sin él, las puntadas van en un tono neutro
   const hex = COL[name] || name, light = lum(hex) > .55;
   const st = light ? 'rgba(11,31,42,.45)' : 'rgba(255,255,255,.62)';
+  const pc = cos ? COL[cos] || cos : st, pw = cos ? 1.6 : 1.2;
   const acc = name === 'Cian' ? '#D9007E' : '#00BCD8';
   const dr = draw ? ' class="dr fl" pathLength="1"' : ' class="fl"';
   const O = 'stroke="var(--line)" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"';
   const F = (d, f = hex) => `<path${dr} d="${d}" fill="${f}" ${O}/>`;
   const L = d => `<path${draw ? ' class="dr" pathLength="1"' : ''} d="${d}" fill="none" ${O}/>`;
-  const S = d => `<path class="st" d="${d}" fill="none" stroke="${st}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+  const S = d => `<path class="st" d="${d}" fill="none" stroke="${pc}" stroke-width="${pw}" stroke-dasharray="3 3"/>`;
   const sh = 'rgba(0,0,0,.16)';
   const logo = (x, y, s, c = st, a = 'start') => `<text class="st" x="${x}" y="${y}" font-size="${s}" font-weight="900" font-family="Archivo,sans-serif" font-stretch="125%" text-anchor="${a}" fill="${c}">Da+</text>`;
   const hoodBody = 'M60 46 L82 32 L118 32 L140 46 L170 150 L150 156 L140 100 L140 204 L60 204 L60 100 L50 156 L30 150 Z';
@@ -1260,18 +1262,20 @@ const PLUS = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
 
 /* ---------- tarjetas ---------- */
 const stdBg = m => `radial-gradient(circle,${m.tela} 0 40%,${m.costura} 43% 62%,${m.tela} 65%)`;   // tela con el anillo de la costura
+const colName = (p, i) => p.custom ? `${p.c[i]}/${p.cos[i].toLowerCase()}` : p.c[i];   // la personalizable: tela/costura
+const colBg = (p, i) => p.custom ? stdBg(stdMix(p, i)) : COL[p.c[i]];
 function card(p, i = 0, shown) {
-  const c = p.c[pick[p.id]];
+  const c = colName(p, pick[p.id]);
   return `<article class="card${shown ? ' in' : ''}" data-id="${p.id}" data-rv style="--i:${i % 4}">
     <a class="card-art bg-${p.cat}" href="#producto-${p.id}" aria-label="Ver ${esc(p.n)}" data-cursor="Ver" draggable="false">
       <img class="im1" src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false">
       <img class="im2" src="${img(p, 2)}" alt="" loading="lazy" decoding="async" draggable="false">
-      <span class="flat">${art(p.t, c)}</span>
+      <span class="flat">${art(p.t, p.c[pick[p.id]], false, null, p.cos?.[pick[p.id]])}</span>
       ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="mono cnum">${ref(p)}</span>
     </a>
     <div class="card-row"><div><h3><a href="#producto-${p.id}" draggable="false">${esc(p.n)}</a></h3><p class="pr">${fmt(p.p)} · <span class="cc">${esc(c)}</span></p></div>
     <button class="qadd mag" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al carrito">${PLUS}</button></div>
-    <div class="card-opts"><div class="sw" role="group" aria-label="Colores de ${esc(p.n)}">${p.c.map((n, j) => `<button data-sw="${p.id}" data-i="${j}" style="background:${p.custom ? stdBg(stdMix(p, j)) : COL[n]}" aria-label="${p.custom ? stdName(p, j) : n}" aria-pressed="${j === pick[p.id]}"></button>`).join('')}</div>
+    <div class="card-opts"><div class="sw" role="group" aria-label="Colores de ${esc(p.n)}">${p.c.map((n, j) => `<button data-sw="${p.id}" data-i="${j}" style="background:${colBg(p, j)}" aria-label="${p.custom ? stdName(p, j) : n}" aria-pressed="${j === pick[p.id]}"></button>`).join('')}</div>
     ${p.cat === 'hogar' ? '<span class="mono csz-u">Talla única</span>' : `<div class="csz" role="group" aria-label="Tallas de ${esc(p.n)}">${ROPA.map(z => `<button data-csz="${p.id}" data-z="${z}" aria-label="Talla ${z}" aria-pressed="${z === (szPick[p.id] || 'M')}">${z}</button>`).join('')}</div>`}</div>
   </article>`;
 }
@@ -1444,7 +1448,7 @@ function labFromHash(h) {   // #laboratorio?mujer.blusa-aire.1.M.falda-ola.0.S
 }
 function figure(L, draw) {   // maniquí con las dos prendas puestas
   const tp = byId[L.top], bt = byId[L.bot];
-  return `<svg class="fig" viewBox="0 0 300 510" role="img" aria-label="Maniquí con ${esc(tp.n)} ${tp.c[L.tc]} y ${esc(bt.n)} ${bt.c[L.bc]}">
+  return `<svg class="fig" viewBox="0 0 300 510" role="img" aria-label="Maniquí con ${esc(tp.n)} ${colName(tp, L.tc)} y ${esc(bt.n)} ${colName(bt, L.bc)}">
     <ellipse cx="150" cy="494" rx="86" ry="7" fill="var(--line)" opacity=".12"/>
     <g class="body"><ellipse cx="150" cy="52" rx="23" ry="28"/><path d="M140 72h20v52h-20z"/><path d="M112 118H188L182 292H118Z"/>
       <path d="M115 280H149L144 474H125Z"/><path d="M151 280H185L175 474H156Z"/><ellipse cx="133" cy="481" rx="17" ry="7"/><ellipse cx="167" cy="481" rx="17" ry="7"/>
@@ -1477,15 +1481,15 @@ function renderLab(changed) {
   const tp = byId[LAB.top], bt = byId[LAB.bot], a = tp.c[LAB.tc], b = bt.c[LAB.bc], o = OUT[LAB.g];
   $$('[data-lg]').forEach(x => x.setAttribute('aria-pressed', x.dataset.lg === LAB.g));
   const opts = (ids, part) => ids.map(id => { const p = byId[id]; return `<button class="opt-card" data-lp="${part}|${id}" aria-pressed="${LAB[part] === id}"><img src="${img(p)}" alt="" loading="lazy"><span><b>${esc(p.n)}</b><small>${fmt(p.p)}</small></span></button>`; }).join('');
-  const sws = (p, part, ci) => p.c.map((n, i) => `<button data-lc="${part}|${i}" style="background:${COL[n]}" aria-label="${n}" aria-pressed="${i === ci}"></button>`).join('');
+  const sws = (p, part, ci) => p.c.map((n, i) => `<button data-lc="${part}|${i}" style="background:${colBg(p, i)}" aria-label="${colName(p, i)}" aria-pressed="${i === ci}"></button>`).join('');
   const szs = (part, cur) => ROPA.map(z => `<button data-lz="${part}|${z}" aria-pressed="${z === cur}">${z}</button>`).join('');
   $('#optTop').innerHTML = opts(o.top, 'top'); $('#optBot').innerHTML = opts(o.bot, 'bot');
   $('#cntTop').textContent = `${o.top.length} opciones`; $('#cntBot').textContent = `${o.bot.length} opciones`;
   $('#swTop').innerHTML = sws(tp, 'top', LAB.tc); $('#swBot').innerHTML = sws(bt, 'bot', LAB.bc);
-  $('#cnTop').textContent = a; $('#cnBot').textContent = b;
+  $('#cnTop').textContent = colName(tp, LAB.tc); $('#cnBot').textContent = colName(bt, LAB.bc);
   $('#szTop').innerHTML = szs('ts', LAB.ts); $('#szBot').innerHTML = szs('bs', LAB.bs);
   $('#labFig').innerHTML = figure(LAB, !!changed);
-  $('#labPhotos').innerHTML = [[tp, a, 'Arriba'], [bt, b, 'Abajo']].map(([p, c, w]) => `<figure><img src="${img(p)}" alt="${esc(p.n)}, foto de ejemplo"><figcaption><i style="background:${COL[c]}"></i>${w}: ${esc(p.n)} · ${c}</figcaption></figure>`).join('') + '<span class="note">Fotos de ejemplo · el color elegido se ve en el Probador</span>';
+  $('#labPhotos').innerHTML = [[tp, LAB.tc, 'Arriba'], [bt, LAB.bc, 'Abajo']].map(([p, ci, w]) => `<figure><img src="${img(p)}" alt="${esc(p.n)}, foto de ejemplo"><figcaption><i style="background:${colBg(p, ci)}"></i>${w}: ${esc(p.n)} · ${colName(p, ci)}</figcaption></figure>`).join('') + '<span class="note">Fotos de ejemplo · el color elegido se ve en el Probador</span>';
   $$('[data-lv]').forEach(x => x.setAttribute('aria-selected', x.dataset.lv === LAB.view));
   $('#labFig').hidden = LAB.view !== 'fig'; $('#labPhotos').hidden = LAB.view !== 'foto';
   $('#labRef').textContent = `Ref. ${ref(tp)} + ${ref(bt)}`;
@@ -1503,7 +1507,7 @@ function renderSaved() {
   $('#savedN').textContent = looks.length ? `(${looks.length})` : '';
   $('#savedGrid').innerHTML = looks.length ? looks.map((L, i) => { const tp = byId[L.top], bt = byId[L.bot]; return `<article class="sv" style="animation-delay:${i * 50}ms">
     <button class="sv-fig" data-lk-try="${i}" aria-label="Probar de nuevo este conjunto">${figure(L)}</button>
-    <div><h3>${esc(tp.n)} + ${esc(bt.n)}</h3><p>${tp.c[L.tc]} y ${bt.c[L.bc]} · tallas ${L.ts} y ${L.bs}</p><p class="sv-pr">${fmt(tp.p + bt.p)}</p></div>
+    <div><h3>${esc(tp.n)} + ${esc(bt.n)}</h3><p>${colName(tp, L.tc)} y ${colName(bt, L.bc)} · tallas ${L.ts} y ${L.bs}</p><p class="sv-pr">${fmt(tp.p + bt.p)}</p></div>
     <div class="sv-act"><button class="tbtn" data-lk-try="${i}">Probar</button><button class="tbtn dark" data-lk-add="${i}">Agregar</button><button class="tbtn icon" data-lk-del="${i}" aria-label="Quitar este conjunto">×</button></div>
   </article>`; }).join('') : `<p class="saved-empty">Todavía no guardas conjuntos. Arma uno arriba y toca <b>Guardar</b>: queda aquí para probarlo o comprarlo después.</p>`;
 }
@@ -1867,7 +1871,7 @@ function paintMix() {   // pinta la camiseta y la ficha con los colores elegidos
   const p = byId[curProd], si = stdIdx(p, TZ);
   if (si >= 0) pick[curProd] = si;
   teePaint($$('#pv svg.tee'), TZ);
-  $('#pvFlat').innerHTML = art('tee', TZ.tela, true); $('#pvFlatThumb').innerHTML = art('tee', TZ.tela);
+  $('#pvFlat').innerHTML = art('tee', TZ.tela, true, null, TZ.costura); $('#pvFlatThumb').innerHTML = art('tee', TZ.tela, false, null, TZ.costura);
   $$('[data-std]').forEach(b => b.setAttribute('aria-pressed', !tzCustom && +b.dataset.std === pick[curProd]));
   $('#mxOpen').setAttribute('aria-expanded', tzCustom); $('#mix').hidden = !tzCustom;
   $('#pvColor').textContent = !tzCustom ? stdName(p, pick[curProd]) : si >= 0 ? `Personalizada (igual a ${stdName(p, si).toLowerCase()})` : 'Personalizada';
@@ -1902,10 +1906,10 @@ function renderProd(id, qs) {
       <div class="pv-main bg-${p.cat}" id="pvMain" style="view-transition-name:art" data-cursor="Zoom">
         ${p.custom ? `<div class="pm pm-tee on" role="img" aria-label="${esc(p.n)} de frente, con los colores elegidos">${teeStack('frente', TZ)}</div>
         <div class="pm pm-tee" role="img" aria-label="${esc(p.n)} de espalda, con los colores elegidos">${teeStack('espalda', TZ)}</div>
-        <div class="pm pm-foto" role="img" aria-label="${esc(p.n)} puesta en un modelo, de frente y de espalda, con los colores elegidos">${teeStack('modelo', TZ)}</div>`
+        <div class="pm pm-foto" role="img" aria-label="${esc(p.n)} puesta en un modelo, de frente y de espalda, con los colores elegidos">${teeStack('modelo', TZ, true)}</div>`
         : `<img class="pm on" src="${img(p)}" alt="${esc(p.n)}, foto de ejemplo">
         <img class="pm" src="${img(p, 2)}" alt="${esc(p.n)}, otra vista de ejemplo">`}
-        <div class="pm pm-flat paper" id="pvFlat">${art(p.t, p.custom ? TZ.tela : p.c[ci], true)}</div>
+        <div class="pm pm-flat paper" id="pvFlat">${art(p.t, p.custom ? TZ.tela : p.c[ci], true, null, p.custom ? TZ.costura : null)}</div>
         <span class="mono pv-idx" id="pvIdx">01 / 0${p.custom ? 4 : 3} — ${p.custom ? 'Frente' : 'Foto'}</span>
       </div>
       <div class="pv-thumbs" role="group" aria-label="Vistas del producto">
@@ -1914,7 +1918,7 @@ function renderProd(id, qs) {
         <button data-m="2" aria-pressed="false" aria-label="Ver en el modelo">${teeStack('modelo', TZ)}</button>`
         : `<button data-m="0" aria-pressed="true" aria-label="Ver foto"><img src="${img(p)}" alt=""></button>
         <button data-m="1" aria-pressed="false" aria-label="Ver otra foto"><img src="${img(p, 2)}" alt=""></button>`}
-        <button data-m="${p.custom ? 3 : 2}" aria-pressed="false" aria-label="Ver ficha técnica" class="paper" id="pvFlatThumb">${art(p.t, p.custom ? TZ.tela : p.c[ci])}</button>
+        <button data-m="${p.custom ? 3 : 2}" aria-pressed="false" aria-label="Ver ficha técnica" class="paper" id="pvFlatThumb">${art(p.t, p.custom ? TZ.tela : p.c[ci], false, null, p.custom ? TZ.costura : null)}</button>
       </div>
     </div>
     <div>
@@ -2123,9 +2127,9 @@ document.addEventListener('click', e => {
   if (t.dataset.sw) {
     const id = t.dataset.sw, i = +t.dataset.i, cd = t.closest('.card'), p = byId[id]; pick[id] = i;
     if (p.custom) Object.assign(TZ, stdMix(p, i));
-    const f = cd.querySelector('.flat'); f.innerHTML = art(p.t, p.c[i], true); drawIn(f.firstChild, 700);
+    const f = cd.querySelector('.flat'); f.innerHTML = art(p.t, p.c[i], true, null, p.cos?.[i]); drawIn(f.firstChild, 700);
     if (!RM) f.animate([{transform: 'scale(.7) rotate(-14deg)'}, {transform: 'scale(1.15) rotate(4deg)', offset: .6}, {transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)'});
-    cd.querySelector('.cc').textContent = p.c[i];
+    cd.querySelector('.cc').textContent = colName(p, i);
     cd.querySelectorAll('[data-sw]').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     return;
   }

@@ -609,6 +609,67 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - **Cómo se pinta.** Igual que las otras vistas: un SVG con la foto debajo y, encima, la ropa pintada con las mismas rampas. Funciona también como archivo local.
 - **Telas claras.** En blanco y hielo la sombra se suavizó un poco más (en todas las vistas) para que no se vean satinadas ni metálicas.
 
+### Camiseta Trazo: las puntadas de la ficha técnica toman el color de la costura
+> "quiero que la última, la ficha técnica, además del color de la camisa, en las puntadas el color que se escoge en la costura"
+
+- **Ficha técnica** (la última vista de la galería y su miniatura). Las puntadas del dibujo plano usan el color de costura elegido, sea estándar o personalizado. Al cambiar de color se actualizan junto con la tela.
+  - Antes iban en un gris neutro, claro u oscuro según la tela.
+  - Ahora son un poco más gruesas (1,6 en vez de 1,2) para que se lea el color.
+- **Tarjeta de la tienda.** El dibujo de la Camiseta Trazo también pinta las puntadas con la costura del color estándar (`p.cos`).
+- **Cómo.** `art()` recibe un quinto parámetro, `cos`, el color de costura (nombre de `COL` o hex). Sin él todo queda como antes, así que los demás productos no cambian.
+- **Probado** en Chrome con la página servida en local:
+  - Negro con puntadas cian, Hielo con puntadas tinta y Tinta con puntadas magenta;
+  - los demás productos siguen con la puntada neutra (1,2);
+  - sin errores en la consola.
+- Guardado en el commit de los nuevos colores estándar.
+
+### Camiseta Trazo: la foto del modelo se ve entera
+> "la imagen del modelo quita zoom inicial que se ve más completo el modelo"
+
+- **Antes.** En la vista "En el modelo", la foto (1000 × 1094) se recortaba para llenar el marco 4:5 (`preserveAspectRatio="xMidYMid slice"`). Se perdían los costados: el brazo izquierdo del modelo de frente y el derecho del de espalda.
+- **Ahora.** La vista grande usa `meet`: se ve la foto completa. Lo que sobra del marco arriba y abajo toma el blanco del fondo de la foto (`.pm-foto{background:#FEFEFE}`), así no se nota la franja.
+  - `teeStack()` recibe un tercer parámetro, `entera`, que solo usa la vista grande.
+  - La miniatura sigue recortada para que llene su cuadro.
+  - El zoom al pasar el mouse (×1,8) no cambia.
+- **Probado** en Chrome con la página servida en local:
+  - Negro con costuras cian y Hielo con costuras tinta;
+  - la ropa sigue pintada sobre la foto completa, sin corrimientos;
+  - sin errores en la consola.
+- Guardado en el commit de los nuevos colores estándar.
+
+### Camiseta Trazo: el estándar Tinta/Magenta pasa a Negro con costuras verde salvia
+> "cambia el estándar tinta magenta por este …#producto-camiseta-trazo?tela=141414&costura=4d8f6d"
+
+- **Estándares ($60.000):**
+  - Negro con costuras cian
+  - **Negro con costuras verde salvia** (`#4D8F6D`)
+  - Hielo con costuras tinta
+- **Verde salvia** es un color de la casa nuevo, en `COL` y en la paleta de Personalizar (18 colores).
+- **Nombres en la tarjeta y el Laboratorio.** Como dos estándar comparten la tela negra, muestran tela y costura, por ejemplo "Negro/verde salvia" (`colName()`), y la muestra lleva el anillo de la costura (`colBg()`). Los demás productos siguen igual.
+- **Filtro de Ropa hombre.** El filtro de color vuelve a Arena, Hielo, Gris y Negro, porque ya no hay tela Tinta.
+- **Carritos guardados.** Lo que estaba guardado como Tinta con magenta ahora cuenta como personalizada.
+- **Probado:**
+  - página, precio, carrito y pedido por WhatsApp;
+  - tarjeta y Laboratorio;
+  - sin errores en la consola.
+
+### Camiseta Trazo: el estándar claro pasa a Blanco con costuras azul rey
+> "y este el estándar para el color blanco …#producto-camiseta-trazo?tela=ffffff&costura=2747b8"
+
+- **Estándares ($60.000):**
+  - Negro con costuras cian
+  - Negro con costuras verde salvia
+  - **Blanco con costuras azul rey** (`#FFFFFF` / `#2747B8`)
+
+  Reemplaza a Hielo con costuras tinta.
+- **Colores de la casa nuevos.** "Blanco" y "Azul rey" entran en `COL`. Los dos ya estaban en la paleta de Personalizar.
+- **Filtro de Ropa hombre.** El filtro de color suma Blanco: Arena, Hielo, Gris, Negro y Blanco.
+- **Probado:**
+  - página y precio;
+  - vista en el modelo;
+  - tarjeta;
+  - sin errores en la consola.
+
 ---
 
 ## Cómo se probó
