@@ -20,12 +20,15 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `Da+ Lab.v2.html` | Copia después del rediseño, antes del Laboratorio. |
 | `Da+ Lab.v3.html` | Copia antes de la tiza, el cambio de lienzos y el logo oficial. |
 | `img/ai/` | Fotos de ejemplo hechas con Google Flow (IA): 15 productos con 2 fotos cada uno, portada y categorías. |
-| `img/ai/hero-blanco.webp` | Foto 1 del carrusel: el vestido de `hero-magenta.webp` recoloreado a lino blanco. |
+| `img/ai/hero-trazo.webp`, `hero-duo.webp`, `hero-boxer.webp` | Las tres fotos del carrusel de la portada, cuadradas y encuadradas para la cruz. |
+| `img/ai/hero-blanco.webp` | Antes, foto 1 del carrusel (sin uso mientras el Vestido Lino no esté a la venta): el vestido de `hero-magenta.webp` recoloreado a lino blanco. |
 | `img/sticker-da.svg` | Sticker "De ti, da todo" (diseño del cliente), que gira junto a la cruz de la portada. |
 | `img/ai/logo-opcion-1..4.png` | Las 4 propuestas de logo que salieron de Flow. |
 | `img/logo-da.png`, `img/logo-da-blanco.png` | Logo oficial "Da+" (opción 2) recortado, versión oscura y blanca. |
 | `img/favicon.png` | Ícono de la pestaña. |
-| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura y mapa de luz; frente, espalda y la foto con modelo), sacadas de las fotos del cliente. |
+| `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura y mapa de luz; frente, espalda y la foto con modelo), sacadas de las fotos del cliente. `frente-azul.webp` y `espalda-azul.webp` son las fotos reales del estándar azul rey con costuras blancas, sin fondo. |
+| `img/custom/camiseta-duo/` | Capas de la Camiseta Dúo (frente y espalda), en dos juegos: `<vista>-<capa>`, sacado de las fotos en negro, cian y blanco, y `<vista>-claro-<capa>`, de las fotos en blanco, rojo y negro. `silueta`, `costura` (aquí, las mangas) y `vivo` (el hilo de la costura recubridora; entre puntada y puntada se ve la tela) son las máscaras para pintarla; `cuerpo` y `mangas`, las que usa el respaldo en SVG; `luz`, el mapa de luz. `negro-cian`, `blanco-rojo` y `rojo-negro` son las fotos reales sin fondo de los tres estándares. |
+| `img/custom/boxer-trazo/` | Capas del Bóxer Trazo (silueta, costura, `pretina` para el elástico, mapa de luz y `frente-fijo`, la etiqueta que no cambia de color), sacadas de la foto del cliente. |
 | `img/*.webp` | Fotos de Pexels de la primera versión. Hoy solo se usa `medellin-noche.webp`; el resto lo usan las copias v1 y v2. |
 
 ---
@@ -669,6 +672,231 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
   - vista en el modelo;
   - tarjeta;
   - sin errores en la consola.
+
+## 22 de diciembre de 2026
+
+### Bóxer Trazo: tela y costuras a gusto, como la camiseta
+> "Ahora quiero incluir estos boxers, misma temática y todo que la camisa. Que se pueda escoger colores y costura"
+
+- **Reemplaza al Bóxer Da+ x3.** Los enlaces, carritos y conjuntos guardados con `boxer-da` pasan a `boxer-trazo`. Lo viejo del carrito queda en el primer color estándar.
+- **Precio:** $35.000 en color estándar y $45.000 personalizado.
+- **Estándares** (los pidió el cliente):
+  - Negro con costuras vino tinto, que es el de la foto;
+  - Vino tinto con costuras negras;
+  - Azul oscuro con costuras blancas.
+- **Colores nuevos:**
+  - "Vino tinto" (`#9A132B`) sale del color de las costuras de la foto. Entra en `COL` y en la paleta.
+  - "Azul marino" (`#1F2A56`) de la paleta pasa a llamarse "Azul oscuro", como lo dijo el cliente.
+- **La pretina no se pinta** (cambió después: ver la entrada siguiente). El cliente aclaró que "GOOD DEVIL" es el elástico comercial que usan, no otra marca. Por eso el elástico va en una capa aparte (`frente-fijo.webp`), debajo de la prenda pintada, y queda tal cual en todos los colores. La franja de puntadas justo debajo del elástico sí toma el color de las costuras.
+- **Mapeo** (script `boxer.py` en el scratchpad). Es igual que la camiseta, con tres diferencias:
+  - la costura se detecta por el rojo;
+  - el borde del elástico se encuentra columna por columna: es la última franja roja densa y horizontal;
+  - las letras blancas de la etiqueta se rellenan como prenda.
+- **Varias prendas personalizables.** El código pasó de una sola camiseta a una tabla `CUSTOM`. Cada prenda tiene:
+  - alto de sus capas;
+  - vistas, cada una con su máscara;
+  - foto de fondo, que usa el modelo de la camiseta;
+  - parte fija, que usa el elástico del bóxer;
+  - género del texto: "Hazla tuya / Personalizada" en la camiseta y "Hazlo tuyo / Personalizado" en el bóxer.
+
+  `teeStack`, la foto para WhatsApp, el carrito y la galería leen de esa tabla. Al pasar de una prenda a otra, la combinación arranca en el color estándar elegido.
+- **Galería del bóxer:** Frente y Ficha técnica. Solo hay una foto.
+- **Foto para WhatsApp:** con una sola vista, va el frente grande y centrado.
+- **Gramática.** Los estándares dicen "costuras negras" y "costuras blancas", no "costuras negro".
+- **Fotos de la tarjeta:** `img/ai/boxer-trazo.webp` es el bóxer sin fondo; `-2` es un detalle del centro (cambiaron después: ver la entrada siguiente). Las de `boxer-da` se quedan por las copias viejas.
+- **Probado:**
+  - los 3 estándares, Personalizar ($45.000) y el mensaje de WhatsApp;
+  - carrito con dos combinaciones: subtotal $80.000 + envío $12.000 = $92.000;
+  - el enlace viejo `#producto-boxer-da`;
+  - la tarjeta y el filtro de Ropa hombre;
+  - la foto para WhatsApp;
+  - celular en modo oscuro;
+  - la camiseta sigue igual: 4 vistas, foto con frente y espalda;
+  - sin errores en la consola.
+
+### Bóxer Trazo: elástico liso, negro o blanco
+> "hazlo neutro de un solo color, negro y blanco, agrega esa opción de color solo en el elástico"
+
+- **El elástico queda liso, sin letras ni la cara roja de adentro.** Se pinta de un solo color y se hizo con el mapeo de color, no con Flow, para que la foto no cambie de forma y las máscaras sigan calzando.
+  - Capa nueva `frente-pretina.webp`, que se pinta con la rampa de la tela.
+  - `frente-fijo.webp` ahora es solo la etiqueta (talla y composición) y va encima de todo.
+- **Luz del elástico** (`boxer.py`):
+  - Se quitaron las letras y las puntadas de adentro, rellenando con los vecinos.
+  - La cara de adentro y la de afuera se promedian por separado, con un radio amplio. Así el elástico blanco no se ve manchado por el tejido.
+  - El borde de arriba de la cara de afuera va unos 80 px sobre la franja de puntadas. Ahí se marca con un brillo leve, y adentro, justo encima, con una sombra.
+- **Opción "Elástico"** en la página del bóxer: Negro o Blanco, debajo de Color. No cambia el precio.
+  - El elástico va en el enlace (`&elastico=ffffff`), en el carrito (un tercer punto de color), en el pedido por WhatsApp (", elástico blanco") y en la foto del diseño.
+  - Un mismo bóxer con distinto elástico queda en líneas aparte del carrito.
+  - Los colores estándar, Personalizar y Sorpréndeme no tocan el elástico.
+- **Ficha técnica:** la pretina del dibujo va lisa, del color del elástico.
+- **Fotos de la tarjeta, salidas del mismo render:**
+  - `boxer-trazo.webp`: negro con costuras vino tinto y elástico negro;
+  - `-2`: azul oscuro con costuras blancas y elástico blanco.
+- **Probado:**
+  - elástico negro y blanco con los tres estándares y con uno personalizado;
+  - el enlace con `elastico=`;
+  - el carrito con dos elásticos: subtotal $70.000 + envío $12.000 = $82.000;
+  - la foto para WhatsApp;
+  - la camiseta, que no tiene elástico, sigue igual;
+  - sin errores en la consola.
+
+## 28 de diciembre de 2026
+
+### 22:08 — Sin carrito por ahora: se pide solo por WhatsApp
+> "por ahora quiero que quites la opción de agregar al carrito. y deja pedir por whatsapp"
+
+- **Interruptor `CART_ON`** (arriba en el código, junto a `waUrl`). Está en `false`. Con `true` vuelve todo como antes: el carrito y los botones de agregar. El código del carrito no se borró.
+- **Cabecera:** ya no se ve el botón del carrito. Lo que alguien tuviera guardado en el carrito sigue en su navegador, sin mostrarse.
+- **Tarjetas:** el "+" pasó a ser un botón verde de WhatsApp. El mensaje lleva el color y la talla que tenga la tarjeta en el momento del toque. En la camiseta y el bóxer va el color estándar elegido y, en el bóxer, el elástico negro.
+- **Página del producto:** se quitó "Agregar al carrito". Quedan la cantidad y "Pedir por WhatsApp", en la misma fila en computador y una debajo de otra en el celular.
+- **Laboratorio:** "Agregar conjunto" pasó a ser "Pedir por WhatsApp". El mensaje lleva las dos prendas con su color y talla, el total, las referencias y el enlace al conjunto. El paso 4, "Llévatelo", se marca al tocarlo.
+- **Tus conjuntos:** "Agregar" pasó a ser "Pedir", con el mismo mensaje del conjunto guardado.
+- **Mensajes:** el de la página del producto quedó igual. Ahora lo arma `oneMsg`, que también usa la tarjeta; el del conjunto lo arma `lookMsg`.
+- **Probado:**
+  - los mensajes de las 16 tarjetas;
+  - una tarjeta después de cambiarle el color y la talla (bóxer azul oscuro talla L, buzo arena talla XL);
+  - la página del bóxer y de la camiseta;
+  - el Laboratorio con la camiseta y un pantalón XL: total $239.000;
+  - un conjunto guardado;
+  - celular a 360 px;
+  - sin errores en la consola.
+
+### 22:16 — Laboratorio escondido hasta que haya más prendas
+> "por ahora oculta la función de laboratorio, lo implementaremos cuando se tenga gran variedad de productos"
+
+- **Interruptor `LAB_ON`**, junto a `CART_ON`. Está en `false`. Con `true` vuelve todo; el Laboratorio no se borró.
+- **Lo que se esconde:**
+  - "Laboratorio" en el menú de arriba;
+  - "Arma tu conjunto" en la portada, donde queda solo "Comprar ahora";
+  - la tarjeta "Arma tu conjunto" dentro de la tienda y de cada categoría;
+  - la tarjeta "Laboratorio" en "Más de Da+", donde quedan las otras dos categorías en dos columnas;
+  - "Combínalo en el Laboratorio" en la página del producto;
+  - el enlace del pie de página.
+  Los elementos fijos llevan `data-lab-only` y se esconden al arrancar.
+- **Enlaces viejos** a `#laboratorio`: abren el inicio y la dirección queda limpia.
+- **Descripción de la página** (`<meta name="description">`): dice "Pide por WhatsApp." en lugar de "Arma tu conjunto en el laboratorio.". Al volver a activar el Laboratorio hay que cambiarla a mano.
+- **Error que venía de antes, corregido:** el menú lateral de categorías fallaba al entrar desde una categoría a la camiseta o al bóxer con los colores en el enlace (`#producto-camiseta-trazo?tela=…`). Buscaba el producto con todo y los colores, y el error cortaba el resto de la carga.
+- **Probado:**
+  - inicio, tienda, las tres categorías y la página de producto: no queda ningún enlace al Laboratorio;
+  - `#laboratorio` y un conjunto compartido, al cargar y desde otra página;
+  - el paso de categoría a camiseta y bóxer personalizados;
+  - sin errores en la consola.
+
+### 22:28 — Camiseta Trazo: el estándar claro pasa a Azul rey con costuras blancas, con fotos reales
+> "usa estas imágenes para nuestra camisa estándar, ya va a ser azul rey con costuras blancas, reemplaza el otro que es inverso a este"
+
+- **Estándares ($60.000):**
+  - Negro con costuras cian
+  - Negro con costuras verde salvia
+  - **Azul rey con costuras blancas** (`#2747B8` / `#FFFFFF`)
+
+  Reemplaza a Blanco con costuras azul rey. Lo que estaba guardado en blanco con azul rey ahora cuenta como personalizada.
+- **Fotos del cliente** (frente y espalda, 1199 × 1312). Tienen la misma forma que las capas de pintar: coinciden en un 97,7 %, sin corrimiento. La tela de la foto es `#1F3FB7`, casi el azul rey de la casa.
+  - **Recorte** (script `recorte.py` en el scratchpad, con PIL y numpy). Se quita el fondo blanco que toca el borde de la foto y se deja suave el borde de la prenda. Las puntadas blancas de adentro no se tocan. A los píxeles del borde se les quita el blanco del fondo. Quedan a 1000 × 1094, del tamaño de las capas.
+  - **Archivos:** `img/custom/camiseta-trazo/frente-azul.webp` y `espalda-azul.webp`.
+- **Dónde se ven las fotos reales:**
+  - en la galería, Frente y Espalda y sus miniaturas. Al elegir esa combinación la foto aparece encima de lo pintado y al cambiar de color se va (`.tee-real`). También sale si alguien arma el mismo azul con blanco en Personalizar;
+  - en la foto del diseño para WhatsApp (`teeView`).
+
+  La vista "En el modelo" y la ficha técnica se siguen pintando con el color.
+- **Cómo se configura:** `CUSTOM[...].real` asocia una combinación (`'#tela|#costura'`) con el sufijo del archivo. Las vistas que tienen foto llevan `real: true`. Sirve para sumar fotos de otras combinaciones más adelante.
+- **Foto de la tarjeta al pasar el mouse** (`img/ai/camiseta-trazo-2.webp`): ahora es el frente azul rey, con el mismo encuadre que la negra. Antes era la espalda negra con cian, que sigue en git.
+- **Filtro de Ropa hombre:** Azul rey reemplaza a Blanco (Arena, Hielo, Gris, Negro, Azul rey, Vino tinto, Azul oscuro). El filtro Azul rey muestra la camiseta.
+- **Probado:**
+  - los tres estándares en la página: la foto real aparece solo con el azul;
+  - Personalizar con tela roja ($80.000) y luego azul rey con blanco a mano ($60.000, con foto);
+  - el mensaje de WhatsApp y la foto del diseño, azul y negra;
+  - la tarjeta y el filtro;
+  - sin errores en la consola.
+
+### 23:12 — Producto nuevo: Camiseta Dúo, con el color del cuerpo y el de las mangas a elección
+> "ahora quiero agregar un nuevo producto, este ya se escoge el color de las mangas y el de la camisa. mapéalos para aplicar también lo de cambio de color."
+
+- **Producto** `camiseta-duo`, en Ropa hombre → Camisetas. El nombre, los precios, la descripción y las combinaciones 2 y 3 son propuesta, por confirmar.
+  - Estándar, $60.000: Blanco con mangas rojas (la de la foto), Blanco con mangas azul rey, Negro con mangas blancas.
+  - Personalizada, $80.000: cualquier color para el cuerpo y para las mangas.
+  - `Rojo` (`#D7263D`) entra a los colores de la casa. Ya estaba en la paleta de Personalizar.
+  - Las referencias de los productos que siguen en la lista suben un número (el Pantalón Chino pasa de H-02-08 a H-02-09).
+- **Mapeo** (script `mapeo.py` en el scratchpad, con PIL y numpy), de las dos fotos del cliente:
+  - las mangas se separan por lo rojo de la foto, y la silueta, del fondo gris;
+  - las sombras se sacan de cada zona por aparte y con más contraste, para que se noten también en colores oscuros;
+  - Blanco con mangas rojas muestra la foto real (`real`), igual que el azul rey de la Trazo.
+- **Código:**
+  - `CUSTOM[...].zonas`: nombre de las dos partes. Aquí "Cuerpo" y "Mangas" en lugar de "Tela" y "Costuras", en Personalizar, el mensaje de WhatsApp y la foto del diseño;
+  - `CUSTOM[...].z2: 'tela'`: la segunda parte se sombrea como tela y no como hilo;
+  - `ft: 'raglan'` y `artT(p)`: dibujo propio en la ficha técnica, con las mangas del color elegido.
+- **Bordes:** salían rayitas y puntitos sueltos en hombros, cuello y axilas. Eran dos cosas:
+  - Chrome dibuja mal un filtro con máscara dentro de un grupo con otra máscara. Por eso aquí el cuerpo y las mangas llevan cada uno su máscara, sin anidar. La Trazo y el Bóxer siguen como estaban;
+  - en el borde, la máscara de las mangas se montaba sobre el cuello y las axilas, y el hueco entre manga y cuerpo quedaba tapado.
+- **Probado:**
+  - los tres estándares, de frente y de espalda, y una personalizada (azul oscuro con mangas amarillas);
+  - precio, mensaje de WhatsApp y foto del diseño;
+  - tarjeta y colores del filtro en Ropa hombre;
+  - Camiseta Trazo y Bóxer Trazo, sin cambios;
+  - ancho de celular (375 px) y sin errores en la consola.
+
+### 23:39 — Camiseta Dúo: la costura del cuello a la axila también cambia de color, y nuevo estándar número 1
+> "del nuevo producto, vamos a hacer un cambio, ahora debes mapear la costura que cruza del cuello a las axilas, mapea bien. este va a ser el estándar número 1 de nuestro producto."
+
+- **Estándares ($60.000):**
+  1. **Negro con mangas cian y costuras blancas**, con las fotos reales del cliente (galería, tarjeta y foto para WhatsApp)
+  2. Blanco con mangas rojas y costuras blancas
+  3. Blanco con mangas azul rey y costuras blancas
+
+  Sale Negro con mangas blancas, para seguir en tres.
+- **Personalizar ($80.000)** tiene tres paletas: Cuerpo, Mangas y Costuras. El tercer color va en el mensaje de WhatsApp, la foto del diseño, el enlace para compartir (`&vivo=`), "Sorpréndeme" y la ficha técnica. Un enlace viejo, sin ese color, abre con costuras blancas.
+- **Mapeo de nuevo, completo**, desde las fotos en negro y cian (`mapeo3.py` en el scratchpad): el cuerpo negro separa mucho mejor la prenda del fondo y las tres partes entre sí. Reemplaza las capas sacadas de las fotos en blanco y rojo, incluida la foto real `blanco-rojo`, que ya no calzaba con la silueta: esa combinación ahora se pinta.
+- **Código:** `vi` en el producto (color de la costura de cada estándar), tercera zona en `CUSTOM[...].zonas` y `vivo` en la combinación. La Trazo y el Bóxer no lo tienen y siguen con dos colores.
+- **Color exacto** (`CUSTOM[...].lienzo`): en pantallas de gama amplia, Chrome mostraba lo pintado más vivo que la muestra (el verde salvia salía verde intenso) y dejaba puntitos en el borde. Viene de los filtros SVG. La Dúo ahora se pinta en un canvas, con `teeView`, y el color es el de la muestra. El SVG queda para la carga y para cuando la página se abre como archivo.
+  - **Pendiente:** la Camiseta Trazo y el Bóxer Trazo siguen con SVG, así que en esas pantallas se ven más vivos. Para pasarlos hay que poner `lienzo: true` y revisar la vista con modelo y el elástico.
+- **Probado:**
+  - los tres estándares y varias personalizadas, de frente y de espalda, y la ficha técnica;
+  - precio, mensaje, foto para WhatsApp y enlaces con y sin el tercer color;
+  - cambios de color muy seguidos;
+  - las fotos para WhatsApp de la Trazo y el Bóxer, iguales píxel por píxel a las de antes;
+  - ancho de celular (375 px) y sin errores en la consola.
+
+### 28/12/2026 23:48 — Camiseta Dúo: cuello nítido y estándar número 2 con sus fotos
+> "no me gusta cómo se ve el cuello, al cambiar del color se ve borroso. [...] aquí nuestro estándar dúo número 2, puedes aprovechar que es blanca, para mejorar el cambio de colores a colores blancos"
+
+- **Estándar 2:** Blanco con mangas rojas y costuras **negras** (antes blancas), con las fotos reales del cliente.
+- **Cuello borroso:** el mapa de luz se suavizaba demasiado para quitarle el grano a la foto negra, y se perdían la costura y el borde del cuello. Ahora se suaviza sin tocar los bordes (filtro guiado) y se calcula al revés de la rampa de color.
+- **Dos juegos de capas** (`claro: true` en `CUSTOM`, función `tzClaro`): los cuerpos claros y de color toman la luz de la foto blanca; los muy oscuros (negro, azul oscuro), la de la foto negra. Sirve para los dos modos, canvas y SVG.
+- Script: `mapeo4.py` en el scratchpad. Rehace los dos juegos completos.
+- **Ojo:** el rojo de la foto (cerca de `#EA0C1D`) es más encendido que el Rojo de la paleta (`#D7263D`), que es el que sale en la foto para WhatsApp.
+- **Probado:** los tres estándares con precio y mensaje, siete combinaciones de frente y espalda, "Sorpréndeme", foto para WhatsApp, ancho de celular, cambio de juego en el SVG de respaldo, y la Trazo y el Bóxer iguales píxel por píxel a la versión anterior. Sin errores en la consola.
+
+### 29/12/2026 00:23 — Camiseta Dúo: el estándar 1 pasa a costura recubridora
+> "ahora del dúo cambiemos el estándar número 1 por esta, solo cambia la costura, que ahora es de recubridora, ten en cuenta esto para el mapa de la costura" [...] "corrijo nuevamente el estándar 1 del dúo"
+
+- **Estándar 1:** la misma combinación (negro, mangas cian, costuras blancas) con las dos últimas fotos del cliente, de recubridora angosta. Unas primeras fotos, de recubridora ancha, quedaron descartadas por el cliente.
+- **Mapa de la costura:** ya no es una franja llena. `vivo` guarda cuánto tapa el hilo en cada punto, y por los huecos de la puntada se ve la manga de un lado y el cuerpo del otro.
+- **Capas claras:** la puntada se llevó de la foto negra a la blanca siguiendo la curva de su costura, así que todas las combinaciones pintadas salen con recubridora.
+- **Estándar 2:** conserva la foto del cliente, que tiene cinta lisa negra y no recubridora. Al personalizar desde ahí, la costura cambia a recubridora.
+- También: imagen de la tarjeta (`img/ai/camiseta-duo*.webp`), costura con puntadas en la ficha técnica y "costura recubridora" en la descripción.
+- Scripts: `duo6/mapeo6.py` y `duo5/tarjeta.py` en el scratchpad.
+- **Probado:** los tres estándares con precio y mensaje, personalizadas de frente y espalda, "Sorpréndeme", foto para WhatsApp, ficha técnica y ancho de celular. Sin errores en la consola.
+
+### 29/12/2026 00:35 — Camiseta Dúo: estándares 2 y 3 con sus fotos nuevas
+> "el estándar número 2 para el dúo [...] el estándar número 3 del dúo"
+
+- **Estándar 2:** blanco, mangas rojas, costuras negras. Sus fotos nuevas ya traen recubridora (`<vista>-blanco-rojo.webp`); la de cinta lisa ya no se usa.
+- **Estándar 3:** rojo, mangas negras, costuras blancas (`<vista>-rojo-negro.webp`). Reemplaza a Blanco / mangas azul rey / costuras blancas, que se puede seguir armando en Personalizar.
+- **Capas claras** rehechas con las fotos nuevas del estándar 2. Las seis fotos son la misma prenda, así que la camiseta no cambia de forma al cambiar de color.
+- **Ojo:** el rojo de las fotos (mangas cerca de `#CF0515`, cuerpo cerca de `#BE0C15`) es más intenso que el Rojo de la paleta (`#D7263D`), que es el que sale escrito en la foto para WhatsApp y el que se pinta al personalizar.
+- Script: `duo7/mapeo7.py` en el scratchpad.
+- **Probado:** los tres estándares con precio, mensaje y foto para WhatsApp; ocho combinaciones de frente y espalda; escritorio y celular.
+
+### 29/12/2026 00:35 — Solo tres productos a la venta; lo demás, "Próximamente"
+> "quita los productos, excepto los bóxers, camisa trazo y camisa dúo, por ahora manejaremos estos 3 productos. no elimines las categorías, solo pon próximamente"
+
+- **`ACTIVOS`** (en el script, debajo de `P`): la lista de lo que se vende. Los otros 14 productos siguen guardados en `P` con sus fotos; para que uno vuelva, se agrega ahí su id. Las referencias (H-02-07, H-02-08, H-02-12) no cambian.
+- **Categorías:** Ropa mujer y Hogar siguen en el menú, la portada y la tienda, y dicen "Próximamente". En Ropa hombre, igual con los tipos sin productos (Camisas, Pantalones, Bermudas, Buzos).
+- **Enlaces viejos** a un producto escondido: abren su categoría.
+- **Portada:** el carrusel muestra las tres prendas, con fotos encuadradas para la cruz (`img/ai/hero-*.webp`).
+- **Buscador:** ya no distingue tildes ("duo" encuentra Dúo).
+- **Laboratorio:** sus conjuntos usan prendas escondidas; antes de volver a encenderlo (`LAB_ON`) hay que revisar `OUT`.
+- **Probado:** portada, tienda, las tres categorías, tipos vacíos, buscador, orden, enlaces viejos y celular a 375 px. Sin errores en la consola.
 
 ---
 

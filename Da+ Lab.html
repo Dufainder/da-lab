@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Da+ Lab</title>
-<meta name="description" content="Da+ Lab: ropa para ti y cosas para tu casa. Diseño propio, hecho en Medellín en tandas cortas. Arma tu conjunto en el laboratorio.">
+<meta name="description" content="Da+ Lab: ropa para ti y cosas para tu casa. Diseño propio, hecho en Medellín en tandas cortas. Pide por WhatsApp.">
 <meta name="theme-color" content="#CDEFF5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#061118" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=Montserrat:wght@900&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/ai/hero-blanco.webp">
+<link rel="preload" as="image" href="img/ai/hero-trazo.webp">
 <style>
 /* VOICE  tienda de marca: directa, enérgica, fácil de usar
    FLOW   héroe (qué vendemos + comprar) → categorías → historia corta → tienda completa
@@ -242,6 +242,7 @@ button.pill:hover{background:var(--cyan);color:var(--tinta)}
 
 /* categorías */
 .cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.cat-grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
 .catc{position:relative;display:block;aspect-ratio:4/5;border-radius:28px;overflow:hidden;text-decoration:none;color:#fff;isolation:isolate}
 .catc>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
 .catc:hover>img{transform:scale(1.08)}
@@ -313,6 +314,10 @@ button.pill:hover{background:var(--cyan);color:var(--tinta)}
 .rcount{color:var(--mute);font-size:11px;margin-left:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:44px 22px;padding-block:40px 110px}
 .empty{grid-column:1/-1;padding:64px 0;font-size:18px}
+.soon{grid-column:1/-1;display:grid;justify-items:start;gap:12px;padding:clamp(28px,4vw,56px);border-radius:28px;background:var(--panel)}.soon .mono{margin:0;color:var(--mute)}.soon h3{font-size:clamp(28px,5vw,64px)}.soon p{margin:0;max-width:46ch;font-size:17px}.soon .btn{margin-top:10px}
+.vacia .ctools{display:none}
+.chips button.pr2{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;line-height:1}.chips button.pr2 small{font-size:9.5px;line-height:1}
+.sr-n.sr-pr{grid-column:2;margin-top:-9px;padding-bottom:7px;font-size:10px;font-weight:500}.sr-it:has(.sr-pr){row-gap:0}.sr-it:has(.sr-pr) .sr-ic{grid-row:1/3}
 @media(max-width:700px){.tools{position:relative;top:auto}}
 @media(max-width:820px){.sth{grid-template-columns:1fr}.srch{margin-left:0;flex:1}.tools input{width:100%}.rcount{display:none}}
 @media(max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 12px}}
@@ -339,6 +344,7 @@ button.pill:hover{background:var(--cyan);color:var(--tinta)}
 .card .pr{margin:4px 0 0;color:var(--mute);font-size:15px;white-space:nowrap}
 .qadd{position:relative;z-index:2;flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);display:grid;place-items:center;transition:transform .45s var(--ease),background .25s,color .25s,translate .4s var(--ease)}
 .qadd:hover{transform:rotate(90deg);background:var(--cyan);color:var(--tinta)}
+.qadd.wa{background:#25D366;color:var(--tinta)}.qadd.wa:hover{transform:scale(1.08);background:var(--tinta);color:#25D366}.qadd.wa svg{width:22px;height:22px}
 .spot a.sp-eye{width:auto;height:auto;display:flex;flex-direction:column;align-items:center;gap:0;text-decoration:none;background:none;color:var(--cyan);font-size:clamp(9px,1.9cqw,11px);font-weight:800;letter-spacing:.06em;line-height:1}.spot a.sp-eye:hover{transform:none;background:none;color:var(--cyan)}.sp-eye svg{width:clamp(20px,5cqw,32px);height:auto;transition:transform .35s var(--ease)}.sp-eye:hover svg{transform:scale(1.14)}   /* solo el trazo del ojo, en el cian de la sombra de la cruz */
 .sw{position:relative;z-index:2;display:flex;gap:7px}
 .card-opts{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px}
@@ -563,6 +569,7 @@ html.has-rail #cChips{display:none}
 .tbtn svg{width:18px;height:18px;flex:none}
 .tbtn.dark{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .tbtn.icon{width:44px;padding:0;font-size:20px}
+.tbtn.wa{background:#25D366;border-color:#25D366;color:var(--tinta);text-decoration:none}.tbtn.wa:hover{border-color:var(--tinta)}
 .lab-buy{position:sticky;bottom:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 16px;padding:16px 0 calc(16px + env(safe-area-inset-bottom));border-top:1px solid var(--rule);background:var(--bg)}
 .lab-buy>div>span{display:block;font-size:13px;color:var(--mute)}
 .lab-buy .lk-l{display:inline}
@@ -602,11 +609,16 @@ html.has-rail #cChips{display:none}
 .pm-flat{display:grid;place-items:center;padding:9%}
 .pm-flat svg{width:100%;height:100%}
 @media (hover:hover){.pv-main.zoom img.pm.on,.pv-main.zoom .pm-tee.on,.pv-main.zoom .pm-foto.on{transform:scale(1.8);transform-origin:var(--ox,50%) var(--oy,50%)}}
-/* Camiseta Trazo: un SVG con el mapa de luz de la foto. La silueta recorta todo; un filtro convierte la luz en el color de la
+/* Prendas personalizables: un SVG con el mapa de luz de la foto. La silueta recorta todo; un filtro convierte la luz en el color de la
    tela y otro en el de las costuras (recortadas por su máscara). Son máscaras y filtros SVG porque Chrome bloquea las máscaras
    CSS cuando la página se abre como archivo local */
 .tee{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 16px 20px rgba(11,31,42,.2))}
 .pm-tee{padding:7% 6% 5%}
+.tee-real{transition:opacity .45s cubic-bezier(.2,.8,.2,1)}
+@media (prefers-reduced-motion:reduce){.tee-real{transition:none}}
+.lz{position:relative;width:100%;height:100%}   /* prenda pintada en canvas (CUSTOM.lienzo), encima de la de SVG */
+.lz canvas{position:absolute;inset:0;object-fit:contain}
+.lz .lz-old{filter:none}
 .pv-thumbs .tee{filter:none;padding:5px}
 .tee.tee-foto,.pv-thumbs .tee-foto{filter:none;padding:0}
 .pm-foto{background:#FEFEFE}   /* la foto del modelo se ve entera; lo que sobra del marco toma el blanco de su fondo */
@@ -670,6 +682,7 @@ html.has-rail #cChips{display:none}
 .buy{display:flex;flex-wrap:wrap;gap:12px;margin:8px 0 28px}
 .buy .btn{flex:1;min-height:58px;font-size:17px;white-space:nowrap}
 .buy .btn.wa{flex:1 1 100%}
+.buy.solo .btn.wa{flex:1 1 auto}
 @media(max-width:560px){.buy .btn{padding:0 18px;font-size:16px}}
 @media(max-width:420px){.buy .btn .ar{display:none}.buy .step button{width:40px}}
 .step{display:inline-flex;align-items:center;border:1.5px solid var(--rule);border-radius:999px;height:58px}
@@ -777,7 +790,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
       <a href="#ropa-hombre">Hombre</a>
       <a href="#hogar">Hogar</a>
       <a href="#tienda"><span class="lk-l">Toda la tienda</span><span class="lk-s">Tienda</span></a>
-      <a href="#laboratorio" class="nav-lab"><span class="lk-l">Laboratorio</span><span class="lk-s">Lab</span></a>
+      <a href="#laboratorio" class="nav-lab" data-lab-only><span class="lk-l">Laboratorio</span><span class="lk-s">Lab</span></a>
     </nav>
     <div class="navbtns">
       <button class="ibtn" id="searchBtn" aria-label="Buscar productos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></button>
@@ -831,14 +844,14 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
       <p class="h-sub">Diseño propio, hecho en Medellín y en tandas cortas. Elige, combina y recíbelo en tu casa.</p>
       <div class="ctas">
         <a class="btn big mag" href="#tienda"><span>Comprar ahora</span><span class="ar" aria-hidden="true">↓</span></a>
-        <a class="btn big alt mag" href="#laboratorio">Arma tu conjunto</a>
+        <a class="btn big alt mag" href="#laboratorio" data-lab-only>Arma tu conjunto</a>
       </div>
       <ul class="perks"><li>Envío gratis desde $200.000</li><li>Cambios en 30 días</li><li>Hecho en Medellín</li></ul>
     </div>
     <div class="h-vis" id="hVis" role="region" aria-roledescription="carrusel" aria-label="Productos destacados">
-      <div class="h-stage"><a class="px-wrap" id="pxWrap" href="#producto-vestido-lino" data-cursor="Ver" aria-label="Ver producto destacado"><div class="px" id="px"><div class="px-in" id="pxIn"></div></div></a>
+      <div class="h-stage"><a class="px-wrap" id="pxWrap" href="#producto-camiseta-trazo" data-cursor="Ver" aria-label="Ver producto destacado"><div class="px" id="px"><div class="px-in" id="pxIn"></div></div></a>
       <span id="heroBadge"><!-- sticker "De ti, da todo" (img/sticker-da.svg), en línea para que use Montserrat --><svg class="spin" viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><defs><linearGradient id="stk-holoText" gradientUnits="userSpaceOnUse" x1="180" y1="160" x2="1020" y2="1040"><stop offset="0" stop-color="#6FF2F5"/><stop offset="0.22" stop-color="#C9F8A6"/><stop offset="0.42" stop-color="#FFE0B8"/><stop offset="0.58" stop-color="#F8B3DC"/><stop offset="0.78" stop-color="#B7BFFF"/><stop offset="1" stop-color="#55E4F6"/></linearGradient><linearGradient id="stk-holoLine" gradientUnits="userSpaceOnUse" x1="260" y1="260" x2="940" y2="940"><stop offset="0" stop-color="#5FF0F6"/><stop offset="0.35" stop-color="#BDF7C9"/><stop offset="0.6" stop-color="#F3BFE0"/><stop offset="0.85" stop-color="#9FC2FF"/><stop offset="1" stop-color="#3FE3F2"/></linearGradient><linearGradient id="stk-chrome" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="0.48" stop-color="#E9FBFF"/><stop offset="0.5" stop-color="#9BE9F5"/><stop offset="0.62" stop-color="#D6F7FC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient><radialGradient id="stk-navyFill" cx="0.5" cy="0.45" r="0.6"><stop offset="0" stop-color="#14306E"/><stop offset="1" stop-color="#060E26"/></radialGradient><radialGradient id="stk-coreGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#19E0F0" stop-opacity="0.38"/><stop offset="0.55" stop-color="#19E0F0" stop-opacity="0.08"/><stop offset="1" stop-color="#19E0F0" stop-opacity="0"/></radialGradient><radialGradient id="stk-sheen" cx="0.3" cy="0.2" r="0.75"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.5"/><stop offset="0.45" stop-color="#FFFFFF" stop-opacity="0"/></radialGradient><pattern id="stk-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="1.6" fill="#19E0F0"/></pattern><radialGradient id="stk-dotMaskGrad" cx="0.5" cy="0.5" r="0.5"><stop offset="0.55" stop-color="#fff" stop-opacity="0"/><stop offset="0.8" stop-color="#fff" stop-opacity="0.22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="stk-dotMask"><circle cx="600.0" cy="600.0" r="466" fill="url(#stk-dotMaskGrad)"/></mask><filter id="stk-neon" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur in="SourceGraphic" stdDeviation="10" result="b1"/><feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b2"/><feMerge><feMergeNode in="b1"/><feMergeNode in="b2"/><feMergeNode in="SourceGraphic"/></feMerge></filter><linearGradient id="stk-faceShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0.55" stop-color="#BFF4FC" stop-opacity="0"/><stop offset="1" stop-color="#9FEAF7" stop-opacity="0.85"/></linearGradient><filter id="stk-stickerShadow" x="-10%" y="-10%" width="125%" height="125%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity="0.35"/></filter><filter id="stk-soft"><feGaussianBlur stdDeviation="4"/></filter><filter id="stk-textShadow" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity="0.45"/></filter><clipPath id="stk-ringClip"><circle cx="600.0" cy="600.0" r="568"/></clipPath><path id="stk-topArc" d="M216.0,600.0 A384,384 0 0 1 984.0,600.0"/><path id="stk-botArc" d="M156.0,600.0 A444,444 0 0 0 1044.0,600.0"/></defs><circle cx="600.0" cy="600.0" r="572" fill="#FFFFFF"/><circle cx="600.0" cy="600.0" r="570" fill="none" stroke="#E6EEF5" stroke-width="2"/><g transform="translate(600.0,600.0) scale(0.935) translate(-600.0,-600.0)"><g clip-path="url(#stk-ringClip)"><path d="M1168.0,600.0 A568,568 0 0 1 1167.9,608.5 L1063.9,607.0 A464,464 0 0 0 1064.0,600.0Z" fill="#6ceee2" /><path d="M1167.9,606.6 A568,568 0 0 1 1167.8,615.2 L1063.8,612.4 A464,464 0 0 0 1063.9,605.4Z" fill="#6eefe2" /><path d="M1167.8,613.2 A568,568 0 0 1 1167.5,621.8 L1063.6,617.8 A464,464 0 0 0 1063.8,610.8Z" fill="#70efe1" /><path d="M1167.6,619.8 A568,568 0 0 1 1167.2,628.4 L1063.4,623.2 A464,464 0 0 0 1063.7,616.1Z" fill="#72f0e0" /><path d="M1167.3,626.4 A568,568 0 0 1 1166.9,635.0 L1063.1,628.6 A464,464 0 0 0 1063.5,621.5Z" fill="#74f0df" /><path d="M1167.0,633.0 A568,568 0 0 1 1166.4,641.6 L1062.7,633.9 A464,464 0 0 0 1063.2,626.9Z" fill="#76f1df" /><path d="M1166.6,639.6 A568,568 0 0 1 1165.9,648.1 L1062.3,639.3 A464,464 0 0 0 1062.8,632.3Z" fill="#78f1de" /><path d="M1166.1,646.2 A568,568 0 0 1 1165.3,654.7 L1061.8,644.7 A464,464 0 0 0 1062.4,637.7Z" fill="#7af2dd" /><path d="M1165.5,652.8 A568,568 0 0 1 1164.6,661.3 L1061.2,650.1 A464,464 0 0 0 1061.9,643.1Z" fill="#7cf2dd" /><path d="M1164.8,659.3 A568,568 0 0 1 1163.9,667.9 L1060.6,655.4 A464,464 0 0 0 1061.4,648.5Z" fill="#7ef3dc" /><path d="M1164.1,665.9 A568,568 0 0 1 1163.1,674.4 L1060.0,660.8 A464,464 0 0 0 1060.8,653.8Z" fill="#81f3db" /><path d="M1163.3,672.5 A568,568 0 0 1 1162.1,681.0 L1059.2,666.1 A464,464 0 0 0 1060.2,659.2Z" fill="#83f4da" /><path d="M1162.4,679.0 A568,568 0 0 1 1161.2,687.5 L1058.4,671.5 A464,464 0 0 0 1059.4,664.5Z" fill="#85f4da" /><path d="M1161.5,685.5 A568,568 0 0 1 1160.1,694.0 L1057.5,676.8 A464,464 0 0 0 1058.7,669.9Z" fill="#87f5d9" /><path d="M1160.4,692.1 A568,568 0 0 1 1159.0,700.5 L1056.6,682.1 A464,464 0 0 0 1057.8,675.2Z" fill="#89f5d8" /><path d="M1159.3,698.6 A568,568 0 0 1 1157.8,707.0 L1055.6,687.4 A464,464 0 0 0 1056.9,680.5Z" fill="#8bf6d7" /><path d="M1158.1,705.1 A568,568 0 0 1 1156.5,713.5 L1054.6,692.7 A464,464 0 0 0 1055.9,685.8Z" fill="#8df6d7" /><path d="M1156.9,711.6 A568,568 0 0 1 1155.1,720.0 L1053.5,698.0 A464,464 0 0 0 1054.9,691.1Z" fill="#8ff7d6" /><path d="M1155.5,718.0 A568,568 0 0 1 1153.7,726.4 L1052.3,703.3 A464,464 0 0 0 1053.8,696.4Z" fill="#91f7d5" /><path d="M1154.1,724.5 A568,568 0 0 1 1152.2,732.9 L1051.1,708.5 A464,464 0 0 0 1052.7,701.7Z" fill="#94f7d3" /><path d="M1152.6,730.9 A568,568 0 0 1 1150.6,739.3 L1049.8,713.8 A464,464 0 0 0 1051.4,707.0Z" fill="#96f7d2" /><path d="M1151.1,737.4 A568,568 0 0 1 1148.9,745.7 L1048.4,719.0 A464,464 0 0 0 1050.2,712.2Z" fill="#98f7d0" /><path d="M1149.4,743.8 A568,568 0 0 1 1147.2,752.1 L1047.0,724.2 A464,464 0 0 0 1048.8,717.4Z" fill="#9af7cf" /><path d="M1147.7,750.2 A568,568 0 0 1 1145.4,758.4 L1045.5,729.4 A464,464 0 0 0 1047.4,722.7Z" fill="#9df7ce" /><path d="M1146.0,756.5 A568,568 0 0 1 1143.5,764.8 L1044.0,734.6 A464,464 0 0 0 1046.0,727.9Z" fill="#9ff8cc" /><path d="M1144.1,762.9 A568,568 0 0 1 1141.6,771.1 L1042.4,739.7 A464,464 0 0 0 1044.5,733.0Z" fill="#a1f8cb" /><path d="M1142.2,769.2 A568,568 0 0 1 1139.5,777.4 L1040.7,744.9 A464,464 0 0 0 1042.9,738.2Z" fill="#a3f8c9" /><path d="M1140.2,775.5 A568,568 0 0 1 1137.4,783.6 L1039.0,750.0 A464,464 0 0 0 1041.2,743.3Z" fill="#a6f8c8" /><path d="M1138.1,781.8 A568,568 0 0 1 1135.3,789.9 L1037.3,755.1 A464,464 0 0 0 1039.5,748.5Z" fill="#a8f8c7" /><path d="M1135.9,788.0 A568,568 0 0 1 1133.0,796.1 L1035.4,760.2 A464,464 0 0 0 1037.8,753.6Z" fill="#aaf8c5" /><path d="M1133.7,794.2 A568,568 0 0 1 1130.7,802.3 L1033.5,765.2 A464,464 0 0 0 1036.0,758.7Z" fill="#acf8c4" /><path d="M1131.4,800.4 A568,568 0 0 1 1128.3,808.4 L1031.6,770.3 A464,464 0 0 0 1034.1,763.7Z" fill="#aff8c2" /><path d="M1129.0,806.6 A568,568 0 0 1 1125.8,814.6 L1029.6,775.3 A464,464 0 0 0 1032.2,768.8Z" fill="#b1f8c1" /><path d="M1126.6,812.7 A568,568 0 0 1 1123.3,820.7 L1027.5,780.3 A464,464 0 0 0 1030.2,773.8Z" fill="#b3f8c0" /><path d="M1124.1,818.8 A568,568 0 0 1 1120.7,826.7 L1025.4,785.2 A464,464 0 0 0 1028.1,778.8Z" fill="#b5f8be" /><path d="M1121.5,824.9 A568,568 0 0 1 1118.0,832.8 L1023.2,790.2 A464,464 0 0 0 1026.0,783.7Z" fill="#b8f8bd" /><path d="M1118.8,831.0 A568,568 0 0 1 1115.3,838.8 L1020.9,795.1 A464,464 0 0 0 1023.8,788.7Z" fill="#baf8bb" /><path d="M1116.1,837.0 A568,568 0 0 1 1112.5,844.8 L1018.6,800.0 A464,464 0 0 0 1021.6,793.6Z" fill="#bcf9ba" /><path d="M1113.3,843.0 A568,568 0 0 1 1109.6,850.7 L1016.3,804.8 A464,464 0 0 0 1019.3,798.5Z" fill="#bef9b9" /><path d="M1110.5,848.9 A568,568 0 0 1 1106.6,856.6 L1013.9,809.6 A464,464 0 0 0 1017.0,803.4Z" fill="#c1f9b7" /><path d="M1107.5,854.9 A568,568 0 0 1 1103.6,862.5 L1011.4,814.4 A464,464 0 0 0 1014.6,808.2Z" fill="#c3f9b6" /><path d="M1104.5,860.8 A568,568 0 0 1 1100.5,868.4 L1008.9,819.2 A464,464 0 0 0 1012.1,813.0Z" fill="#c5f9b4" /><path d="M1101.5,866.6 A568,568 0 0 1 1097.4,874.2 L1006.3,824.0 A464,464 0 0 0 1009.6,817.8Z" fill="#c7f9b3" /><path d="M1098.3,872.4 A568,568 0 0 1 1094.2,879.9 L1003.7,828.7 A464,464 0 0 0 1007.1,822.5Z" fill="#caf9b2" /><path d="M1095.1,878.2 A568,568 0 0 1 1090.9,885.7 L1001.0,833.4 A464,464 0 0 0 1004.5,827.3Z" fill="#ccf9b0" /><path d="M1091.9,884.0 A568,568 0 0 1 1087.5,891.4 L998.2,838.0 A464,464 0 0 0 1001.8,832.0Z" fill="#cef9af" /><path d="M1088.5,889.7 A568,568 0 0 1 1084.1,897.0 L995.4,842.6 A464,464 0 0 0 999.1,836.6Z" fill="#d0f9ad" /><path d="M1085.1,895.3 A568,568 0 0 1 1080.6,902.6 L992.6,847.2 A464,464 0 0 0 996.3,841.2Z" fill="#d3f9ac" /><path d="M1081.6,900.9 A568,568 0 0 1 1077.0,908.2 L989.7,851.8 A464,464 0 0 0 993.4,845.8Z" fill="#d5f9ab" /><path d="M1078.1,906.5 A568,568 0 0 1 1073.4,913.7 L986.7,856.3 A464,464 0 0 0 990.6,850.4Z" fill="#d7f9a9" /><path d="M1074.5,912.1 A568,568 0 0 1 1069.7,919.2 L983.7,860.8 A464,464 0 0 0 987.6,854.9Z" fill="#d9faa8" /><path d="M1070.8,917.6 A568,568 0 0 1 1066.0,924.7 L980.7,865.2 A464,464 0 0 0 984.6,859.4Z" fill="#dcfaa6" /><path d="M1067.1,923.0 A568,568 0 0 1 1062.2,930.1 L977.5,869.6 A464,464 0 0 0 981.6,863.9Z" fill="#defaa5" /><path d="M1063.3,928.4 A568,568 0 0 1 1058.3,935.4 L974.4,874.0 A464,464 0 0 0 978.5,868.3Z" fill="#e0faa4" /><path d="M1059.5,933.8 A568,568 0 0 1 1054.4,940.7 L971.2,878.3 A464,464 0 0 0 975.3,872.7Z" fill="#e3faa2" /><path d="M1055.6,939.1 A568,568 0 0 1 1050.4,946.0 L967.9,882.6 A464,464 0 0 0 972.1,877.0Z" fill="#e5faa1" /><path d="M1051.6,944.4 A568,568 0 0 1 1046.3,951.2 L964.6,886.9 A464,464 0 0 0 968.9,881.3Z" fill="#e6faa0" /><path d="M1047.5,949.7 A568,568 0 0 1 1042.2,956.4 L961.2,891.1 A464,464 0 0 0 965.6,885.6Z" fill="#e7f9a1" /><path d="M1043.4,954.8 A568,568 0 0 1 1038.0,961.5 L957.8,895.3 A464,464 0 0 0 962.2,889.9Z" fill="#e8f8a2" /><path d="M1039.3,960.0 A568,568 0 0 1 1033.8,966.6 L954.4,899.4 A464,464 0 0 0 958.8,894.1Z" fill="#e8f7a3" /><path d="M1035.1,965.1 A568,568 0 0 1 1029.5,971.6 L950.8,903.6 A464,464 0 0 0 955.4,898.2Z" fill="#e9f5a4" /><path d="M1030.8,970.1 A568,568 0 0 1 1025.1,976.6 L947.3,907.6 A464,464 0 0 0 951.9,902.3Z" fill="#eaf4a5" /><path d="M1026.5,975.1 A568,568 0 0 1 1020.7,981.5 L943.7,911.6 A464,464 0 0 0 948.4,906.4Z" fill="#eaf3a6" /><path d="M1022.1,980.0 A568,568 0 0 1 1016.3,986.4 L940.0,915.6 A464,464 0 0 0 944.8,910.4Z" fill="#ebf2a7" /><path d="M1017.6,984.9 A568,568 0 0 1 1011.7,991.2 L936.3,919.5 A464,464 0 0 0 941.1,914.4Z" fill="#ebf1a8" /><path d="M1013.1,989.7 A568,568 0 0 1 1007.2,995.9 L932.6,923.4 A464,464 0 0 0 937.5,918.4Z" fill="#ecf0a9" /><path d="M1008.5,994.5 A568,568 0 0 1 1002.5,1000.7 L928.8,927.3 A464,464 0 0 0 933.7,922.3Z" fill="#edefaa" /><path d="M1003.9,999.2 A568,568 0 0 1 997.8,1005.3 L925.0,931.1 A464,464 0 0 0 930.0,926.1Z" fill="#edeeab" /><path d="M999.2,1003.9 A568,568 0 0 1 993.1,1009.9 L921.1,934.9 A464,464 0 0 0 926.1,930.0Z" fill="#eeedac" /><path d="M994.5,1008.5 A568,568 0 0 1 988.3,1014.5 L917.2,938.6 A464,464 0 0 0 922.3,933.7Z" fill="#efecad" /><path d="M989.7,1013.1 A568,568 0 0 1 983.4,1019.0 L913.2,942.2 A464,464 0 0 0 918.4,937.5Z" fill="#efebad" /><path d="M984.9,1017.6 A568,568 0 0 1 978.5,1023.4 L909.2,945.9 A464,464 0 0 0 914.4,941.1Z" fill="#f0eaae" /><path d="M980.0,1022.1 A568,568 0 0 1 973.6,1027.8 L905.2,949.4 A464,464 0 0 0 910.4,944.8Z" fill="#f1e9af" /><path d="M975.1,1026.5 A568,568 0 0 1 968.6,1032.1 L901.1,953.0 A464,464 0 0 0 906.4,948.4Z" fill="#f1e8b0" /><path d="M970.1,1030.8 A568,568 0 0 1 963.5,1036.3 L897.0,956.4 A464,464 0 0 0 902.3,951.9Z" fill="#f2e7b1" /><path d="M965.1,1035.1 A568,568 0 0 1 958.4,1040.5 L892.8,959.9 A464,464 0 0 0 898.2,955.4Z" fill="#f3e6b2" /><path d="M960.0,1039.3 A568,568 0 0 1 953.3,1044.7 L888.6,963.3 A464,464 0 0 0 894.1,958.8Z" fill="#f3e5b3" /><path d="M954.8,1043.4 A568,568 0 0 1 948.1,1048.8 L884.3,966.6 A464,464 0 0 0 889.9,962.2Z" fill="#f4e4b4" /><path d="M949.7,1047.5 A568,568 0 0 1 942.8,1052.8 L880.1,969.9 A464,464 0 0 0 885.6,965.6Z" fill="#f5e3b5" /><path d="M944.4,1051.6 A568,568 0 0 1 937.5,1056.7 L875.7,973.1 A464,464 0 0 0 881.3,968.9Z" fill="#f5e2b6" /><path d="M939.1,1055.6 A568,568 0 0 1 932.2,1060.6 L871.4,976.3 A464,464 0 0 0 877.0,972.1Z" fill="#f6e1b7" /><path d="M933.8,1059.5 A568,568 0 0 1 926.8,1064.5 L867.0,979.4 A464,464 0 0 0 872.7,975.3Z" fill="#f6e0b8" /><path d="M928.4,1063.3 A568,568 0 0 1 921.4,1068.2 L862.5,982.5 A464,464 0 0 0 868.3,978.5Z" fill="#f7dfb9" /><path d="M923.0,1067.1 A568,568 0 0 1 915.9,1072.0 L858.1,985.5 A464,464 0 0 0 863.9,981.6Z" fill="#f8deba" /><path d="M917.6,1070.8 A568,568 0 0 1 910.4,1075.6 L853.6,988.5 A464,464 0 0 0 859.4,984.6Z" fill="#f8ddbb" /><path d="M912.1,1074.5 A568,568 0 0 1 904.9,1079.2 L849.0,991.4 A464,464 0 0 0 854.9,987.6Z" fill="#f9dcbb" /><path d="M906.5,1078.1 A568,568 0 0 1 899.3,1082.7 L844.5,994.3 A464,464 0 0 0 850.4,990.6Z" fill="#fadbbc" /><path d="M900.9,1081.6 A568,568 0 0 1 893.6,1086.1 L839.9,997.1 A464,464 0 0 0 845.8,993.4Z" fill="#fadabd" /><path d="M895.3,1085.1 A568,568 0 0 1 888.0,1089.5 L835.2,999.9 A464,464 0 0 0 841.2,996.3Z" fill="#fbd9be" /><path d="M889.7,1088.5 A568,568 0 0 1 882.2,1092.8 L830.6,1002.6 A464,464 0 0 0 836.6,999.1Z" fill="#fcd8bf" /><path d="M884.0,1091.9 A568,568 0 0 1 876.5,1096.1 L825.9,1005.3 A464,464 0 0 0 832.0,1001.8Z" fill="#fcd7c0" /><path d="M878.2,1095.1 A568,568 0 0 1 870.7,1099.3 L821.1,1007.9 A464,464 0 0 0 827.3,1004.5Z" fill="#fdd6c1" /><path d="M872.4,1098.3 A568,568 0 0 1 864.9,1102.4 L816.4,1010.4 A464,464 0 0 0 822.5,1007.1Z" fill="#fed5c2" /><path d="M866.6,1101.5 A568,568 0 0 1 859.0,1105.4 L811.6,1012.9 A464,464 0 0 0 817.8,1009.6Z" fill="#fed4c3" /><path d="M860.8,1104.5 A568,568 0 0 1 853.1,1108.4 L806.7,1015.3 A464,464 0 0 0 813.0,1012.1Z" fill="#ffd3c4" /><path d="M854.9,1107.5 A568,568 0 0 1 847.2,1111.3 L801.9,1017.7 A464,464 0 0 0 808.2,1014.6Z" fill="#ffd2c5" /><path d="M848.9,1110.5 A568,568 0 0 1 841.2,1114.2 L797.0,1020.0 A464,464 0 0 0 803.4,1017.0Z" fill="#ffd1c5" /><path d="M843.0,1113.3 A568,568 0 0 1 835.2,1116.9 L792.1,1022.3 A464,464 0 0 0 798.5,1019.3Z" fill="#fed0c6" /><path d="M837.0,1116.1 A568,568 0 0 1 829.2,1119.7 L787.2,1024.5 A464,464 0 0 0 793.6,1021.6Z" fill="#fecfc7" /><path d="M831.0,1118.8 A568,568 0 0 1 823.1,1122.3 L782.2,1026.6 A464,464 0 0 0 788.7,1023.8Z" fill="#fecec7" /><path d="M824.9,1121.5 A568,568 0 0 1 817.0,1124.8 L777.3,1028.7 A464,464 0 0 0 783.7,1026.0Z" fill="#fecdc8" /><path d="M818.8,1124.1 A568,568 0 0 1 810.9,1127.3 L772.3,1030.8 A464,464 0 0 0 778.8,1028.1Z" fill="#feccc8" /><path d="M812.7,1126.6 A568,568 0 0 1 804.7,1129.8 L767.2,1032.7 A464,464 0 0 0 773.8,1030.2Z" fill="#fdcac9" /><path d="M806.6,1129.0 A568,568 0 0 1 798.6,1132.1 L762.2,1034.7 A464,464 0 0 0 768.8,1032.2Z" fill="#fdc9ca" /><path d="M800.4,1131.4 A568,568 0 0 1 792.4,1134.4 L757.1,1036.5 A464,464 0 0 0 763.7,1034.1Z" fill="#fdc8ca" /><path d="M794.2,1133.7 A568,568 0 0 1 786.1,1136.6 L752.0,1038.3 A464,464 0 0 0 758.7,1036.0Z" fill="#fdc7cb" /><path d="M788.0,1135.9 A568,568 0 0 1 779.9,1138.7 L746.9,1040.1 A464,464 0 0 0 753.6,1037.8Z" fill="#fdc6cc" /><path d="M781.8,1138.1 A568,568 0 0 1 773.6,1140.8 L741.8,1041.7 A464,464 0 0 0 748.5,1039.5Z" fill="#fcc5cc" /><path d="M775.5,1140.2 A568,568 0 0 1 767.3,1142.7 L736.6,1043.4 A464,464 0 0 0 743.3,1041.2Z" fill="#fcc4cd" /><path d="M769.2,1142.2 A568,568 0 0 1 761.0,1144.7 L731.5,1044.9 A464,464 0 0 0 738.2,1042.9Z" fill="#fcc3ce" /><path d="M762.9,1144.1 A568,568 0 0 1 754.6,1146.5 L726.3,1046.4 A464,464 0 0 0 733.0,1044.5Z" fill="#fcc2ce" /><path d="M756.5,1146.0 A568,568 0 0 1 748.2,1148.3 L721.1,1047.9 A464,464 0 0 0 727.9,1046.0Z" fill="#fbc1cf" /><path d="M750.2,1147.7 A568,568 0 0 1 741.9,1149.9 L715.9,1049.2 A464,464 0 0 0 722.7,1047.4Z" fill="#fbc0d0" /><path d="M743.8,1149.4 A568,568 0 0 1 735.4,1151.6 L710.6,1050.6 A464,464 0 0 0 717.4,1048.8Z" fill="#fbbed0" /><path d="M737.4,1151.1 A568,568 0 0 1 729.0,1153.1 L705.4,1051.8 A464,464 0 0 0 712.2,1050.2Z" fill="#fbbdd1" /><path d="M730.9,1152.6 A568,568 0 0 1 722.6,1154.6 L700.1,1053.0 A464,464 0 0 0 707.0,1051.4Z" fill="#fbbcd2" /><path d="M724.5,1154.1 A568,568 0 0 1 716.1,1156.0 L694.8,1054.1 A464,464 0 0 0 701.7,1052.7Z" fill="#fabbd2" /><path d="M718.0,1155.5 A568,568 0 0 1 709.6,1157.3 L689.6,1055.2 A464,464 0 0 0 696.4,1053.8Z" fill="#fabad3" /><path d="M711.6,1156.9 A568,568 0 0 1 703.1,1158.5 L684.2,1056.2 A464,464 0 0 0 691.1,1054.9Z" fill="#fab9d3" /><path d="M705.1,1158.1 A568,568 0 0 1 696.6,1159.7 L678.9,1057.2 A464,464 0 0 0 685.8,1055.9Z" fill="#fab8d4" /><path d="M698.6,1159.3 A568,568 0 0 1 690.1,1160.8 L673.6,1058.1 A464,464 0 0 0 680.5,1056.9Z" fill="#fab7d5" /><path d="M692.1,1160.4 A568,568 0 0 1 683.6,1161.8 L668.3,1058.9 A464,464 0 0 0 675.2,1057.8Z" fill="#f9b6d5" /><path d="M685.5,1161.5 A568,568 0 0 1 677.0,1162.7 L662.9,1059.7 A464,464 0 0 0 669.9,1058.7Z" fill="#f9b5d6" /><path d="M679.0,1162.4 A568,568 0 0 1 670.5,1163.6 L657.6,1060.4 A464,464 0 0 0 664.5,1059.4Z" fill="#f9b4d7" /><path d="M672.5,1163.3 A568,568 0 0 1 663.9,1164.3 L652.2,1061.0 A464,464 0 0 0 659.2,1060.2Z" fill="#f9b2d7" /><path d="M665.9,1164.1 A568,568 0 0 1 657.4,1165.0 L646.8,1061.6 A464,464 0 0 0 653.8,1060.8Z" fill="#f9b1d8" /><path d="M659.3,1164.8 A568,568 0 0 1 650.8,1165.7 L641.5,1062.1 A464,464 0 0 0 648.5,1061.4Z" fill="#f8b0d9" /><path d="M652.8,1165.5 A568,568 0 0 1 644.2,1166.2 L636.1,1062.5 A464,464 0 0 0 643.1,1061.9Z" fill="#f8afd9" /><path d="M646.2,1166.1 A568,568 0 0 1 637.6,1166.7 L630.7,1062.9 A464,464 0 0 0 637.7,1062.4Z" fill="#f8aeda" /><path d="M639.6,1166.6 A568,568 0 0 1 631.0,1167.1 L625.3,1063.3 A464,464 0 0 0 632.3,1062.8Z" fill="#f8addb" /><path d="M633.0,1167.0 A568,568 0 0 1 624.4,1167.4 L619.9,1063.5 A464,464 0 0 0 626.9,1063.2Z" fill="#f8acdb" /><path d="M626.4,1167.3 A568,568 0 0 1 617.8,1167.7 L614.5,1063.7 A464,464 0 0 0 621.5,1063.5Z" fill="#f7abdc" /><path d="M619.8,1167.6 A568,568 0 0 1 611.2,1167.8 L609.1,1063.9 A464,464 0 0 0 616.1,1063.7Z" fill="#f7aadd" /><path d="M613.2,1167.8 A568,568 0 0 1 604.6,1167.9 L603.7,1063.9 A464,464 0 0 0 610.8,1063.8Z" fill="#f7a9dd" /><path d="M606.6,1167.9 A568,568 0 0 1 598.0,1168.0 L598.3,1064.0 A464,464 0 0 0 605.4,1063.9Z" fill="#f5a9de" /><path d="M600.0,1168.0 A568,568 0 0 1 591.4,1167.9 L592.9,1063.9 A464,464 0 0 0 600.0,1064.0Z" fill="#f4a9df" /><path d="M593.3,1167.9 A568,568 0 0 1 584.8,1167.8 L587.5,1063.8 A464,464 0 0 0 594.6,1063.9Z" fill="#f2a9df" /><path d="M586.7,1167.8 A568,568 0 0 1 578.2,1167.5 L582.1,1063.6 A464,464 0 0 0 589.2,1063.8Z" fill="#f1a9e0" /><path d="M580.1,1167.6 A568,568 0 0 1 571.5,1167.2 L576.7,1063.4 A464,464 0 0 0 583.8,1063.7Z" fill="#f0a9e1" /><path d="M573.5,1167.3 A568,568 0 0 1 564.9,1166.9 L571.4,1063.1 A464,464 0 0 0 578.4,1063.5Z" fill="#eea9e2" /><path d="M566.9,1167.0 A568,568 0 0 1 558.4,1166.4 L566.0,1062.7 A464,464 0 0 0 573.0,1063.2Z" fill="#eda9e2" /><path d="M560.3,1166.6 A568,568 0 0 1 551.8,1165.9 L560.6,1062.3 A464,464 0 0 0 567.6,1062.8Z" fill="#eba9e3" /><path d="M553.7,1166.1 A568,568 0 0 1 545.2,1165.3 L555.2,1061.8 A464,464 0 0 0 562.2,1062.4Z" fill="#eaa9e4" /><path d="M547.2,1165.5 A568,568 0 0 1 538.6,1164.6 L549.8,1061.2 A464,464 0 0 0 556.8,1061.9Z" fill="#e9a9e5" /><path d="M540.6,1164.8 A568,568 0 0 1 532.0,1163.9 L544.5,1060.6 A464,464 0 0 0 551.5,1061.4Z" fill="#e7a9e6" /><path d="M534.0,1164.1 A568,568 0 0 1 525.5,1163.1 L539.1,1060.0 A464,464 0 0 0 546.1,1060.8Z" fill="#e6a9e6" /><path d="M527.5,1163.3 A568,568 0 0 1 518.9,1162.1 L533.8,1059.2 A464,464 0 0 0 540.7,1060.2Z" fill="#e4a9e7" /><path d="M520.9,1162.4 A568,568 0 0 1 512.4,1161.2 L528.4,1058.4 A464,464 0 0 0 535.4,1059.4Z" fill="#e3a9e8" /><path d="M514.4,1161.5 A568,568 0 0 1 505.9,1160.1 L523.1,1057.5 A464,464 0 0 0 530.0,1058.7Z" fill="#e2a9e9" /><path d="M507.8,1160.4 A568,568 0 0 1 499.4,1159.0 L517.8,1056.6 A464,464 0 0 0 524.7,1057.8Z" fill="#e0a9e9" /><path d="M501.3,1159.3 A568,568 0 0 1 492.9,1157.8 L512.5,1055.6 A464,464 0 0 0 519.4,1056.9Z" fill="#dfa9ea" /><path d="M494.8,1158.1 A568,568 0 0 1 486.4,1156.5 L507.2,1054.6 A464,464 0 0 0 514.1,1055.9Z" fill="#dda9eb" /><path d="M488.3,1156.9 A568,568 0 0 1 479.9,1155.1 L501.9,1053.5 A464,464 0 0 0 508.8,1054.9Z" fill="#dca8ec" /><path d="M481.9,1155.5 A568,568 0 0 1 473.5,1153.7 L496.6,1052.3 A464,464 0 0 0 503.5,1053.8Z" fill="#dba8ec" /><path d="M475.4,1154.1 A568,568 0 0 1 467.0,1152.2 L491.4,1051.1 A464,464 0 0 0 498.2,1052.7Z" fill="#d9a8ed" /><path d="M469.0,1152.6 A568,568 0 0 1 460.6,1150.6 L486.1,1049.8 A464,464 0 0 0 492.9,1051.4Z" fill="#d8a8ee" /><path d="M462.5,1151.1 A568,568 0 0 1 454.2,1148.9 L480.9,1048.4 A464,464 0 0 0 487.7,1050.2Z" fill="#d6a8ef" /><path d="M456.1,1149.4 A568,568 0 0 1 447.8,1147.2 L475.7,1047.0 A464,464 0 0 0 482.5,1048.8Z" fill="#d5a8ef" /><path d="M449.8,1147.7 A568,568 0 0 1 441.5,1145.4 L470.5,1045.5 A464,464 0 0 0 477.3,1047.4Z" fill="#d4a8f0" /><path d="M443.4,1146.0 A568,568 0 0 1 435.2,1143.5 L465.3,1044.0 A464,464 0 0 0 472.1,1046.0Z" fill="#d2a8f1" /><path d="M437.1,1144.1 A568,568 0 0 1 428.8,1141.6 L460.2,1042.4 A464,464 0 0 0 466.9,1044.5Z" fill="#d1a8f2" /><path d="M430.7,1142.2 A568,568 0 0 1 422.5,1139.5 L455.0,1040.7 A464,464 0 0 0 461.7,1042.9Z" fill="#cfa8f2" /><path d="M424.4,1140.2 A568,568 0 0 1 416.3,1137.4 L449.9,1039.0 A464,464 0 0 0 456.6,1041.2Z" fill="#cea8f3" /><path d="M418.2,1138.1 A568,568 0 0 1 410.0,1135.3 L444.8,1037.3 A464,464 0 0 0 451.4,1039.5Z" fill="#cda8f4" /><path d="M411.9,1135.9 A568,568 0 0 1 403.8,1133.0 L439.7,1035.4 A464,464 0 0 0 446.3,1037.8Z" fill="#cba8f5" /><path d="M405.7,1133.7 A568,568 0 0 1 397.6,1130.7 L434.7,1033.5 A464,464 0 0 0 441.3,1036.0Z" fill="#caa8f5" /><path d="M399.5,1131.4 A568,568 0 0 1 391.5,1128.3 L429.6,1031.6 A464,464 0 0 0 436.2,1034.1Z" fill="#c8a8f6" /><path d="M393.3,1129.0 A568,568 0 0 1 385.3,1125.8 L424.6,1029.6 A464,464 0 0 0 431.2,1032.2Z" fill="#c7a8f7" /><path d="M387.2,1126.6 A568,568 0 0 1 379.2,1123.3 L419.7,1027.5 A464,464 0 0 0 426.1,1030.2Z" fill="#c6a8f8" /><path d="M381.1,1124.1 A568,568 0 0 1 373.2,1120.7 L414.7,1025.4 A464,464 0 0 0 421.1,1028.1Z" fill="#c4a8f8" /><path d="M375.0,1121.5 A568,568 0 0 1 367.1,1118.0 L409.8,1023.2 A464,464 0 0 0 416.2,1026.0Z" fill="#c3a8f9" /><path d="M368.9,1118.8 A568,568 0 0 1 361.1,1115.3 L404.8,1020.9 A464,464 0 0 0 411.2,1023.8Z" fill="#c1a8fa" /><path d="M362.9,1116.1 A568,568 0 0 1 355.1,1112.5 L400.0,1018.6 A464,464 0 0 0 406.3,1021.6Z" fill="#c0a9fa" /><path d="M356.9,1113.3 A568,568 0 0 1 349.2,1109.6 L395.1,1016.3 A464,464 0 0 0 401.4,1019.3Z" fill="#bea9fa" /><path d="M351.0,1110.5 A568,568 0 0 1 343.3,1106.6 L390.3,1013.9 A464,464 0 0 0 396.6,1017.0Z" fill="#bdaafa" /><path d="M345.0,1107.5 A568,568 0 0 1 337.4,1103.6 L385.5,1011.4 A464,464 0 0 0 391.7,1014.6Z" fill="#bbabfa" /><path d="M339.1,1104.5 A568,568 0 0 1 331.5,1100.5 L380.7,1008.9 A464,464 0 0 0 386.9,1012.1Z" fill="#baabfb" /><path d="M333.3,1101.5 A568,568 0 0 1 325.7,1097.4 L375.9,1006.3 A464,464 0 0 0 382.1,1009.6Z" fill="#b8acfb" /><path d="M327.5,1098.3 A568,568 0 0 1 320.0,1094.2 L371.2,1003.7 A464,464 0 0 0 377.4,1007.1Z" fill="#b7adfb" /><path d="M321.7,1095.1 A568,568 0 0 1 314.2,1090.9 L366.6,1001.0 A464,464 0 0 0 372.6,1004.5Z" fill="#b5adfb" /><path d="M316.0,1091.9 A568,568 0 0 1 308.5,1087.5 L361.9,998.2 A464,464 0 0 0 368.0,1001.8Z" fill="#b4aefb" /><path d="M310.3,1088.5 A568,568 0 0 1 302.9,1084.1 L357.3,995.4 A464,464 0 0 0 363.3,999.1Z" fill="#b2affb" /><path d="M304.6,1085.1 A568,568 0 0 1 297.3,1080.6 L352.7,992.6 A464,464 0 0 0 358.7,996.3Z" fill="#b1affb" /><path d="M299.0,1081.6 A568,568 0 0 1 291.7,1077.0 L348.1,989.7 A464,464 0 0 0 354.1,993.4Z" fill="#afb0fc" /><path d="M293.4,1078.1 A568,568 0 0 1 286.2,1073.4 L343.6,986.7 A464,464 0 0 0 349.5,990.6Z" fill="#aeb1fc" /><path d="M287.8,1074.5 A568,568 0 0 1 280.7,1069.7 L339.1,983.7 A464,464 0 0 0 345.0,987.6Z" fill="#acb1fc" /><path d="M282.3,1070.8 A568,568 0 0 1 275.2,1066.0 L334.7,980.7 A464,464 0 0 0 340.5,984.6Z" fill="#aab2fc" /><path d="M276.9,1067.1 A568,568 0 0 1 269.8,1062.2 L330.3,977.5 A464,464 0 0 0 336.0,981.6Z" fill="#a9b3fc" /><path d="M271.5,1063.3 A568,568 0 0 1 264.5,1058.3 L325.9,974.4 A464,464 0 0 0 331.6,978.5Z" fill="#a7b3fc" /><path d="M266.1,1059.5 A568,568 0 0 1 259.2,1054.4 L321.6,971.2 A464,464 0 0 0 327.2,975.3Z" fill="#a6b4fc" /><path d="M260.8,1055.6 A568,568 0 0 1 253.9,1050.4 L317.3,967.9 A464,464 0 0 0 322.9,972.1Z" fill="#a4b5fc" /><path d="M255.5,1051.6 A568,568 0 0 1 248.7,1046.3 L313.0,964.6 A464,464 0 0 0 318.6,968.9Z" fill="#a3b5fd" /><path d="M250.3,1047.5 A568,568 0 0 1 243.5,1042.2 L308.8,961.2 A464,464 0 0 0 314.3,965.6Z" fill="#a1b6fd" /><path d="M245.1,1043.4 A568,568 0 0 1 238.4,1038.0 L304.6,957.8 A464,464 0 0 0 310.1,962.2Z" fill="#a0b7fd" /><path d="M239.9,1039.3 A568,568 0 0 1 233.3,1033.8 L300.5,954.4 A464,464 0 0 0 305.9,958.8Z" fill="#9eb7fd" /><path d="M234.9,1035.1 A568,568 0 0 1 228.3,1029.5 L296.4,950.8 A464,464 0 0 0 301.7,955.4Z" fill="#9db8fd" /><path d="M229.8,1030.8 A568,568 0 0 1 223.3,1025.1 L292.3,947.3 A464,464 0 0 0 297.6,951.9Z" fill="#9bb9fd" /><path d="M224.8,1026.5 A568,568 0 0 1 218.4,1020.7 L288.3,943.7 A464,464 0 0 0 293.5,948.4Z" fill="#9ab9fd" /><path d="M219.9,1022.1 A568,568 0 0 1 213.5,1016.3 L284.3,940.0 A464,464 0 0 0 289.5,944.8Z" fill="#98bafd" /><path d="M215.0,1017.6 A568,568 0 0 1 208.7,1011.7 L280.4,936.3 A464,464 0 0 0 285.5,941.1Z" fill="#97bbfe" /><path d="M210.2,1013.1 A568,568 0 0 1 204.0,1007.2 L276.5,932.6 A464,464 0 0 0 281.5,937.5Z" fill="#95bbfe" /><path d="M205.4,1008.5 A568,568 0 0 1 199.3,1002.5 L272.6,928.8 A464,464 0 0 0 277.6,933.7Z" fill="#94bcfe" /><path d="M200.7,1003.9 A568,568 0 0 1 194.6,997.8 L268.8,925.0 A464,464 0 0 0 273.8,930.0Z" fill="#92bdfe" /><path d="M196.0,999.2 A568,568 0 0 1 190.0,993.1 L265.1,921.1 A464,464 0 0 0 270.0,926.1Z" fill="#90bdfe" /><path d="M191.4,994.5 A568,568 0 0 1 185.4,988.3 L261.3,917.2 A464,464 0 0 0 266.2,922.3Z" fill="#8fbefe" /><path d="M186.8,989.7 A568,568 0 0 1 181.0,983.4 L257.7,913.2 A464,464 0 0 0 262.5,918.4Z" fill="#8dbffe" /><path d="M182.3,984.9 A568,568 0 0 1 176.5,978.5 L254.1,909.2 A464,464 0 0 0 258.8,914.4Z" fill="#8cbfff" /><path d="M177.8,980.0 A568,568 0 0 1 172.1,973.6 L250.5,905.2 A464,464 0 0 0 255.1,910.4Z" fill="#8ac0ff" /><path d="M173.5,975.1 A568,568 0 0 1 167.8,968.6 L247.0,901.1 A464,464 0 0 0 251.5,906.4Z" fill="#89c1ff" /><path d="M169.1,970.1 A568,568 0 0 1 163.6,963.5 L243.5,897.0 A464,464 0 0 0 248.0,902.3Z" fill="#87c1ff" /><path d="M164.8,965.1 A568,568 0 0 1 159.4,958.4 L240.0,892.8 A464,464 0 0 0 244.5,898.2Z" fill="#86c2ff" /><path d="M160.6,960.0 A568,568 0 0 1 155.2,953.3 L236.7,888.6 A464,464 0 0 0 241.1,894.1Z" fill="#84c3ff" /><path d="M156.5,954.8 A568,568 0 0 1 151.1,948.1 L233.3,884.3 A464,464 0 0 0 237.7,889.9Z" fill="#82c4fe" /><path d="M152.4,949.7 A568,568 0 0 1 147.1,942.8 L230.0,880.1 A464,464 0 0 0 234.3,885.6Z" fill="#80c5fe" /><path d="M148.3,944.4 A568,568 0 0 1 143.2,937.5 L226.8,875.7 A464,464 0 0 0 231.0,881.3Z" fill="#7ec6fe" /><path d="M144.3,939.1 A568,568 0 0 1 139.3,932.2 L223.6,871.4 A464,464 0 0 0 227.8,877.0Z" fill="#7cc6fd" /><path d="M140.4,933.8 A568,568 0 0 1 135.4,926.8 L220.5,867.0 A464,464 0 0 0 224.6,872.7Z" fill="#7bc7fd" /><path d="M136.6,928.4 A568,568 0 0 1 131.7,921.4 L217.4,862.5 A464,464 0 0 0 221.4,868.3Z" fill="#79c8fd" /><path d="M132.8,923.0 A568,568 0 0 1 128.0,915.9 L214.4,858.1 A464,464 0 0 0 218.3,863.9Z" fill="#77c9fc" /><path d="M129.1,917.6 A568,568 0 0 1 124.3,910.4 L211.4,853.6 A464,464 0 0 0 215.3,859.4Z" fill="#75cafc" /><path d="M125.4,912.1 A568,568 0 0 1 120.7,904.9 L208.5,849.0 A464,464 0 0 0 212.3,854.9Z" fill="#73cbfc" /><path d="M121.8,906.5 A568,568 0 0 1 117.2,899.3 L205.6,844.5 A464,464 0 0 0 209.3,850.4Z" fill="#71ccfb" /><path d="M118.3,900.9 A568,568 0 0 1 113.8,893.6 L202.8,839.9 A464,464 0 0 0 206.5,845.8Z" fill="#70ccfb" /><path d="M114.8,895.3 A568,568 0 0 1 110.4,888.0 L200.0,835.2 A464,464 0 0 0 203.6,841.2Z" fill="#6ecdfb" /><path d="M111.4,889.7 A568,568 0 0 1 107.1,882.2 L197.3,830.6 A464,464 0 0 0 200.8,836.6Z" fill="#6ccefa" /><path d="M108.1,884.0 A568,568 0 0 1 103.8,876.5 L194.7,825.9 A464,464 0 0 0 198.1,832.0Z" fill="#6acffa" /><path d="M104.8,878.2 A568,568 0 0 1 100.6,870.7 L192.1,821.1 A464,464 0 0 0 195.4,827.3Z" fill="#68d0fa" /><path d="M101.6,872.4 A568,568 0 0 1 97.5,864.9 L189.5,816.4 A464,464 0 0 0 192.8,822.5Z" fill="#66d1f9" /><path d="M98.4,866.6 A568,568 0 0 1 94.5,859.0 L187.0,811.6 A464,464 0 0 0 190.3,817.8Z" fill="#65d2f9" /><path d="M95.4,860.8 A568,568 0 0 1 91.5,853.1 L184.6,806.7 A464,464 0 0 0 187.8,813.0Z" fill="#63d2f9" /><path d="M92.4,854.9 A568,568 0 0 1 88.6,847.2 L182.2,801.9 A464,464 0 0 0 185.3,808.2Z" fill="#61d3f8" /><path d="M89.4,848.9 A568,568 0 0 1 85.7,841.2 L179.9,797.0 A464,464 0 0 0 182.9,803.4Z" fill="#5fd4f8" /><path d="M86.6,843.0 A568,568 0 0 1 83.0,835.2 L177.6,792.1 A464,464 0 0 0 180.6,798.5Z" fill="#5dd5f8" /><path d="M83.8,837.0 A568,568 0 0 1 80.3,829.2 L175.4,787.2 A464,464 0 0 0 178.3,793.6Z" fill="#5bd6f7" /><path d="M81.1,831.0 A568,568 0 0 1 77.6,823.1 L173.3,782.2 A464,464 0 0 0 176.1,788.7Z" fill="#5ad7f7" /><path d="M78.4,824.9 A568,568 0 0 1 75.1,817.0 L171.2,777.3 A464,464 0 0 0 173.9,783.7Z" fill="#58d8f7" /><path d="M75.8,818.8 A568,568 0 0 1 72.6,810.9 L169.1,772.3 A464,464 0 0 0 171.8,778.8Z" fill="#56d8f6" /><path d="M73.3,812.7 A568,568 0 0 1 70.2,804.7 L167.2,767.2 A464,464 0 0 0 169.7,773.8Z" fill="#54d9f6" /><path d="M70.9,806.6 A568,568 0 0 1 67.8,798.6 L165.2,762.2 A464,464 0 0 0 167.7,768.8Z" fill="#52daf6" /><path d="M68.5,800.4 A568,568 0 0 1 65.5,792.4 L163.4,757.1 A464,464 0 0 0 165.8,763.7Z" fill="#50dbf5" /><path d="M66.2,794.2 A568,568 0 0 1 63.3,786.1 L161.6,752.0 A464,464 0 0 0 163.9,758.7Z" fill="#4edcf5" /><path d="M64.0,788.0 A568,568 0 0 1 61.2,779.9 L159.8,746.9 A464,464 0 0 0 162.1,753.6Z" fill="#4dddf4" /><path d="M61.8,781.8 A568,568 0 0 1 59.1,773.6 L158.2,741.8 A464,464 0 0 0 160.4,748.5Z" fill="#4bdef4" /><path d="M59.8,775.5 A568,568 0 0 1 57.2,767.3 L156.5,736.6 A464,464 0 0 0 158.7,743.3Z" fill="#49def4" /><path d="M57.7,769.2 A568,568 0 0 1 55.3,761.0 L155.0,731.5 A464,464 0 0 0 157.0,738.2Z" fill="#47dff3" /><path d="M55.8,762.9 A568,568 0 0 1 53.4,754.6 L153.5,726.3 A464,464 0 0 0 155.4,733.0Z" fill="#45e0f3" /><path d="M54.0,756.5 A568,568 0 0 1 51.7,748.2 L152.0,721.1 A464,464 0 0 0 153.9,727.9Z" fill="#43e1f3" /><path d="M52.2,750.2 A568,568 0 0 1 50.0,741.9 L150.7,715.9 A464,464 0 0 0 152.5,722.7Z" fill="#42e2f2" /><path d="M50.5,743.8 A568,568 0 0 1 48.4,735.4 L149.3,710.6 A464,464 0 0 0 151.1,717.4Z" fill="#40e3f2" /><path d="M48.8,737.4 A568,568 0 0 1 46.8,729.0 L148.1,705.4 A464,464 0 0 0 149.7,712.2Z" fill="#40e3f2" /><path d="M47.3,730.9 A568,568 0 0 1 45.3,722.6 L146.9,700.1 A464,464 0 0 0 148.5,707.0Z" fill="#42e4f1" /><path d="M45.8,724.5 A568,568 0 0 1 44.0,716.1 L145.8,694.8 A464,464 0 0 0 147.2,701.7Z" fill="#44e4f0" /><path d="M44.4,718.0 A568,568 0 0 1 42.6,709.6 L144.7,689.6 A464,464 0 0 0 146.1,696.4Z" fill="#46e5ef" /><path d="M43.0,711.6 A568,568 0 0 1 41.4,703.1 L143.7,684.2 A464,464 0 0 0 145.0,691.1Z" fill="#49e5ef" /><path d="M41.8,705.1 A568,568 0 0 1 40.2,696.6 L142.7,678.9 A464,464 0 0 0 144.0,685.8Z" fill="#4be6ee" /><path d="M40.6,698.6 A568,568 0 0 1 39.2,690.1 L141.8,673.6 A464,464 0 0 0 143.0,680.5Z" fill="#4de6ed" /><path d="M39.5,692.1 A568,568 0 0 1 38.1,683.6 L141.0,668.3 A464,464 0 0 0 142.1,675.2Z" fill="#4fe7ec" /><path d="M38.4,685.5 A568,568 0 0 1 37.2,677.0 L140.2,662.9 A464,464 0 0 0 141.3,669.9Z" fill="#51e7ec" /><path d="M37.5,679.0 A568,568 0 0 1 36.4,670.5 L139.5,657.6 A464,464 0 0 0 140.5,664.5Z" fill="#53e8eb" /><path d="M36.6,672.5 A568,568 0 0 1 35.6,663.9 L138.9,652.2 A464,464 0 0 0 139.8,659.2Z" fill="#55e8ea" /><path d="M35.8,665.9 A568,568 0 0 1 34.9,657.4 L138.3,646.8 A464,464 0 0 0 139.1,653.8Z" fill="#57e9ea" /><path d="M35.1,659.3 A568,568 0 0 1 34.2,650.8 L137.8,641.5 A464,464 0 0 0 138.5,648.5Z" fill="#59eae9" /><path d="M34.4,652.8 A568,568 0 0 1 33.7,644.2 L137.4,636.1 A464,464 0 0 0 138.0,643.1Z" fill="#5beae8" /><path d="M33.8,646.2 A568,568 0 0 1 33.2,637.6 L137.0,630.7 A464,464 0 0 0 137.5,637.7Z" fill="#5debe7" /><path d="M33.3,639.6 A568,568 0 0 1 32.8,631.0 L136.6,625.3 A464,464 0 0 0 137.1,632.3Z" fill="#5febe7" /><path d="M32.9,633.0 A568,568 0 0 1 32.5,624.4 L136.4,619.9 A464,464 0 0 0 136.7,626.9Z" fill="#61ece6" /><path d="M32.6,626.4 A568,568 0 0 1 32.2,617.8 L136.2,614.5 A464,464 0 0 0 136.5,621.5Z" fill="#64ece5" /><path d="M32.3,619.8 A568,568 0 0 1 32.1,611.2 L136.0,609.1 A464,464 0 0 0 136.2,616.1Z" fill="#66ede4" /><path d="M32.1,613.2 A568,568 0 0 1 32.0,604.6 L136.0,603.7 A464,464 0 0 0 136.1,610.8Z" fill="#68ede4" /><path d="M32.0,606.6 A568,568 0 0 1 32.0,598.0 L136.0,598.3 A464,464 0 0 0 136.0,605.4Z" fill="#6aeee3" /><path d="M32.0,600.0 A568,568 0 0 1 32.0,591.4 L136.0,592.9 A464,464 0 0 0 136.0,600.0Z" fill="#6ceee2" /><path d="M32.0,593.3 A568,568 0 0 1 32.2,584.8 L136.1,587.5 A464,464 0 0 0 136.0,594.6Z" fill="#6eefe2" /><path d="M32.1,586.7 A568,568 0 0 1 32.4,578.2 L136.3,582.1 A464,464 0 0 0 136.1,589.2Z" fill="#70efe1" /><path d="M32.3,580.1 A568,568 0 0 1 32.7,571.5 L136.5,576.7 A464,464 0 0 0 136.2,583.8Z" fill="#72f0e0" /><path d="M32.6,573.5 A568,568 0 0 1 33.0,564.9 L136.8,571.4 A464,464 0 0 0 136.5,578.4Z" fill="#74f0df" /><path d="M32.9,566.9 A568,568 0 0 1 33.5,558.4 L137.2,566.0 A464,464 0 0 0 136.7,573.0Z" fill="#76f1df" /><path d="M33.3,560.3 A568,568 0 0 1 34.0,551.8 L137.6,560.6 A464,464 0 0 0 137.1,567.6Z" fill="#78f1de" /><path d="M33.8,553.7 A568,568 0 0 1 34.6,545.2 L138.1,555.2 A464,464 0 0 0 137.5,562.2Z" fill="#7af2dd" /><path d="M34.4,547.2 A568,568 0 0 1 35.3,538.6 L138.7,549.8 A464,464 0 0 0 138.0,556.8Z" fill="#7cf2dd" /><path d="M35.1,540.6 A568,568 0 0 1 36.0,532.0 L139.3,544.5 A464,464 0 0 0 138.5,551.5Z" fill="#7ef3dc" /><path d="M35.8,534.0 A568,568 0 0 1 36.9,525.5 L140.0,539.1 A464,464 0 0 0 139.1,546.1Z" fill="#81f3db" /><path d="M36.6,527.5 A568,568 0 0 1 37.8,518.9 L140.7,533.8 A464,464 0 0 0 139.8,540.7Z" fill="#83f4da" /><path d="M37.5,520.9 A568,568 0 0 1 38.7,512.4 L141.5,528.4 A464,464 0 0 0 140.5,535.4Z" fill="#85f4da" /><path d="M38.4,514.4 A568,568 0 0 1 39.8,505.9 L142.4,523.1 A464,464 0 0 0 141.3,530.0Z" fill="#87f5d9" /><path d="M39.5,507.8 A568,568 0 0 1 40.9,499.4 L143.3,517.8 A464,464 0 0 0 142.1,524.7Z" fill="#89f5d8" /><path d="M40.6,501.3 A568,568 0 0 1 42.1,492.9 L144.3,512.5 A464,464 0 0 0 143.0,519.4Z" fill="#8bf6d7" /><path d="M41.8,494.8 A568,568 0 0 1 43.4,486.4 L145.3,507.2 A464,464 0 0 0 144.0,514.1Z" fill="#8df6d7" /><path d="M43.0,488.3 A568,568 0 0 1 44.8,479.9 L146.4,501.9 A464,464 0 0 0 145.0,508.8Z" fill="#8ff7d6" /><path d="M44.4,481.9 A568,568 0 0 1 46.2,473.5 L147.6,496.6 A464,464 0 0 0 146.1,503.5Z" fill="#91f7d5" /><path d="M45.8,475.4 A568,568 0 0 1 47.7,467.0 L148.8,491.4 A464,464 0 0 0 147.2,498.2Z" fill="#94f7d3" /><path d="M47.3,469.0 A568,568 0 0 1 49.3,460.6 L150.1,486.1 A464,464 0 0 0 148.5,492.9Z" fill="#96f7d2" /><path d="M48.8,462.5 A568,568 0 0 1 51.0,454.2 L151.5,480.9 A464,464 0 0 0 149.7,487.7Z" fill="#98f7d0" /><path d="M50.5,456.1 A568,568 0 0 1 52.7,447.8 L152.9,475.7 A464,464 0 0 0 151.1,482.5Z" fill="#9af7cf" /><path d="M52.2,449.8 A568,568 0 0 1 54.5,441.5 L154.4,470.5 A464,464 0 0 0 152.5,477.3Z" fill="#9df7ce" /><path d="M54.0,443.4 A568,568 0 0 1 56.4,435.2 L155.9,465.3 A464,464 0 0 0 153.9,472.1Z" fill="#9ff8cc" /><path d="M55.8,437.1 A568,568 0 0 1 58.3,428.8 L157.5,460.2 A464,464 0 0 0 155.4,466.9Z" fill="#a1f8cb" /><path d="M57.7,430.7 A568,568 0 0 1 60.4,422.5 L159.2,455.0 A464,464 0 0 0 157.0,461.7Z" fill="#a3f8c9" /><path d="M59.8,424.4 A568,568 0 0 1 62.5,416.3 L160.9,449.9 A464,464 0 0 0 158.7,456.6Z" fill="#a6f8c8" /><path d="M61.8,418.2 A568,568 0 0 1 64.6,410.0 L162.7,444.8 A464,464 0 0 0 160.4,451.4Z" fill="#a8f8c7" /><path d="M64.0,411.9 A568,568 0 0 1 66.9,403.8 L164.5,439.7 A464,464 0 0 0 162.1,446.3Z" fill="#aaf8c5" /><path d="M66.2,405.7 A568,568 0 0 1 69.2,397.6 L166.4,434.7 A464,464 0 0 0 163.9,441.3Z" fill="#acf8c4" /><path d="M68.5,399.5 A568,568 0 0 1 71.6,391.5 L168.3,429.6 A464,464 0 0 0 165.8,436.2Z" fill="#aff8c2" /><path d="M70.9,393.3 A568,568 0 0 1 74.1,385.3 L170.4,424.6 A464,464 0 0 0 167.7,431.2Z" fill="#b1f8c1" /><path d="M73.3,387.2 A568,568 0 0 1 76.6,379.2 L172.4,419.7 A464,464 0 0 0 169.7,426.1Z" fill="#b3f8c0" /><path d="M75.8,381.1 A568,568 0 0 1 79.2,373.2 L174.5,414.7 A464,464 0 0 0 171.8,421.1Z" fill="#b5f8be" /><path d="M78.4,375.0 A568,568 0 0 1 81.9,367.1 L176.7,409.8 A464,464 0 0 0 173.9,416.2Z" fill="#b8f8bd" /><path d="M81.1,368.9 A568,568 0 0 1 84.6,361.1 L179.0,404.8 A464,464 0 0 0 176.1,411.2Z" fill="#baf8bb" /><path d="M83.8,362.9 A568,568 0 0 1 87.4,355.1 L181.3,400.0 A464,464 0 0 0 178.3,406.3Z" fill="#bcf9ba" /><path d="M86.6,356.9 A568,568 0 0 1 90.3,349.2 L183.6,395.1 A464,464 0 0 0 180.6,401.4Z" fill="#bef9b9" /><path d="M89.4,351.0 A568,568 0 0 1 93.3,343.3 L186.0,390.3 A464,464 0 0 0 182.9,396.6Z" fill="#c1f9b7" /><path d="M92.4,345.0 A568,568 0 0 1 96.3,337.4 L188.5,385.5 A464,464 0 0 0 185.3,391.7Z" fill="#c3f9b6" /><path d="M95.4,339.1 A568,568 0 0 1 99.4,331.5 L191.0,380.7 A464,464 0 0 0 187.8,386.9Z" fill="#c5f9b4" /><path d="M98.4,333.3 A568,568 0 0 1 102.5,325.7 L193.6,375.9 A464,464 0 0 0 190.3,382.1Z" fill="#c7f9b3" /><path d="M101.6,327.5 A568,568 0 0 1 105.8,320.0 L196.2,371.2 A464,464 0 0 0 192.8,377.4Z" fill="#caf9b2" /><path d="M104.8,321.7 A568,568 0 0 1 109.0,314.2 L198.9,366.6 A464,464 0 0 0 195.4,372.6Z" fill="#ccf9b0" /><path d="M108.1,316.0 A568,568 0 0 1 112.4,308.5 L201.7,361.9 A464,464 0 0 0 198.1,368.0Z" fill="#cef9af" /><path d="M111.4,310.3 A568,568 0 0 1 115.8,302.9 L204.5,357.3 A464,464 0 0 0 200.8,363.3Z" fill="#d0f9ad" /><path d="M114.8,304.6 A568,568 0 0 1 119.3,297.3 L207.3,352.7 A464,464 0 0 0 203.6,358.7Z" fill="#d3f9ac" /><path d="M118.3,299.0 A568,568 0 0 1 122.9,291.7 L210.2,348.1 A464,464 0 0 0 206.5,354.1Z" fill="#d5f9ab" /><path d="M121.8,293.4 A568,568 0 0 1 126.5,286.2 L213.2,343.6 A464,464 0 0 0 209.3,349.5Z" fill="#d7f9a9" /><path d="M125.4,287.8 A568,568 0 0 1 130.2,280.7 L216.2,339.1 A464,464 0 0 0 212.3,345.0Z" fill="#d9faa8" /><path d="M129.1,282.3 A568,568 0 0 1 133.9,275.2 L219.3,334.7 A464,464 0 0 0 215.3,340.5Z" fill="#dcfaa6" /><path d="M132.8,276.9 A568,568 0 0 1 137.7,269.8 L222.4,330.3 A464,464 0 0 0 218.3,336.0Z" fill="#defaa5" /><path d="M136.6,271.5 A568,568 0 0 1 141.6,264.5 L225.5,325.9 A464,464 0 0 0 221.4,331.6Z" fill="#e0faa4" /><path d="M140.4,266.1 A568,568 0 0 1 145.5,259.2 L228.7,321.6 A464,464 0 0 0 224.6,327.2Z" fill="#e3faa2" /><path d="M144.3,260.8 A568,568 0 0 1 149.5,253.9 L232.0,317.3 A464,464 0 0 0 227.8,322.9Z" fill="#e5faa1" /><path d="M148.3,255.5 A568,568 0 0 1 153.6,248.7 L235.3,313.0 A464,464 0 0 0 231.0,318.6Z" fill="#e6faa0" /><path d="M152.4,250.3 A568,568 0 0 1 157.7,243.5 L238.7,308.8 A464,464 0 0 0 234.3,314.3Z" fill="#e7f9a1" /><path d="M156.5,245.1 A568,568 0 0 1 161.9,238.4 L242.1,304.6 A464,464 0 0 0 237.7,310.1Z" fill="#e8f8a2" /><path d="M160.6,239.9 A568,568 0 0 1 166.1,233.3 L245.6,300.5 A464,464 0 0 0 241.1,305.9Z" fill="#e8f7a3" /><path d="M164.8,234.9 A568,568 0 0 1 170.4,228.3 L249.1,296.4 A464,464 0 0 0 244.5,301.7Z" fill="#e9f5a4" /><path d="M169.1,229.8 A568,568 0 0 1 174.8,223.3 L252.6,292.3 A464,464 0 0 0 248.0,297.6Z" fill="#eaf4a5" /><path d="M173.5,224.8 A568,568 0 0 1 179.2,218.4 L256.2,288.3 A464,464 0 0 0 251.5,293.5Z" fill="#eaf3a6" /><path d="M177.8,219.9 A568,568 0 0 1 183.6,213.5 L259.9,284.3 A464,464 0 0 0 255.1,289.5Z" fill="#ebf2a7" /><path d="M182.3,215.0 A568,568 0 0 1 188.2,208.7 L263.6,280.4 A464,464 0 0 0 258.8,285.5Z" fill="#ebf1a8" /><path d="M186.8,210.2 A568,568 0 0 1 192.7,204.0 L267.3,276.5 A464,464 0 0 0 262.5,281.5Z" fill="#ecf0a9" /><path d="M191.4,205.4 A568,568 0 0 1 197.4,199.3 L271.1,272.6 A464,464 0 0 0 266.2,277.6Z" fill="#edefaa" /><path d="M196.0,200.7 A568,568 0 0 1 202.1,194.6 L274.9,268.8 A464,464 0 0 0 270.0,273.8Z" fill="#edeeab" /><path d="M200.7,196.0 A568,568 0 0 1 206.8,190.0 L278.8,265.1 A464,464 0 0 0 273.8,270.0Z" fill="#eeedac" /><path d="M205.4,191.4 A568,568 0 0 1 211.6,185.4 L282.7,261.3 A464,464 0 0 0 277.6,266.2Z" fill="#efecad" /><path d="M210.2,186.8 A568,568 0 0 1 216.5,181.0 L286.7,257.7 A464,464 0 0 0 281.5,262.5Z" fill="#efebad" /><path d="M215.0,182.3 A568,568 0 0 1 221.4,176.5 L290.7,254.1 A464,464 0 0 0 285.5,258.8Z" fill="#f0eaae" /><path d="M219.9,177.8 A568,568 0 0 1 226.3,172.1 L294.7,250.5 A464,464 0 0 0 289.5,255.1Z" fill="#f1e9af" /><path d="M224.8,173.5 A568,568 0 0 1 231.3,167.8 L298.8,247.0 A464,464 0 0 0 293.5,251.5Z" fill="#f1e8b0" /><path d="M229.8,169.1 A568,568 0 0 1 236.4,163.6 L302.9,243.5 A464,464 0 0 0 297.6,248.0Z" fill="#f2e7b1" /><path d="M234.9,164.8 A568,568 0 0 1 241.5,159.4 L307.1,240.0 A464,464 0 0 0 301.7,244.5Z" fill="#f3e6b2" /><path d="M239.9,160.6 A568,568 0 0 1 246.6,155.2 L311.3,236.7 A464,464 0 0 0 305.9,241.1Z" fill="#f3e5b3" /><path d="M245.1,156.5 A568,568 0 0 1 251.8,151.1 L315.6,233.3 A464,464 0 0 0 310.1,237.7Z" fill="#f4e4b4" /><path d="M250.3,152.4 A568,568 0 0 1 257.1,147.1 L319.9,230.0 A464,464 0 0 0 314.3,234.3Z" fill="#f5e3b5" /><path d="M255.5,148.3 A568,568 0 0 1 262.4,143.2 L324.2,226.8 A464,464 0 0 0 318.6,231.0Z" fill="#f5e2b6" /><path d="M260.8,144.3 A568,568 0 0 1 267.7,139.3 L328.5,223.6 A464,464 0 0 0 322.9,227.8Z" fill="#f6e1b7" /><path d="M266.1,140.4 A568,568 0 0 1 273.1,135.4 L332.9,220.5 A464,464 0 0 0 327.2,224.6Z" fill="#f7e0b8" /><path d="M271.5,136.6 A568,568 0 0 1 278.5,131.7 L337.4,217.4 A464,464 0 0 0 331.6,221.4Z" fill="#f7dfb9" /><path d="M276.9,132.8 A568,568 0 0 1 284.0,128.0 L341.8,214.4 A464,464 0 0 0 336.0,218.3Z" fill="#f8deba" /><path d="M282.3,129.1 A568,568 0 0 1 289.5,124.3 L346.3,211.4 A464,464 0 0 0 340.5,215.3Z" fill="#f8ddbb" /><path d="M287.8,125.4 A568,568 0 0 1 295.0,120.7 L350.9,208.5 A464,464 0 0 0 345.0,212.3Z" fill="#f9dcbb" /><path d="M293.4,121.8 A568,568 0 0 1 300.6,117.2 L355.4,205.6 A464,464 0 0 0 349.5,209.3Z" fill="#fadbbc" /><path d="M299.0,118.3 A568,568 0 0 1 306.3,113.8 L360.1,202.8 A464,464 0 0 0 354.1,206.5Z" fill="#fadabd" /><path d="M304.6,114.8 A568,568 0 0 1 312.0,110.4 L364.7,200.0 A464,464 0 0 0 358.7,203.6Z" fill="#fbd9be" /><path d="M310.3,111.4 A568,568 0 0 1 317.7,107.1 L369.4,197.3 A464,464 0 0 0 363.3,200.8Z" fill="#fcd8bf" /><path d="M316.0,108.1 A568,568 0 0 1 323.4,103.8 L374.1,194.7 A464,464 0 0 0 368.0,198.1Z" fill="#fcd7c0" /><path d="M321.7,104.8 A568,568 0 0 1 329.2,100.6 L378.8,192.1 A464,464 0 0 0 372.6,195.4Z" fill="#fdd6c1" /><path d="M327.5,101.6 A568,568 0 0 1 335.0,97.5 L383.6,189.5 A464,464 0 0 0 377.4,192.8Z" fill="#fed5c2" /><path d="M333.3,98.4 A568,568 0 0 1 340.9,94.5 L388.3,187.0 A464,464 0 0 0 382.1,190.3Z" fill="#fed4c3" /><path d="M339.1,95.4 A568,568 0 0 1 346.8,91.5 L393.2,184.6 A464,464 0 0 0 386.9,187.8Z" fill="#ffd3c4" /><path d="M345.0,92.4 A568,568 0 0 1 352.7,88.6 L398.0,182.2 A464,464 0 0 0 391.7,185.3Z" fill="#ffd2c5" /><path d="M351.0,89.4 A568,568 0 0 1 358.7,85.7 L402.9,179.9 A464,464 0 0 0 396.6,182.9Z" fill="#ffd1c5" /><path d="M356.9,86.6 A568,568 0 0 1 364.7,83.0 L407.8,177.6 A464,464 0 0 0 401.4,180.6Z" fill="#fed0c6" /><path d="M362.9,83.8 A568,568 0 0 1 370.7,80.3 L412.7,175.4 A464,464 0 0 0 406.3,178.3Z" fill="#fecfc7" /><path d="M368.9,81.1 A568,568 0 0 1 376.8,77.6 L417.7,173.3 A464,464 0 0 0 411.2,176.1Z" fill="#fecec7" /><path d="M375.0,78.4 A568,568 0 0 1 382.9,75.1 L422.6,171.2 A464,464 0 0 0 416.2,173.9Z" fill="#fecdc8" /><path d="M381.1,75.8 A568,568 0 0 1 389.0,72.6 L427.6,169.1 A464,464 0 0 0 421.1,171.8Z" fill="#feccc8" /><path d="M387.2,73.3 A568,568 0 0 1 395.2,70.2 L432.7,167.2 A464,464 0 0 0 426.1,169.7Z" fill="#fdcac9" /><path d="M393.3,70.9 A568,568 0 0 1 401.3,67.8 L437.7,165.2 A464,464 0 0 0 431.2,167.7Z" fill="#fdc9ca" /><path d="M399.5,68.5 A568,568 0 0 1 407.6,65.5 L442.8,163.4 A464,464 0 0 0 436.2,165.8Z" fill="#fdc8ca" /><path d="M405.7,66.2 A568,568 0 0 1 413.8,63.3 L447.9,161.6 A464,464 0 0 0 441.3,163.9Z" fill="#fdc7cb" /><path d="M411.9,64.0 A568,568 0 0 1 420.0,61.2 L453.0,159.8 A464,464 0 0 0 446.3,162.1Z" fill="#fdc6cc" /><path d="M418.2,61.8 A568,568 0 0 1 426.3,59.1 L458.1,158.2 A464,464 0 0 0 451.4,160.4Z" fill="#fcc5cc" /><path d="M424.4,59.8 A568,568 0 0 1 432.6,57.2 L463.3,156.5 A464,464 0 0 0 456.6,158.7Z" fill="#fcc4cd" /><path d="M430.7,57.7 A568,568 0 0 1 439.0,55.3 L468.4,155.0 A464,464 0 0 0 461.7,157.0Z" fill="#fcc3ce" /><path d="M437.1,55.8 A568,568 0 0 1 445.3,53.4 L473.6,153.5 A464,464 0 0 0 466.9,155.4Z" fill="#fcc2ce" /><path d="M443.4,54.0 A568,568 0 0 1 451.7,51.7 L478.8,152.0 A464,464 0 0 0 472.1,153.9Z" fill="#fbc1cf" /><path d="M449.8,52.2 A568,568 0 0 1 458.1,50.0 L484.0,150.7 A464,464 0 0 0 477.3,152.5Z" fill="#fbc0d0" /><path d="M456.1,50.5 A568,568 0 0 1 464.5,48.4 L489.3,149.3 A464,464 0 0 0 482.5,151.1Z" fill="#fbbed0" /><path d="M462.5,48.8 A568,568 0 0 1 470.9,46.8 L494.5,148.1 A464,464 0 0 0 487.7,149.7Z" fill="#fbbdd1" /><path d="M469.0,47.3 A568,568 0 0 1 477.3,45.3 L499.8,146.9 A464,464 0 0 0 492.9,148.5Z" fill="#fbbcd2" /><path d="M475.4,45.8 A568,568 0 0 1 483.8,44.0 L505.1,145.8 A464,464 0 0 0 498.2,147.2Z" fill="#fabbd2" /><path d="M481.9,44.4 A568,568 0 0 1 490.3,42.6 L510.4,144.7 A464,464 0 0 0 503.5,146.1Z" fill="#fabad3" /><path d="M488.3,43.0 A568,568 0 0 1 496.8,41.4 L515.7,143.7 A464,464 0 0 0 508.8,145.0Z" fill="#fab9d3" /><path d="M494.8,41.8 A568,568 0 0 1 503.3,40.2 L521.0,142.7 A464,464 0 0 0 514.1,144.0Z" fill="#fab8d4" /><path d="M501.3,40.6 A568,568 0 0 1 509.8,39.2 L526.3,141.8 A464,464 0 0 0 519.4,143.0Z" fill="#fab7d5" /><path d="M507.8,39.5 A568,568 0 0 1 516.3,38.1 L531.6,141.0 A464,464 0 0 0 524.7,142.1Z" fill="#f9b6d5" /><path d="M514.4,38.4 A568,568 0 0 1 522.9,37.2 L537.0,140.2 A464,464 0 0 0 530.0,141.3Z" fill="#f9b5d6" /><path d="M520.9,37.5 A568,568 0 0 1 529.4,36.4 L542.3,139.5 A464,464 0 0 0 535.4,140.5Z" fill="#f9b4d7" /><path d="M527.5,36.6 A568,568 0 0 1 536.0,35.6 L547.7,138.9 A464,464 0 0 0 540.7,139.8Z" fill="#f9b2d7" /><path d="M534.0,35.8 A568,568 0 0 1 542.6,34.9 L553.1,138.3 A464,464 0 0 0 546.1,139.1Z" fill="#f9b1d8" /><path d="M540.6,35.1 A568,568 0 0 1 549.1,34.2 L558.4,137.8 A464,464 0 0 0 551.5,138.5Z" fill="#f8b0d9" /><path d="M547.2,34.4 A568,568 0 0 1 555.7,33.7 L563.8,137.4 A464,464 0 0 0 556.8,138.0Z" fill="#f8afd9" /><path d="M553.7,33.8 A568,568 0 0 1 562.3,33.2 L569.2,137.0 A464,464 0 0 0 562.2,137.5Z" fill="#f8aeda" /><path d="M560.3,33.3 A568,568 0 0 1 568.9,32.8 L574.6,136.6 A464,464 0 0 0 567.6,137.1Z" fill="#f8addb" /><path d="M566.9,32.9 A568,568 0 0 1 575.5,32.5 L580.0,136.4 A464,464 0 0 0 573.0,136.7Z" fill="#f8acdb" /><path d="M573.5,32.6 A568,568 0 0 1 582.1,32.2 L585.4,136.2 A464,464 0 0 0 578.4,136.5Z" fill="#f7abdc" /><path d="M580.1,32.3 A568,568 0 0 1 588.7,32.1 L590.8,136.0 A464,464 0 0 0 583.8,136.2Z" fill="#f7aadd" /><path d="M586.7,32.1 A568,568 0 0 1 595.3,32.0 L596.2,136.0 A464,464 0 0 0 589.2,136.1Z" fill="#f7a9dd" /><path d="M593.3,32.0 A568,568 0 0 1 601.9,32.0 L601.6,136.0 A464,464 0 0 0 594.6,136.0Z" fill="#f5a9de" /><path d="M600.0,32.0 A568,568 0 0 1 608.5,32.0 L607.0,136.0 A464,464 0 0 0 600.0,136.0Z" fill="#f4a9df" /><path d="M606.6,32.0 A568,568 0 0 1 615.2,32.2 L612.4,136.1 A464,464 0 0 0 605.4,136.0Z" fill="#f2a9df" /><path d="M613.2,32.1 A568,568 0 0 1 621.8,32.4 L617.8,136.3 A464,464 0 0 0 610.8,136.1Z" fill="#f1a9e0" /><path d="M619.8,32.3 A568,568 0 0 1 628.4,32.7 L623.2,136.5 A464,464 0 0 0 616.1,136.2Z" fill="#f0a9e1" /><path d="M626.4,32.6 A568,568 0 0 1 635.0,33.0 L628.6,136.8 A464,464 0 0 0 621.5,136.5Z" fill="#eea9e2" /><path d="M633.0,32.9 A568,568 0 0 1 641.6,33.5 L633.9,137.2 A464,464 0 0 0 626.9,136.7Z" fill="#eda9e2" /><path d="M639.6,33.3 A568,568 0 0 1 648.1,34.0 L639.3,137.6 A464,464 0 0 0 632.3,137.1Z" fill="#eba9e3" /><path d="M646.2,33.8 A568,568 0 0 1 654.7,34.6 L644.7,138.1 A464,464 0 0 0 637.7,137.5Z" fill="#eaa9e4" /><path d="M652.8,34.4 A568,568 0 0 1 661.3,35.3 L650.1,138.7 A464,464 0 0 0 643.1,138.0Z" fill="#e9a9e5" /><path d="M659.3,35.1 A568,568 0 0 1 667.9,36.0 L655.4,139.3 A464,464 0 0 0 648.5,138.5Z" fill="#e7a9e6" /><path d="M665.9,35.8 A568,568 0 0 1 674.4,36.9 L660.8,140.0 A464,464 0 0 0 653.8,139.1Z" fill="#e6a9e6" /><path d="M672.5,36.6 A568,568 0 0 1 681.0,37.8 L666.1,140.7 A464,464 0 0 0 659.2,139.8Z" fill="#e4a9e7" /><path d="M679.0,37.5 A568,568 0 0 1 687.5,38.7 L671.5,141.5 A464,464 0 0 0 664.5,140.5Z" fill="#e3a9e8" /><path d="M685.5,38.4 A568,568 0 0 1 694.0,39.8 L676.8,142.4 A464,464 0 0 0 669.9,141.3Z" fill="#e2a9e9" /><path d="M692.1,39.5 A568,568 0 0 1 700.5,40.9 L682.1,143.3 A464,464 0 0 0 675.2,142.1Z" fill="#e0a9e9" /><path d="M698.6,40.6 A568,568 0 0 1 707.0,42.1 L687.4,144.3 A464,464 0 0 0 680.5,143.0Z" fill="#dfa9ea" /><path d="M705.1,41.8 A568,568 0 0 1 713.5,43.4 L692.7,145.3 A464,464 0 0 0 685.8,144.0Z" fill="#dda9eb" /><path d="M711.6,43.0 A568,568 0 0 1 720.0,44.8 L698.0,146.4 A464,464 0 0 0 691.1,145.0Z" fill="#dca8ec" /><path d="M718.0,44.4 A568,568 0 0 1 726.4,46.2 L703.3,147.6 A464,464 0 0 0 696.4,146.1Z" fill="#dba8ec" /><path d="M724.5,45.8 A568,568 0 0 1 732.9,47.7 L708.5,148.8 A464,464 0 0 0 701.7,147.2Z" fill="#d9a8ed" /><path d="M730.9,47.3 A568,568 0 0 1 739.3,49.3 L713.8,150.1 A464,464 0 0 0 707.0,148.5Z" fill="#d8a8ee" /><path d="M737.4,48.8 A568,568 0 0 1 745.7,51.0 L719.0,151.5 A464,464 0 0 0 712.2,149.7Z" fill="#d6a8ef" /><path d="M743.8,50.5 A568,568 0 0 1 752.1,52.7 L724.2,152.9 A464,464 0 0 0 717.4,151.1Z" fill="#d5a8ef" /><path d="M750.2,52.2 A568,568 0 0 1 758.4,54.5 L729.4,154.4 A464,464 0 0 0 722.7,152.5Z" fill="#d4a8f0" /><path d="M756.5,54.0 A568,568 0 0 1 764.8,56.4 L734.6,155.9 A464,464 0 0 0 727.9,153.9Z" fill="#d2a8f1" /><path d="M762.9,55.8 A568,568 0 0 1 771.1,58.3 L739.7,157.5 A464,464 0 0 0 733.0,155.4Z" fill="#d1a8f2" /><path d="M769.2,57.7 A568,568 0 0 1 777.4,60.4 L744.9,159.2 A464,464 0 0 0 738.2,157.0Z" fill="#cfa8f2" /><path d="M775.5,59.8 A568,568 0 0 1 783.6,62.5 L750.0,160.9 A464,464 0 0 0 743.3,158.7Z" fill="#cea8f3" /><path d="M781.8,61.8 A568,568 0 0 1 789.9,64.6 L755.1,162.7 A464,464 0 0 0 748.5,160.4Z" fill="#cda8f4" /><path d="M788.0,64.0 A568,568 0 0 1 796.1,66.9 L760.2,164.5 A464,464 0 0 0 753.6,162.1Z" fill="#cba8f5" /><path d="M794.2,66.2 A568,568 0 0 1 802.3,69.2 L765.2,166.4 A464,464 0 0 0 758.7,163.9Z" fill="#caa8f5" /><path d="M800.4,68.5 A568,568 0 0 1 808.4,71.6 L770.3,168.3 A464,464 0 0 0 763.7,165.8Z" fill="#c8a8f6" /><path d="M806.6,70.9 A568,568 0 0 1 814.6,74.1 L775.3,170.4 A464,464 0 0 0 768.8,167.7Z" fill="#c7a8f7" /><path d="M812.7,73.3 A568,568 0 0 1 820.7,76.6 L780.3,172.4 A464,464 0 0 0 773.8,169.7Z" fill="#c6a8f8" /><path d="M818.8,75.8 A568,568 0 0 1 826.7,79.2 L785.2,174.5 A464,464 0 0 0 778.8,171.8Z" fill="#c4a8f8" /><path d="M824.9,78.4 A568,568 0 0 1 832.8,81.9 L790.2,176.7 A464,464 0 0 0 783.7,173.9Z" fill="#c3a8f9" /><path d="M831.0,81.1 A568,568 0 0 1 838.8,84.6 L795.1,179.0 A464,464 0 0 0 788.7,176.1Z" fill="#c1a8fa" /><path d="M837.0,83.8 A568,568 0 0 1 844.8,87.4 L800.0,181.3 A464,464 0 0 0 793.6,178.3Z" fill="#c0a9fa" /><path d="M843.0,86.6 A568,568 0 0 1 850.7,90.3 L804.8,183.6 A464,464 0 0 0 798.5,180.6Z" fill="#bea9fa" /><path d="M848.9,89.4 A568,568 0 0 1 856.6,93.3 L809.6,186.0 A464,464 0 0 0 803.4,182.9Z" fill="#bdaafa" /><path d="M854.9,92.4 A568,568 0 0 1 862.5,96.3 L814.4,188.5 A464,464 0 0 0 808.2,185.3Z" fill="#bbabfa" /><path d="M860.8,95.4 A568,568 0 0 1 868.4,99.4 L819.2,191.0 A464,464 0 0 0 813.0,187.8Z" fill="#baabfb" /><path d="M866.6,98.4 A568,568 0 0 1 874.2,102.5 L824.0,193.6 A464,464 0 0 0 817.8,190.3Z" fill="#b8acfb" /><path d="M872.4,101.6 A568,568 0 0 1 879.9,105.8 L828.7,196.2 A464,464 0 0 0 822.5,192.8Z" fill="#b7adfb" /><path d="M878.2,104.8 A568,568 0 0 1 885.7,109.0 L833.4,198.9 A464,464 0 0 0 827.3,195.4Z" fill="#b5adfb" /><path d="M884.0,108.1 A568,568 0 0 1 891.4,112.4 L838.0,201.7 A464,464 0 0 0 832.0,198.1Z" fill="#b4aefb" /><path d="M889.7,111.4 A568,568 0 0 1 897.0,115.8 L842.6,204.5 A464,464 0 0 0 836.6,200.8Z" fill="#b2affb" /><path d="M895.3,114.8 A568,568 0 0 1 902.6,119.3 L847.2,207.3 A464,464 0 0 0 841.2,203.6Z" fill="#b1affb" /><path d="M900.9,118.3 A568,568 0 0 1 908.2,122.9 L851.8,210.2 A464,464 0 0 0 845.8,206.5Z" fill="#afb0fc" /><path d="M906.5,121.8 A568,568 0 0 1 913.7,126.5 L856.3,213.2 A464,464 0 0 0 850.4,209.3Z" fill="#aeb1fc" /><path d="M912.1,125.4 A568,568 0 0 1 919.2,130.2 L860.8,216.2 A464,464 0 0 0 854.9,212.3Z" fill="#acb1fc" /><path d="M917.6,129.1 A568,568 0 0 1 924.7,133.9 L865.2,219.3 A464,464 0 0 0 859.4,215.3Z" fill="#aab2fc" /><path d="M923.0,132.8 A568,568 0 0 1 930.1,137.7 L869.6,222.4 A464,464 0 0 0 863.9,218.3Z" fill="#a9b3fc" /><path d="M928.4,136.6 A568,568 0 0 1 935.4,141.6 L874.0,225.5 A464,464 0 0 0 868.3,221.4Z" fill="#a7b3fc" /><path d="M933.8,140.4 A568,568 0 0 1 940.7,145.5 L878.3,228.7 A464,464 0 0 0 872.7,224.6Z" fill="#a6b4fc" /><path d="M939.1,144.3 A568,568 0 0 1 946.0,149.5 L882.6,232.0 A464,464 0 0 0 877.0,227.8Z" fill="#a4b5fc" /><path d="M944.4,148.3 A568,568 0 0 1 951.2,153.6 L886.9,235.3 A464,464 0 0 0 881.3,231.0Z" fill="#a3b5fd" /><path d="M949.7,152.4 A568,568 0 0 1 956.4,157.7 L891.1,238.7 A464,464 0 0 0 885.6,234.3Z" fill="#a1b6fd" /><path d="M954.8,156.5 A568,568 0 0 1 961.5,161.9 L895.3,242.1 A464,464 0 0 0 889.9,237.7Z" fill="#a0b7fd" /><path d="M960.0,160.6 A568,568 0 0 1 966.6,166.1 L899.4,245.6 A464,464 0 0 0 894.1,241.1Z" fill="#9eb7fd" /><path d="M965.1,164.8 A568,568 0 0 1 971.6,170.4 L903.6,249.1 A464,464 0 0 0 898.2,244.5Z" fill="#9db8fd" /><path d="M970.1,169.1 A568,568 0 0 1 976.6,174.8 L907.6,252.6 A464,464 0 0 0 902.3,248.0Z" fill="#9bb9fd" /><path d="M975.1,173.5 A568,568 0 0 1 981.5,179.2 L911.6,256.2 A464,464 0 0 0 906.4,251.5Z" fill="#9ab9fd" /><path d="M980.0,177.8 A568,568 0 0 1 986.4,183.6 L915.6,259.9 A464,464 0 0 0 910.4,255.1Z" fill="#98bafd" /><path d="M984.9,182.3 A568,568 0 0 1 991.2,188.2 L919.5,263.6 A464,464 0 0 0 914.4,258.8Z" fill="#97bbfe" /><path d="M989.7,186.8 A568,568 0 0 1 995.9,192.7 L923.4,267.3 A464,464 0 0 0 918.4,262.5Z" fill="#95bbfe" /><path d="M994.5,191.4 A568,568 0 0 1 1000.7,197.4 L927.3,271.1 A464,464 0 0 0 922.3,266.2Z" fill="#94bcfe" /><path d="M999.2,196.0 A568,568 0 0 1 1005.3,202.1 L931.1,274.9 A464,464 0 0 0 926.1,270.0Z" fill="#92bdfe" /><path d="M1003.9,200.7 A568,568 0 0 1 1009.9,206.8 L934.9,278.8 A464,464 0 0 0 930.0,273.8Z" fill="#90bdfe" /><path d="M1008.5,205.4 A568,568 0 0 1 1014.5,211.6 L938.6,282.7 A464,464 0 0 0 933.7,277.6Z" fill="#8fbefe" /><path d="M1013.1,210.2 A568,568 0 0 1 1019.0,216.5 L942.2,286.7 A464,464 0 0 0 937.5,281.5Z" fill="#8dbffe" /><path d="M1017.6,215.0 A568,568 0 0 1 1023.4,221.4 L945.9,290.7 A464,464 0 0 0 941.1,285.5Z" fill="#8cbfff" /><path d="M1022.1,219.9 A568,568 0 0 1 1027.8,226.3 L949.4,294.7 A464,464 0 0 0 944.8,289.5Z" fill="#8ac0ff" /><path d="M1026.5,224.8 A568,568 0 0 1 1032.1,231.3 L953.0,298.8 A464,464 0 0 0 948.4,293.5Z" fill="#89c1ff" /><path d="M1030.8,229.8 A568,568 0 0 1 1036.3,236.4 L956.4,302.9 A464,464 0 0 0 951.9,297.6Z" fill="#87c1ff" /><path d="M1035.1,234.9 A568,568 0 0 1 1040.5,241.5 L959.9,307.1 A464,464 0 0 0 955.4,301.7Z" fill="#86c2ff" /><path d="M1039.3,239.9 A568,568 0 0 1 1044.7,246.6 L963.3,311.3 A464,464 0 0 0 958.8,305.9Z" fill="#84c3ff" /><path d="M1043.4,245.1 A568,568 0 0 1 1048.8,251.8 L966.6,315.6 A464,464 0 0 0 962.2,310.1Z" fill="#82c4fe" /><path d="M1047.5,250.3 A568,568 0 0 1 1052.8,257.1 L969.9,319.9 A464,464 0 0 0 965.6,314.3Z" fill="#80c5fe" /><path d="M1051.6,255.5 A568,568 0 0 1 1056.7,262.4 L973.1,324.2 A464,464 0 0 0 968.9,318.6Z" fill="#7ec6fe" /><path d="M1055.6,260.8 A568,568 0 0 1 1060.6,267.7 L976.3,328.5 A464,464 0 0 0 972.1,322.9Z" fill="#7cc6fd" /><path d="M1059.5,266.1 A568,568 0 0 1 1064.5,273.1 L979.4,332.9 A464,464 0 0 0 975.3,327.2Z" fill="#7bc7fd" /><path d="M1063.3,271.5 A568,568 0 0 1 1068.2,278.5 L982.5,337.4 A464,464 0 0 0 978.5,331.6Z" fill="#79c8fd" /><path d="M1067.1,276.9 A568,568 0 0 1 1072.0,284.0 L985.5,341.8 A464,464 0 0 0 981.6,336.0Z" fill="#77c9fc" /><path d="M1070.8,282.3 A568,568 0 0 1 1075.6,289.5 L988.5,346.3 A464,464 0 0 0 984.6,340.5Z" fill="#75cafc" /><path d="M1074.5,287.8 A568,568 0 0 1 1079.2,295.0 L991.4,350.9 A464,464 0 0 0 987.6,345.0Z" fill="#73cbfc" /><path d="M1078.1,293.4 A568,568 0 0 1 1082.7,300.6 L994.3,355.4 A464,464 0 0 0 990.6,349.5Z" fill="#71ccfb" /><path d="M1081.6,299.0 A568,568 0 0 1 1086.1,306.3 L997.1,360.1 A464,464 0 0 0 993.4,354.1Z" fill="#70ccfb" /><path d="M1085.1,304.6 A568,568 0 0 1 1089.5,312.0 L999.9,364.7 A464,464 0 0 0 996.3,358.7Z" fill="#6ecdfb" /><path d="M1088.5,310.3 A568,568 0 0 1 1092.8,317.7 L1002.6,369.4 A464,464 0 0 0 999.1,363.3Z" fill="#6ccefa" /><path d="M1091.9,316.0 A568,568 0 0 1 1096.1,323.4 L1005.3,374.1 A464,464 0 0 0 1001.8,368.0Z" fill="#6acffa" /><path d="M1095.1,321.7 A568,568 0 0 1 1099.3,329.2 L1007.9,378.8 A464,464 0 0 0 1004.5,372.6Z" fill="#68d0fa" /><path d="M1098.3,327.5 A568,568 0 0 1 1102.4,335.0 L1010.4,383.6 A464,464 0 0 0 1007.1,377.4Z" fill="#66d1f9" /><path d="M1101.5,333.3 A568,568 0 0 1 1105.4,340.9 L1012.9,388.3 A464,464 0 0 0 1009.6,382.1Z" fill="#65d2f9" /><path d="M1104.5,339.1 A568,568 0 0 1 1108.4,346.8 L1015.3,393.2 A464,464 0 0 0 1012.1,386.9Z" fill="#63d2f9" /><path d="M1107.5,345.0 A568,568 0 0 1 1111.3,352.7 L1017.7,398.0 A464,464 0 0 0 1014.6,391.7Z" fill="#61d3f8" /><path d="M1110.5,351.0 A568,568 0 0 1 1114.2,358.7 L1020.0,402.9 A464,464 0 0 0 1017.0,396.6Z" fill="#5fd4f8" /><path d="M1113.3,356.9 A568,568 0 0 1 1116.9,364.7 L1022.3,407.8 A464,464 0 0 0 1019.3,401.4Z" fill="#5dd5f8" /><path d="M1116.1,362.9 A568,568 0 0 1 1119.7,370.7 L1024.5,412.7 A464,464 0 0 0 1021.6,406.3Z" fill="#5bd6f7" /><path d="M1118.8,368.9 A568,568 0 0 1 1122.3,376.8 L1026.6,417.7 A464,464 0 0 0 1023.8,411.2Z" fill="#5ad7f7" /><path d="M1121.5,375.0 A568,568 0 0 1 1124.8,382.9 L1028.7,422.6 A464,464 0 0 0 1026.0,416.2Z" fill="#58d8f7" /><path d="M1124.1,381.1 A568,568 0 0 1 1127.3,389.0 L1030.8,427.6 A464,464 0 0 0 1028.1,421.1Z" fill="#56d8f6" /><path d="M1126.6,387.2 A568,568 0 0 1 1129.8,395.2 L1032.7,432.7 A464,464 0 0 0 1030.2,426.1Z" fill="#54d9f6" /><path d="M1129.0,393.3 A568,568 0 0 1 1132.1,401.3 L1034.7,437.7 A464,464 0 0 0 1032.2,431.2Z" fill="#52daf6" /><path d="M1131.4,399.5 A568,568 0 0 1 1134.4,407.6 L1036.5,442.8 A464,464 0 0 0 1034.1,436.2Z" fill="#50dbf5" /><path d="M1133.7,405.7 A568,568 0 0 1 1136.6,413.8 L1038.3,447.9 A464,464 0 0 0 1036.0,441.3Z" fill="#4edcf5" /><path d="M1135.9,411.9 A568,568 0 0 1 1138.7,420.0 L1040.1,453.0 A464,464 0 0 0 1037.8,446.3Z" fill="#4dddf4" /><path d="M1138.1,418.2 A568,568 0 0 1 1140.8,426.3 L1041.7,458.1 A464,464 0 0 0 1039.5,451.4Z" fill="#4bdef4" /><path d="M1140.2,424.4 A568,568 0 0 1 1142.7,432.6 L1043.4,463.3 A464,464 0 0 0 1041.2,456.6Z" fill="#49def4" /><path d="M1142.2,430.7 A568,568 0 0 1 1144.7,439.0 L1044.9,468.4 A464,464 0 0 0 1042.9,461.7Z" fill="#47dff3" /><path d="M1144.1,437.1 A568,568 0 0 1 1146.5,445.3 L1046.4,473.6 A464,464 0 0 0 1044.5,466.9Z" fill="#45e0f3" /><path d="M1146.0,443.4 A568,568 0 0 1 1148.3,451.7 L1047.9,478.8 A464,464 0 0 0 1046.0,472.1Z" fill="#43e1f3" /><path d="M1147.7,449.8 A568,568 0 0 1 1149.9,458.1 L1049.2,484.0 A464,464 0 0 0 1047.4,477.3Z" fill="#42e2f2" /><path d="M1149.4,456.1 A568,568 0 0 1 1151.6,464.5 L1050.6,489.3 A464,464 0 0 0 1048.8,482.5Z" fill="#40e3f2" /><path d="M1151.1,462.5 A568,568 0 0 1 1153.1,470.9 L1051.8,494.5 A464,464 0 0 0 1050.2,487.7Z" fill="#40e3f2" /><path d="M1152.6,469.0 A568,568 0 0 1 1154.6,477.3 L1053.0,499.8 A464,464 0 0 0 1051.4,492.9Z" fill="#42e4f1" /><path d="M1154.1,475.4 A568,568 0 0 1 1156.0,483.8 L1054.1,505.1 A464,464 0 0 0 1052.7,498.2Z" fill="#44e4f0" /><path d="M1155.5,481.9 A568,568 0 0 1 1157.3,490.3 L1055.2,510.4 A464,464 0 0 0 1053.8,503.5Z" fill="#46e5ef" /><path d="M1156.9,488.3 A568,568 0 0 1 1158.5,496.8 L1056.2,515.7 A464,464 0 0 0 1054.9,508.8Z" fill="#49e5ef" /><path d="M1158.1,494.8 A568,568 0 0 1 1159.7,503.3 L1057.2,521.0 A464,464 0 0 0 1055.9,514.1Z" fill="#4be6ee" /><path d="M1159.3,501.3 A568,568 0 0 1 1160.8,509.8 L1058.1,526.3 A464,464 0 0 0 1056.9,519.4Z" fill="#4de6ed" /><path d="M1160.4,507.8 A568,568 0 0 1 1161.8,516.3 L1058.9,531.6 A464,464 0 0 0 1057.8,524.7Z" fill="#4fe7ec" /><path d="M1161.5,514.4 A568,568 0 0 1 1162.7,522.9 L1059.7,537.0 A464,464 0 0 0 1058.7,530.0Z" fill="#51e7ec" /><path d="M1162.4,520.9 A568,568 0 0 1 1163.6,529.4 L1060.4,542.3 A464,464 0 0 0 1059.4,535.4Z" fill="#53e8eb" /><path d="M1163.3,527.5 A568,568 0 0 1 1164.3,536.0 L1061.0,547.7 A464,464 0 0 0 1060.2,540.7Z" fill="#55e8ea" /><path d="M1164.1,534.0 A568,568 0 0 1 1165.0,542.6 L1061.6,553.1 A464,464 0 0 0 1060.8,546.1Z" fill="#57e9ea" /><path d="M1164.8,540.6 A568,568 0 0 1 1165.7,549.1 L1062.1,558.4 A464,464 0 0 0 1061.4,551.5Z" fill="#59eae9" /><path d="M1165.5,547.2 A568,568 0 0 1 1166.2,555.7 L1062.5,563.8 A464,464 0 0 0 1061.9,556.8Z" fill="#5beae8" /><path d="M1166.1,553.7 A568,568 0 0 1 1166.7,562.3 L1062.9,569.2 A464,464 0 0 0 1062.4,562.2Z" fill="#5debe7" /><path d="M1166.6,560.3 A568,568 0 0 1 1167.1,568.9 L1063.3,574.6 A464,464 0 0 0 1062.8,567.6Z" fill="#5febe7" /><path d="M1167.0,566.9 A568,568 0 0 1 1167.4,575.5 L1063.5,580.0 A464,464 0 0 0 1063.2,573.0Z" fill="#61ece6" /><path d="M1167.3,573.5 A568,568 0 0 1 1167.7,582.1 L1063.7,585.4 A464,464 0 0 0 1063.5,578.4Z" fill="#64ece5" /><path d="M1167.6,580.1 A568,568 0 0 1 1167.8,588.7 L1063.9,590.8 A464,464 0 0 0 1063.7,583.8Z" fill="#66ede4" /><path d="M1167.8,586.7 A568,568 0 0 1 1167.9,595.3 L1063.9,596.2 A464,464 0 0 0 1063.8,589.2Z" fill="#68ede4" /><path d="M1167.9,593.3 A568,568 0 0 1 1168.0,601.9 L1064.0,601.6 A464,464 0 0 0 1063.9,594.6Z" fill="#6aeee3" /><circle cx="600.0" cy="600.0" r="568" fill="url(#stk-sheen)"/><path d="M250.3,152.4 A568,568 0 0 1 307.4,113.1 L359.9,200.5 A466,466 0 0 0 313.1,232.7Z" fill="#FFFFFF" opacity="0.75" filter="url(#stk-soft)"/><path d="M333.3,98.4 A568,568 0 0 1 359.9,85.2 L403.0,177.6 A466,466 0 0 0 381.2,188.5Z" fill="#FFFFFF" opacity="0.75" filter="url(#stk-soft)"/><path d="M949.7,1047.5 A568,568 0 0 1 892.5,1086.8 L840.0,999.4 A466,466 0 0 0 886.9,967.2Z" fill="#FFFFFF" opacity="0.75" filter="url(#stk-soft)"/><path d="M884.0,1091.9 A568,568 0 0 1 857.8,1106.0 L811.5,1015.2 A466,466 0 0 0 833.0,1003.5Z" fill="#FFFFFF" opacity="0.75" filter="url(#stk-soft)"/></g><circle cx="600.0" cy="600.0" r="567" fill="none" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="2"/><circle cx="600.0" cy="600.0" r="466" fill="url(#stk-navyFill)"/><circle cx="600.0" cy="600.0" r="466" fill="none" stroke="#FFFFFF" stroke-opacity="0.85" stroke-width="3"/><circle cx="600.0" cy="600.0" r="456" fill="none" stroke="#19E0F0" stroke-opacity="0.35" stroke-width="1.5"/><g font-family="Montserrat" font-weight="900" font-size="84" letter-spacing="4" fill="url(#stk-holoText)" text-anchor="middle" stroke="#06102E" stroke-width="12" stroke-linejoin="round" paint-order="stroke"><text><textPath xlink:href="#stk-topArc" href="#stk-topArc" startOffset="50%">DE TI, DA TODO</textPath></text><text><textPath xlink:href="#stk-botArc" href="#stk-botArc" startOffset="50%">DE TI, DA TODO</textPath></text></g><circle cx="600.0" cy="600.0" r="330" fill="url(#stk-coreGlow)"/><circle cx="600.0" cy="600.0" r="338" fill="none" stroke="url(#stk-holoLine)" stroke-width="2" opacity="0.6"/><g fill="none" stroke="url(#stk-holoLine)" stroke-linecap="round"><path d="M422.1,346.0 A310,310 0 0 1 777.8,346.0" stroke-width="8" opacity="1.0"/><path d="M777.8,853.9 A310,310 0 0 1 422.1,853.9" stroke-width="8" opacity="1.0"/><path d="M467.6,351.0 A282,282 0 0 1 732.3,351.0" stroke-width="7" opacity="0.95"/><path d="M732.3,848.9 A282,282 0 0 1 467.6,848.9" stroke-width="7" opacity="0.95"/><path d="M504.8,364.5 A254,254 0 0 1 695.1,364.5" stroke-width="6" opacity="0.85"/><path d="M695.1,835.5 A254,254 0 0 1 504.8,835.5" stroke-width="6" opacity="0.85"/><path d="M541.5,381.7 A226,226 0 0 1 658.4,381.7" stroke-width="5" opacity="0.7"/><path d="M658.4,818.3 A226,226 0 0 1 541.5,818.3" stroke-width="5" opacity="0.7"/><path d="M308.7,706.0 A310,310 0 0 1 308.7,493.9" stroke-width="8"/><path d="M891.3,493.9 A310,310 0 0 1 891.3,706.0" stroke-width="8"/><path d="M327.6,672.9 A282,282 0 0 1 327.6,527.0" stroke-width="6"/><path d="M872.3,527.0 A282,282 0 0 1 872.3,672.9" stroke-width="6"/></g><path d="M195.0,560.0 C198.2,592.0 203.0,596.8 235.0,600.0 C203.0,603.2 198.2,608.0 195.0,640.0 C191.8,608.0 187.0,603.2 155.0,600.0 C187.0,596.8 191.8,592.0 195.0,560.0Z" fill="#19E0F0" filter="url(#stk-neon)" opacity="0.7"/><path d="M195.0,564.0 C197.8,592.8 202.2,597.1 231.0,600.0 C202.2,602.8 197.8,607.2 195.0,636.0 C192.1,607.2 187.8,602.8 159.0,600.0 C187.8,597.1 192.1,592.8 195.0,564.0Z" fill="#19E0F0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/><path d="M189.0,498.0 C190.6,514.0 193.0,516.4 209.0,518.0 C193.0,519.6 190.6,522.0 189.0,538.0 C187.4,522.0 185.0,519.6 169.0,518.0 C185.0,516.4 187.4,514.0 189.0,498.0Z" fill="#D8F45C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M189.0,662.0 C190.6,678.0 193.0,680.4 209.0,682.0 C193.0,683.6 190.6,686.0 189.0,702.0 C187.4,686.0 185.0,683.6 169.0,682.0 C185.0,680.4 187.4,678.0 189.0,662.0Z" fill="#D8F45C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M1005.0,560.0 C1008.2,592.0 1013.0,596.8 1045.0,600.0 C1013.0,603.2 1008.2,608.0 1005.0,640.0 C1001.8,608.0 997.0,603.2 965.0,600.0 C997.0,596.8 1001.8,592.0 1005.0,560.0Z" fill="#19E0F0" filter="url(#stk-neon)" opacity="0.7"/><path d="M1005.0,564.0 C1007.8,592.8 1012.2,597.1 1041.0,600.0 C1012.2,602.8 1007.8,607.2 1005.0,636.0 C1002.1,607.2 997.8,602.8 969.0,600.0 C997.8,597.1 1002.1,592.8 1005.0,564.0Z" fill="#19E0F0" stroke="#FFFFFF" stroke-width="5" stroke-linejoin="round"/><path d="M1011.0,498.0 C1012.6,514.0 1015.0,516.4 1031.0,518.0 C1015.0,519.6 1012.6,522.0 1011.0,538.0 C1009.4,522.0 1007.0,519.6 991.0,518.0 C1007.0,516.4 1009.4,514.0 1011.0,498.0Z" fill="#D8F45C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><path d="M1011.0,662.0 C1012.6,678.0 1015.0,680.4 1031.0,682.0 C1015.0,683.6 1012.6,686.0 1011.0,702.0 C1009.4,686.0 1007.0,683.6 991.0,682.0 C1007.0,680.4 1009.4,678.0 1011.0,662.0Z" fill="#D8F45C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><g transform="translate(574.0,700.0) skewX(-12)" font-family="Montserrat" font-weight="900" font-style="normal" font-size="280" text-anchor="middle" letter-spacing="-4" stroke-linejoin="round" paint-order="stroke"><text x="0" y="0" fill="#19E0F0" filter="url(#stk-neon)" opacity="0.55">Da</text><text x="0" y="0" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="46">Da</text><text x="14" y="14" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="46">Da</text><text x="14" y="14" fill="#19E0F0" stroke="#06102E" stroke-width="22">Da</text><text x="0" y="0" fill="#FFFFFF" stroke="#06102E" stroke-width="22">Da</text><text x="0" y="0" fill="url(#stk-faceShade)">Da</text></g><g transform="translate(796.0,450.0)"><path d="M-20,-66 h40 a8,8 0 0 1 8,8 v38 h38 a8,8 0 0 1 8,8 v40 a8,8 0 0 1 -8,8 h-38 v38 a8,8 0 0 1 -8,8 h-40 a8,8 0 0 1 -8,-8 v-38 h-38 a8,8 0 0 1 -8,-8 v-40 a8,8 0 0 1 8,-8 h38 v-38 a8,8 0 0 1 8,-8z" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/><path d="M-20,-66 h40 a8,8 0 0 1 8,8 v38 h38 a8,8 0 0 1 8,8 v40 a8,8 0 0 1 -8,8 h-38 v38 a8,8 0 0 1 -8,8 h-40 a8,8 0 0 1 -8,-8 v-38 h-38 a8,8 0 0 1 -8,-8 v-40 a8,8 0 0 1 8,-8 h38 v-38 a8,8 0 0 1 8,-8z" transform="translate(8,8)" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="34" stroke-linejoin="round"/><path d="M-20,-66 h40 a8,8 0 0 1 8,8 v38 h38 a8,8 0 0 1 8,8 v40 a8,8 0 0 1 -8,8 h-38 v38 a8,8 0 0 1 -8,8 h-40 a8,8 0 0 1 -8,-8 v-38 h-38 a8,8 0 0 1 -8,-8 v-40 a8,8 0 0 1 8,-8 h38 v-38 a8,8 0 0 1 8,-8z" transform="translate(8,8)" fill="#0A6E96" stroke="#06102E" stroke-width="12" stroke-linejoin="round"/><path d="M-20,-66 h40 a8,8 0 0 1 8,8 v38 h38 a8,8 0 0 1 8,8 v40 a8,8 0 0 1 -8,8 h-38 v38 a8,8 0 0 1 -8,8 h-40 a8,8 0 0 1 -8,-8 v-38 h-38 a8,8 0 0 1 -8,-8 v-40 a8,8 0 0 1 8,-8 h38 v-38 a8,8 0 0 1 8,-8z" fill="#19E0F0" stroke="#06102E" stroke-width="12" stroke-linejoin="round"/><rect x="-14" y="-56" width="10" height="30" rx="5" fill="#FFFFFF" opacity="0.9"/><rect x="-58" y="-12" width="26" height="9" rx="4.5" fill="#FFFFFF" opacity="0.9"/></g><path d="M40.0,560.0 C130.0,180.0 520.0,-10.0 930.0,120.0 C580.0,130.0 220.0,300.0 40.0,560.0Z" fill="#FFFFFF" opacity="0.16"/></g></svg></span>
-      <div class="sl-num"><span class="mono" id="slNum">01 / 04</span><span class="sl-bar" id="slBar"><i></i></span></div></div>
+      <div class="sl-num"><span class="mono" id="slNum">01 / 03</span><span class="sl-bar" id="slBar"><i></i></span></div></div>
       <div class="spot" id="spot"></div>
       <div class="sl-ctl">
         <button class="mag" data-sl="-1" aria-label="Producto anterior"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4 6 10l6 6"/></svg></button>
@@ -977,7 +990,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
         <button class="tbtn" id="labSave"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h12v16l-6-4-6 4z"/></svg>Guardar</button>
         <button class="tbtn" id="labShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>Copiar enlace</button>
       </div>
-      <div class="lab-buy"><div><span>Total<span class="lk-l"> del conjunto</span> · 2 prendas</span><b id="labPrice"></b></div><button class="btn" id="labAdd"><span>Agregar conjunto</span><span class="ar" aria-hidden="true">+</span></button></div>
+      <div class="lab-buy"><div><span>Total<span class="lk-l"> del conjunto</span> · 2 prendas</span><b id="labPrice"></b></div><button class="btn" id="labAdd"><span>Agregar conjunto</span><span class="ar" aria-hidden="true">+</span></button><a class="btn wa" id="labWa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2-.4.5-.6.8-.6h.5l1 2.1-.7.8a5.4 5.4 0 0 0 2.5 2.5l.8-.7 2.1 1v.5c0 .3-.2.6-.6.8-.6.3-1.5.4-2.5-.1a9 9 0 0 1-3.9-3.9c-.5-1-.4-1.9 0-2.4z"/></svg><span>Pedir por WhatsApp</span></a></div>
     </div>
   </div>
   <section class="lab-saved" aria-labelledby="savedT">
@@ -1010,7 +1023,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
 <footer class="foot">
   <div class="wrap foot-in">
     <div><a class="logo" href="#inicio" aria-label="Da+ Lab, inicio"><img class="logo-mk" src="img/logo-da-blanco.png" alt="" width="433" height="240"><span>Lab</span></a><p style="max-width:34ch">De ti, da todo. Ropa y hogar en ediciones cortas, desde Medellín, Colombia.</p></div>
-    <div><h3>Comprar</h3><ul><li><a href="#ropa-mujer">Ropa mujer</a></li><li><a href="#ropa-hombre">Ropa hombre</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#tienda">Toda la tienda</a></li><li><a href="#laboratorio">Laboratorio: arma tu conjunto</a></li></ul></div>
+    <div><h3>Comprar</h3><ul><li><a href="#ropa-mujer">Ropa mujer</a></li><li><a href="#ropa-hombre">Ropa hombre</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#tienda">Toda la tienda</a></li><li data-lab-only><a href="#laboratorio">Laboratorio: arma tu conjunto</a></li></ul></div>
     <div><h3>Ayuda</h3><ul><li><span>Envío gratis desde $200.000</span></li><li><span>Cambios en 30 días</span></li><li><span>Medellín, Colombia</span></li><li><a href="https://wa.me/573001183534?text=Hola%20Da%2B%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 300 118 3534</a></li></ul></div>
     <div class="legal"><span>© 2026 Da+ Lab</span><span>Sitio de muestra: productos, precios y envíos son de ejemplo. Fotos de ejemplo: Google Flow (IA) y Pexels.</span></div>
   </div>
@@ -1033,35 +1046,85 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 /* WhatsApp Business de Da+ (300 118 3534): los enlaces abren el chat con el mensaje ya escrito */
 const WA = '573001183534', SHOP = 'https://dufainder.github.io/da-lab/';
 const waUrl = msg => `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
+const CART_ON = false;   // por ahora se pide solo por WhatsApp; con true vuelven el carrito y los botones de agregar
+const LAB_ON = false;    // el Laboratorio queda escondido hasta que haya más prendas; con true vuelven el menú, las tarjetas y los enlaces
 const shopUrl = () => location.protocol.startsWith('http') ? location.origin + location.pathname : SHOP;
 const waLine = (p, color, size, qty, unit = p.p) => `${p.n} — ${color}${size !== 'Única' ? ', talla ' + size : ''} × ${qty}: ${fmt(unit * qty)}`;
 const WA_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 20.5l1.3-4.1A8.5 8.5 0 1 1 8 19.6z"/><path d="M9 8.6c.2-.4.5-.6.8-.6h.5l1 2.1-.7.8a5.4 5.4 0 0 0 2.5 2.5l.8-.7 2.1 1v.5c0 .3-.2.6-.6.8-.6.3-1.5.4-2.5-.1a9 9 0 0 1-3.9-3.9c-.5-1-.4-1.9 0-2.4z"/></svg>';
 
-const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4', Negro:'#141414', 'Verde salvia':'#4D8F6D', Blanco:'#FFFFFF', 'Azul rey':'#2747B8'};
-/* Camiseta Trazo: el cliente elige el color de la tela y el de las costuras (de la paleta o uno libre) */
-const PAL = [['Negro','#141414'], ['Tinta','#1b2b36'], ['Azul marino','#1f2a56'], ['Azul rey','#2747b8'], ['Cian','#00bcd8'], ['Verde','#1e8c4e'], ['Verde salvia','#4d8f6d'], ['Verde lima','#9be22d'], ['Amarillo','#ffd23f'],
-  ['Naranja','#ff7a1a'], ['Rojo','#d7263d'], ['Magenta','#d9007e'], ['Rosado','#f49ac1'], ['Morado','#6b3fa0'], ['Arena','#d9cbb0'], ['Gris','#8a9aa4'], ['Hielo','#eef7f9'], ['Blanco','#ffffff']];
-const TZ0 = {tela: '#141414', costura: '#00bcd8'};   // la camiseta tal como está en la foto
-const TZ = {...TZ0};                                  // la combinación que el cliente está armando
-const TEE = 'img/custom/camiseta-trazo/';
-const ALIAS = {'camiseta-ritmo': 'camiseta-trazo'};   // enlaces, carritos y conjuntos guardados con el nombre viejo
+const COL = {Tinta:'#1B2B36', Cian:'#00BCD8', Magenta:'#D9007E', Hielo:'#EEF7F9', Arena:'#D9CBB0', Gris:'#8A9AA4', Negro:'#141414', 'Verde salvia':'#4D8F6D', Blanco:'#FFFFFF', 'Azul rey':'#2747B8', 'Vino tinto':'#9A132B', 'Azul oscuro':'#1F2A56', Rojo:'#D7263D'};
+/* Prendas personalizables (Camiseta Trazo y Bóxer Trazo): el cliente elige el color de la tela y el de las costuras (de la paleta o uno libre) */
+const PAL = [['Negro','#141414'], ['Tinta','#1b2b36'], ['Azul oscuro','#1f2a56'], ['Azul rey','#2747b8'], ['Cian','#00bcd8'], ['Verde','#1e8c4e'], ['Verde salvia','#4d8f6d'], ['Verde lima','#9be22d'], ['Amarillo','#ffd23f'],
+  ['Naranja','#ff7a1a'], ['Rojo','#d7263d'], ['Vino tinto','#9a132b'], ['Magenta','#d9007e'], ['Rosado','#f49ac1'], ['Morado','#6b3fa0'], ['Arena','#d9cbb0'], ['Gris','#8a9aa4'], ['Hielo','#eef7f9'], ['Blanco','#ffffff']];
+const TZ = {tela: '#141414', costura: '#00bcd8'};   // la combinación que el cliente está armando…
+let tzId = 'camiseta-trazo';                        // …y la prenda a la que pertenece
+/* Capas de cada prenda personalizable: img/custom/<id>/, 1000 px de ancho y h de alto. Por vista:
+   sil, la máscara de lo que se pinta; foto, la foto completa va debajo y solo se pinta la ropa (la del modelo);
+   pre, la máscara del elástico, que se pinta de un solo color (pretina: los colores que se ofrecen); fijo, lo que no cambia
+   de color y va encima (la etiqueta del bóxer). o: Personalizada / Personalizado.
+   zonas: cómo se llaman las partes que se pintan (por omisión Tela y Costuras; la tercera, si la hay, es el vivo: la costura
+   raglán de la Camiseta Dúo, del cuello a la axila); z2: cómo se sombrea la segunda
+   ('tela' si es tela, como las mangas; por omisión 'costura', que es hilo). Con z2: 'tela' cada parte se pinta con su propia
+   máscara, <vista>-cuerpo, <vista>-mangas y <vista>-vivo: Chrome deja puntitos sueltos en el borde si una máscara va dentro de otra.
+   lienzo: la página del producto la pinta en un canvas. Con los filtros SVG, en pantallas de gama amplia Chrome muestra los colores
+   más vivos que la muestra y deja puntitos en el borde. El SVG queda para la carga y para la página abierta como archivo, donde
+   el canvas no puede leer las imágenes.
+   claro: tiene otro juego de capas (<vista>-claro-<capa>), sacado de una foto con el cuerpo blanco. Se usa con todos los cuerpos menos
+   los muy oscuros (negro, azul oscuro), que toman la luz de la foto negra.
+   real: fotos de verdad de una combinación ('#tela|#costura', y '|#vivo' si lo tiene → sufijo del archivo); las vistas con real: true las muestran
+   encima de lo pintado cuando se elige esa combinación (<vista>-<sufijo>.webp, recortada y del mismo tamaño que las capas) */
+const CUSTOM = {
+  'camiseta-trazo': {h: 1094, o: 'a', real: {'#2747b8|#ffffff': 'azul'}, vistas: [
+    {v: 'frente', sil: 'silueta', n: 'Frente', ver: 'Ver de frente', al: 'de frente', real: true},
+    {v: 'espalda', sil: 'silueta', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', real: true},
+    {v: 'modelo', sil: 'ropa', n: 'En el modelo', ver: 'Ver en el modelo', al: 'puesta en un modelo, de frente y de espalda', foto: true}]},
+  'camiseta-duo': {h: 1094, o: 'a', zonas: ['Cuerpo', 'Mangas', 'Costuras'], z2: 'tela', lienzo: true, claro: true, real: {'#141414|#00bcd8|#ffffff': 'negro-cian', '#ffffff|#d7263d|#141414': 'blanco-rojo', '#d7263d|#141414|#ffffff': 'rojo-negro'}, vistas: [
+    {v: 'frente', sil: 'silueta', n: 'Frente', ver: 'Ver de frente', al: 'de frente', real: true},
+    {v: 'espalda', sil: 'silueta', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', real: true}]},
+  'boxer-trazo': {h: 818, o: 'o', pretina: [['Negro', '#141414'], ['Blanco', '#ffffff']], vistas: [
+    {v: 'frente', sil: 'silueta', pre: 'pretina', n: 'Frente', ver: 'Ver de frente', al: 'de frente', fijo: true}]}
+};
+const tzDir = id => `img/custom/${id}/`;
+const tzVista = (p, v) => CUSTOM[p.id].vistas.find(w => w.v === v);
+const zN = (p, j) => (CUSTOM[p.id].zonas || ['Tela', 'Costuras'])[j];   // nombre de la zona: 0 la tela o el cuerpo, 1 las costuras o las mangas, 2 el vivo
+const z2 = p => CUSTOM[p.id].z2 || 'costura';                            // cómo se sombrea la segunda zona
+const tzKey = m => normHex(m.tela) + '|' + normHex(m.costura) + (m.vivo ? '|' + normHex(m.vivo) : '');
+const tzClaro = (p, m) => {   // el juego de capas que le toca a ese color de cuerpo: 'claro-' o el normal
+  if (!CUSTOM[p.id].claro) return '';
+  const [r, g, b] = [1, 3, 5].map(i => (parseInt(normHex(m.tela).slice(i, i + 2), 16) / 255) ** 2.2);
+  return .2126 * r + .7152 * g + .0722 * b > .03 ? 'claro-' : '';
+};
+const tzReal = (p, v, m) => tzVista(p, v).real && (CUSTOM[p.id].real || {})[tzKey(m)];   // la foto de verdad de esa vista y combinación, si la hay
+const preOpts = p => (CUSTOM[p.id] || {}).pretina;   // colores del elástico ([nombre, hex]); solo el bóxer los tiene
+const preName = (p, h) => (preOpts(p).find(x => x[1] === h) || preOpts(p)[0])[0];
+const preTxt = (p, m) => m.pretina && preOpts(p) ? `, elástico ${preName(p, m.pretina).toLowerCase()}` : '';
+const tzNorm = (p, m) => {   // la combinación en limpio; si la prenda tiene elástico, uno de los que se ofrecen (el primero si no trae)
+  const o = {tela: normHex(m.tela), costura: normHex(m.costura)}, ps = preOpts(p);
+  if (p.vi) o.vivo = normHex(okHex(m.vivo) ? m.vivo : COL[p.vi[0]]);   // enlaces sin ese color: el del primer estándar
+  if (ps) o.pretina = ps.some(x => x[1] === normHex(m.pretina || '')) ? normHex(m.pretina) : ps[0][1];
+  return o;
+};
+const tzV0 = p => CUSTOM[p.id].vistas[0].v;            // la vista que va en el carrito
+const persTxt = p => 'Personalizad' + CUSTOM[p.id].o;   // Personalizada (camiseta) o Personalizado (bóxer)
+const ALIAS = {'camiseta-ritmo': 'camiseta-trazo', 'boxer-da': 'boxer-trazo'};   // enlaces, carritos y conjuntos guardados con el nombre viejo
 const okHex = h => /^#?[0-9a-f]{6}$/i.test(h || '');
 const normHex = h => '#' + String(h).replace('#', '').toLowerCase();
 const palName = h => (PAL.find(x => x[1] === normHex(h)) || [])[0] || 'Color libre ' + normHex(h).toUpperCase();
 const colWa = h => { const n = palName(h), x = normHex(h).toUpperCase(); return n.startsWith('Color libre') ? n.toLowerCase().replace(/#\w+$/, x) : `${n} (${x})`; };
-/* colores estándar: la tela p.c[i] con las costuras p.cos[i]; todo lo demás es personalizada (p.pp) */
-const stdMix = (p, i) => ({tela: normHex(COL[p.c[i]]), costura: normHex(COL[p.cos[i]])});
-const stdIdx = (p, m) => p.c.findIndex((n, i) => normHex(COL[n]) === normHex(m.tela) && normHex(COL[p.cos[i]]) === normHex(m.costura));
-const stdName = (p, i) => `${p.c[i]} con costuras ${p.cos[i].toLowerCase()}`;
+/* colores estándar: la tela p.c[i] con las costuras (o mangas) p.cos[i] y, si lo tiene, el vivo p.vi[i]; todo lo demás es personalizada (p.pp) */
+const stdMix = (p, i) => ({tela: normHex(COL[p.c[i]]), costura: normHex(COL[p.cos[i]]), ...(p.vi ? {vivo: normHex(COL[p.vi[i]])} : {})});
+const stdIdx = (p, m) => p.c.findIndex((n, i) => normHex(COL[n]) === normHex(m.tela) && normHex(COL[p.cos[i]]) === normHex(m.costura) && (!p.vi || normHex(COL[p.vi[i]]) === normHex(m.vivo || COL[p.vi[0]])));
+const PLUR = {Negro: 'negras', Blanco: 'blancas', Rojo: 'rojas', Amarillo: 'amarillas', Morado: 'moradas', Rosado: 'rosadas', Gris: 'grises'};
+const plur = n => PLUR[n] || n.toLowerCase();
+const stdName = (p, i) => `${p.c[i]} con ${zN(p, 1).toLowerCase()} ${plur(p.cos[i])}${p.vi ? ` y ${zN(p, 2).toLowerCase()} ${plur(p.vi[i])}` : ''}`;   // costuras y mangas: las dos en femenino plural
 const libre = h => palName(h).replace(/^Color libre/, 'color libre');
-const mixLabel = (p, m) => { const i = stdIdx(p, m); return i >= 0 ? stdName(p, i) : `Personalizada: tela ${libre(m.tela)}, costuras ${libre(m.costura)}`; };
-const mixWa = (p, m) => { const i = stdIdx(p, m); return i >= 0 ? `color estándar, ${stdName(p, i)}` : `personalizada, tela ${colWa(m.tela)}, costuras ${colWa(m.costura)}`; };
+const mixLabel = (p, m) => { const i = stdIdx(p, m); return (i >= 0 ? stdName(p, i) : `${persTxt(p)}: ${zN(p, 0).toLowerCase()} ${libre(m.tela)}, ${zN(p, 1).toLowerCase()} ${libre(m.costura)}${p.vi ? `, ${zN(p, 2).toLowerCase()} ${libre(m.vivo)}` : ''}`) + preTxt(p, m); };
+const mixWa = (p, m) => { const i = stdIdx(p, m); return (i >= 0 ? `color estándar, ${stdName(p, i)}` : `${persTxt(p).toLowerCase()}, ${zN(p, 0).toLowerCase()} ${colWa(m.tela)}, ${zN(p, 1).toLowerCase()} ${colWa(m.costura)}${p.vi ? `, ${zN(p, 2).toLowerCase()} ${colWa(m.vivo)}` : ''}`) + preTxt(p, m); };
 const unitP = (p, m) => p.custom && m && stdIdx(p, m) < 0 ? p.pp : p.p;   // si la personalizada coincide con un color estándar, vale lo del estándar
-const mixQuery = m => `tela=${normHex(m.tela).slice(1)}&costura=${normHex(m.costura).slice(1)}`;
-const TEE_H = 1094;   // las capas miden 1000 × 1094
-const TEE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${[['frente', 'silueta'], ['espalda', 'silueta'], ['modelo', 'ropa']].map(([v, sl]) => [['sil', sl], ['cos', 'costura']].map(([id, n]) =>
-  `<mask id="tz-${id}-${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${TEE_H}" style="mask-type:alpha"><image href="${TEE}${v}-${n}.webp" width="1000" height="${TEE_H}"/></mask>`).join('')).join('')}</defs></svg>`;
-/* Luz de la Camiseta Trazo. La foto se volvió un mapa de luz (gris = logaritmo de la luz de cada punto) y cada color elegido
+const mixQuery = m => `tela=${normHex(m.tela).slice(1)}&costura=${normHex(m.costura).slice(1)}${m.vivo ? '&vivo=' + normHex(m.vivo).slice(1) : ''}${m.pretina ? '&elastico=' + normHex(m.pretina).slice(1) : ''}`;
+const TEE_DEFS = `<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>${Object.entries(CUSTOM).map(([id, c]) => c.vistas.map(({v, sil, pre}) => [...(c.z2 === 'tela' ? ['', ...(c.claro ? ['claro-'] : [])].flatMap(J => [[J + 'cue', J + 'cuerpo'], [J + 'man', J + 'mangas'], ...(c.zonas[2] ? [[J + 'viv', J + 'vivo']] : [])]) : [['sil', sil], ['cos', 'costura']]), ...(pre ? [['pre', pre]] : [])].map(([k, n]) =>
+  `<mask id="tz-${k}-${id}-${v}" maskUnits="userSpaceOnUse" x="0" y="0" width="1000" height="${c.h}" style="mask-type:alpha"><image href="${tzDir(id)}${v}-${n}.webp" width="1000" height="${c.h}"/></mask>`).join('')).join('')).join('')}</defs></svg>`;
+/* Luz de las prendas personalizables. La foto se volvió un mapa de luz (gris = logaritmo de la luz de cada punto) y cada color elegido
    se convierte en una rampa: en la sombra el mismo color, más profundo y con un leve giro de tono lejos del amarillo
    (amarillo → ámbar, lima → verde, cian → azul); en la luz, un poco más claro. Así la sombra no se ve gris ni sucia.
    Las cuentas van en OKLab; si un color no cabe en la pantalla se baja el croma lo justo */
@@ -1099,15 +1162,23 @@ const tzRamp = (() => {
 const tv = a => a.map(x => x.toFixed(4)).join(' ');
 const teeFilt = (id, r) => `<filter id="${id}" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feComponentTransfer>${['R', 'G', 'B'].map((c, j) => `<feFunc${c} type="table" tableValues="${tv(r[j])}"/>`).join('')}</feComponentTransfer></filter>`;
 let teeN = 0;
-function teeStack(v, m, entera) {   // v: 'frente' | 'espalda' | 'modelo' (la foto con modelo: solo se pinta la ropa, camiseta y pantaloneta); m: {tela, costura}; entera: la foto completa, sin recortar los lados
-  const n = ++teeN, r = `width="1000" height="${TEE_H}"`, src = `href="${TEE}${v}-luz.webp" ${r}`, foto = v === 'modelo';
-  return `<svg class="tee${foto ? ' tee-foto' : ''}" viewBox="0 0 1000 ${TEE_H}"${foto ? ` preserveAspectRatio="xMidYMid ${entera ? 'meet' : 'slice'}"` : ''} aria-hidden="true" focusable="false"><defs>${teeFilt('tzt' + n, tzRamp(m.tela, 'tela'))}${teeFilt('tzc' + n, tzRamp(m.costura, 'costura'))}</defs>${foto ? `<image href="${TEE}modelo-foto.webp" ${r}/>` : ''}<g mask="url(#tz-sil-${v})"><image ${src} filter="url(#tzt${n})"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-cos-${v})"/></g></svg>`;
+function teeStack(p, v, m, entera) {   // p: la prenda; v: una de sus vistas (CUSTOM); m: {tela, costura, vivo, pretina}; entera: la foto con modelo completa, sin recortar los lados
+  const H = CUSTOM[p.id].h, w = tzVista(p, v), D = tzDir(p.id) + v, id = p.id + '-' + v, pre = w.pre && m.pretina;
+  const n = ++teeN, J = tzClaro(p, m), r = `width="1000" height="${H}"`, src = `href="${D}-${J}luz.webp" ${r}`, foto = !!w.foto;
+  return `<svg class="tee${foto ? ' tee-foto' : ''}"${CUSTOM[p.id].claro ? ` data-v="${v}" data-j="${J}"` : ''} viewBox="0 0 1000 ${H}"${foto ? ` preserveAspectRatio="xMidYMid ${entera ? 'meet' : 'slice'}"` : ''} aria-hidden="true" focusable="false"><defs>${teeFilt('tzt' + n, tzRamp(m.tela, 'tela'))}${teeFilt('tzc' + n, tzRamp(m.costura, z2(p)))}${pre ? teeFilt('tzp' + n, tzRamp(m.pretina, 'tela')) : ''}${m.vivo ? teeFilt('tzv' + n, tzRamp(m.vivo, 'tela')) : ''}</defs>${foto ? `<image href="${D}-foto.webp" ${r}/>` : ''}${pre ? `<image ${src} filter="url(#tzp${n})" mask="url(#tz-pre-${id})"/>` : ''}${z2(p) === 'tela' ? `<g><image ${src} filter="url(#tzt${n})" mask="url(#tz-${J}cue-${id})" data-k="cue"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-${J}man-${id})" data-k="man"/>${m.vivo ? `<image ${src} filter="url(#tzv${n})" mask="url(#tz-${J}viv-${id})" data-k="viv"/>` : ''}</g>`
+    : `<g mask="url(#tz-sil-${id})"><image ${src} filter="url(#tzt${n})"/><image ${src} filter="url(#tzc${n})" mask="url(#tz-cos-${id})"/></g>`}${w.real ? Object.entries(CUSTOM[p.id].real).map(([k, f]) => `<image class="tee-real" data-real="${k}" href="${D}-${f}.webp" ${r} style="opacity:${k === tzKey(m) ? 1 : 0}"/>`).join('') : ''}${w.fijo ? `<image href="${D}-fijo.webp" ${r}/>` : ''}</svg>`;
 }
 let tzShown = null, tzAnim = 0;   // rampas que se ven en la página de la prenda y animación en curso
-function teePaint(svgs, m) {   // cambia los colores de las camisetas dadas, con una transición corta
-  const to = [tzRamp(m.tela, 'tela'), tzRamp(m.costura, 'costura')], from = tzShown, id = ++tzAnim;
-  const set = r => { tzShown = r; svgs.forEach(sv => sv.querySelectorAll('filter').forEach((f, j) => f.querySelectorAll('feFuncR,feFuncG,feFuncB').forEach((fn, c) => fn.setAttribute('tableValues', tv(r[j][c]))))); };
-  if (RM || !from) { set(to); return; }
+function teePaint(svgs, m, p = byId[curProd]) {   // cambia los colores de las camisetas dadas, con una transición corta
+  const to = [tzRamp(m.tela, 'tela'), tzRamp(m.costura, z2(p)), ...(m.pretina ? [tzRamp(m.pretina, 'tela')] : []), ...(m.vivo ? [tzRamp(m.vivo, 'tela')] : [])], from = tzShown, id = ++tzAnim;
+  svgs.forEach(sv => sv.querySelectorAll('.tee-real').forEach(im => im.style.opacity = im.dataset.real === tzKey(m) ? 1 : 0));
+  svgs.forEach(sv => {   // cambia de juego de capas si el cuerpo pasó de oscuro a claro, o al revés
+    const J = tzClaro(p, m); if (sv.dataset.j === undefined || sv.dataset.j === J) return;
+    sv.dataset.j = J;
+    sv.querySelectorAll('image[data-k]').forEach(im => { im.setAttribute('href', `${tzDir(p.id)}${sv.dataset.v}-${J}luz.webp`); im.setAttribute('mask', `url(#tz-${J}${im.dataset.k}-${p.id}-${sv.dataset.v})`); });
+  });
+  const set = r => { tzShown = r; svgs.forEach(sv => sv.querySelectorAll('filter').forEach((f, j) => r[j] && f.querySelectorAll('feFuncR,feFuncG,feFuncB').forEach((fn, c) => fn.setAttribute('tableValues', tv(r[j][c]))))); };
+  if (RM || !from || from.length !== to.length) { set(to); return; }
   const t0 = performance.now();
   const step = now => {
     if (id !== tzAnim) return;
@@ -1117,43 +1188,77 @@ function teePaint(svgs, m) {   // cambia los colores de las camisetas dadas, con
   };
   requestAnimationFrame(step);
 }
+/* La prenda en canvas (CUSTOM.lienzo): se pinta con teeView, igual que la foto para WhatsApp, y se funde con la anterior */
+const lzOn = p => !!CUSTOM[p.id].lienzo && location.protocol.startsWith('http');
+const lzBox = (p, v, px, svg) => lzOn(p) ? `<div class="lz">${svg}<canvas class="tee" data-lz="${v}" width="${px}" height="${Math.round(px * CUSTOM[p.id].h / 1000)}" aria-hidden="true"></canvas></div>` : svg;
+let lzN = 0;
+async function lzPaint(p, m) {
+  const id = ++lzN;
+  await new Promise(r => setTimeout(r, 16));   // si llegan varios cambios seguidos (el color libre), solo se pinta el último
+  for (const {v} of CUSTOM[p.id].vistas) {
+    if (id !== lzN) return;
+    const im = await teeView(p, v, m).catch(() => null);
+    if (id !== lzN) return;
+    if (!im) continue;   // no cargó alguna capa: se queda la de SVG
+    $$(`#pv canvas[data-lz="${v}"]`).forEach(cv => {
+      const x = cv.getContext('2d');
+      if (cv.dataset.on && !RM) {
+        const old = cv.cloneNode(); old.removeAttribute('data-lz'); old.classList.add('lz-old'); old.getContext('2d').drawImage(cv, 0, 0); cv.after(old);
+        old.animate([{opacity: 1}, {opacity: 0}], {duration: 450, easing: 'cubic-bezier(.2,.8,.2,1)'}).onfinish = () => old.remove();
+      }
+      x.imageSmoothingQuality = 'high'; x.clearRect(0, 0, cv.width, cv.height); x.drawImage(im, 0, 0, cv.width, cv.height);
+      cv.dataset.on = 1; cv.previousElementSibling.style.visibility = 'hidden';
+    });
+  }
+}
 /* Foto del diseño para WhatsApp. wa.me solo lleva texto, así que en el celular se usa el menú de compartir del sistema
    (foto + pedido escrito) y el cliente elige WhatsApp y el chat de Da+. La foto se arma en un canvas con las mismas rampas */
 const CAM_IC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.2h3.4l1.7-2.6h6.8l1.7 2.6h3.4v11.2h-17z"/><circle cx="12" cy="13.4" r="3.7"/></svg>';
 const canShareFiles = (() => { try { return location.protocol.startsWith('http') && !!navigator.canShare && navigator.canShare({files: [new File(['x'], 'x.jpg', {type: 'image/jpeg'})]}); } catch (e) { return false; } })();
 const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; });
 const tzPix = {};
-async function tzData(v) {   // píxeles del mapa de luz, la silueta y la costura de una vista (se cargan una vez)
-  if (tzPix[v]) return tzPix[v];
-  const ims = await Promise.all(['luz', 'silueta', 'costura'].map(n => loadImg(`${TEE}${v}-${n}.webp`)));
-  const cv = document.createElement('canvas'); cv.width = 1000; cv.height = TEE_H;
+async function tzData(p, v, J = '') {   // píxeles del mapa de luz y de las máscaras de una vista, más su parte fija (se cargan una vez)
+  const key = p.id + '/' + v + J; if (tzPix[key]) return tzPix[key];
+  const H = CUSTOM[p.id].h, w = tzVista(p, v), D = tzDir(p.id) + v, ns = ['luz', w.sil, 'costura', ...(w.pre ? [w.pre] : []), ...(p.vi ? ['vivo'] : [])];
+  const [fijo, ...ims] = await Promise.all([w.fijo ? loadImg(`${D}-fijo.webp`) : null, ...ns.map(n => loadImg(`${D}-${J}${n}.webp`))]);
+  const cv = document.createElement('canvas'); cv.width = 1000; cv.height = H;
   const x = cv.getContext('2d', {willReadFrequently: true});
-  return tzPix[v] = ims.map(im => { x.clearRect(0, 0, 1000, TEE_H); x.drawImage(im, 0, 0, 1000, TEE_H); return x.getImageData(0, 0, 1000, TEE_H).data; });
+  const px = ims.map((im, j) => { x.clearRect(0, 0, 1000, H); x.drawImage(im, 0, 0, 1000, H); const d = x.getImageData(0, 0, 1000, H).data, o = new Uint8Array(d.length / 4); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + (j ? 3 : 0)]; return o; });   // de la luz, el gris; de las máscaras, la transparencia
+  return tzPix[key] = {luz: px[0], sil: px[1], cos: px[2], pre: w.pre && px[3], viv: p.vi && px[px.length - 1], fijo};
 }
-async function teeView(v, m) {   // la camiseta pintada, sin fondo
-  const [luz, sil, cos] = await tzData(v), rt = tzRamp(m.tela, 'tela', 256), rc = tzRamp(m.costura, 'costura', 256);
-  const cv = document.createElement('canvas'); cv.width = 1000; cv.height = TEE_H;
-  const x = cv.getContext('2d'), im = x.createImageData(1000, TEE_H), o = im.data;
-  for (let i = 0; i < o.length; i += 4) {
-    const k = luz[i], a = cos[i + 3] / 255;
-    o[i] = 255 * (rt[0][k] + (rc[0][k] - rt[0][k]) * a); o[i + 1] = 255 * (rt[1][k] + (rc[1][k] - rt[1][k]) * a); o[i + 2] = 255 * (rt[2][k] + (rc[2][k] - rt[2][k]) * a); o[i + 3] = sil[i + 3];
+async function teeView(p, v, m) {   // la prenda pintada, sin fondo (o su foto de verdad, si esa combinación la tiene)
+  const rf = tzReal(p, v, m);
+  if (rf) { const im = await loadImg(`${tzDir(p.id)}${v}-${rf}.webp`), cv = document.createElement('canvas'); cv.width = 1000; cv.height = CUSTOM[p.id].h; cv.getContext('2d').drawImage(im, 0, 0, 1000, cv.height); return cv; }
+  const H = CUSTOM[p.id].h, {luz, sil, cos, pre, viv, fijo} = await tzData(p, v, tzClaro(p, m)), rt = tzRamp(m.tela, 'tela', 256), rc = tzRamp(m.costura, z2(p), 256);
+  const rp = pre && m.pretina ? tzRamp(m.pretina, 'tela', 256) : null, rv = viv ? tzRamp(m.vivo, 'tela', 256) : null;
+  const cv = document.createElement('canvas'); cv.width = 1000; cv.height = H;
+  const x = cv.getContext('2d'), im = x.createImageData(1000, H), o = im.data;
+  for (let i = 0, j = 0; i < o.length; i += 4, j++) {   // la prenda (tela y costura) encima del elástico
+    const k = luz[j], a = cos[j] / 255, s = sil[j] / 255, e = rp ? pre[j] / 255 * (1 - s) : 0, al = s + e;
+    for (let c = 0; c < 3; c++) { let t = rt[c][k] + (rc[c][k] - rt[c][k]) * a; if (rv) t += (rv[c][k] - t) * viv[j] / 255; o[i + c] = 255 * (e ? (t * s + rp[c][k] * e) / al : t); }
+    o[i + 3] = 255 * al;
   }
-  x.putImageData(im, 0, 0); return cv;
+  x.putImageData(im, 0, 0);
+  if (fijo) x.drawImage(fijo, 0, 0, 1000, H);   // lo fijo (la etiqueta) encima
+  return cv;
 }
-async function teeCard({p, m, size, qty}) {   // 1080 × 1080: frente y espalda, nombre, colores, talla y precio
+async function teeCard({p, m, size, qty}) {   // 1080 × 1080: las vistas sin modelo (frente y espalda, o solo el frente), nombre, colores, talla y precio
   const W = 1080, cv = document.createElement('canvas'); cv.width = cv.height = W;
+  const vs = CUSTOM[p.id].vistas.filter(w => !w.foto).slice(0, 2), H = CUSTOM[p.id].h;
   const x = cv.getContext('2d'), si = stdIdx(p, m), ink = '#0B1F2A', mute = '#4A5C66';
-  const [f, e, logo] = await Promise.all([teeView('frente', m), teeView('espalda', m), loadImg('img/logo-da.png').catch(() => null), document.fonts.load('800 60px Archivo').catch(() => null), document.fonts.load('500 20px "IBM Plex Mono"').catch(() => null)]);
+  const [logo, , , ...vis] = await Promise.all([loadImg('img/logo-da.png').catch(() => null), document.fonts.load('800 60px Archivo').catch(() => null), document.fonts.load('500 20px "IBM Plex Mono"').catch(() => null), ...vs.map(w => teeView(p, w.v, m))]);
   x.fillStyle = '#E4EDF0'; x.fillRect(0, 0, W, W);
   x.save(); x.shadowColor = 'rgba(11,31,42,.24)'; x.shadowBlur = 36; x.shadowOffsetY = 18;
-  x.drawImage(f, 22, 128, 520, 569); x.drawImage(e, 538, 128, 520, 569); x.restore();
+  if (vis.length > 1) { x.drawImage(vis[0], 22, 128, 520, 569); x.drawImage(vis[1], 538, 128, 520, 569); }
+  else { const k = Math.min(.96, 600 / H), w = 1000 * k, h = H * k; x.drawImage(vis[0], (W - w) / 2, 128 + (600 - h) / 2, w, h); }
+  x.restore();
   if (logo) x.drawImage(logo, 60, 42, 130, 72);
   x.fillStyle = mute; x.font = '500 20px "IBM Plex Mono", monospace'; x.textAlign = 'right';
-  x.fillText('FRENTE  ·  ESPALDA', W - 60, 86);
+  x.fillText(vs.map(w => w.n.toUpperCase()).join('  ·  '), W - 60, 86);
   x.textAlign = 'left'; x.fillStyle = ink; x.font = '800 62px Archivo, sans-serif'; x.fillText(p.n, 60, 790);
-  x.fillStyle = mute; x.font = '600 28px Archivo, sans-serif'; x.fillText(si >= 0 ? 'Color estándar' : 'Personalizada', 60, 836);
+  x.fillStyle = mute; x.font = '600 28px Archivo, sans-serif'; x.fillText((si >= 0 ? 'Color estándar' : persTxt(p)) + (m.pretina && preOpts(p) ? ' · elástico ' + preName(p, m.pretina).toLowerCase() : ''), 60, 836);
   const chip = (y, txt, h) => { x.fillStyle = h; x.beginPath(); x.arc(78, y - 10, 17, 0, 7); x.fill(); x.strokeStyle = 'rgba(11,31,42,.28)'; x.lineWidth = 2; x.stroke(); x.fillStyle = ink; x.font = '500 28px Archivo, sans-serif'; x.fillText(txt, 110, y); };
-  chip(900, 'Tela: ' + colWa(m.tela), m.tela); chip(952, 'Costuras: ' + colWa(m.costura), m.costura);
+  [m.tela, m.costura, ...(p.vi ? [m.vivo] : [])].forEach((h, j, a) => chip((a.length > 2 ? 888 : 900) + j * (a.length > 2 ? 46 : 52), `${zN(p, j)}: ` + colWa(h), h));
   x.textAlign = 'right'; x.fillStyle = ink; x.font = '800 56px Archivo, sans-serif'; x.fillText(fmt(unitP(p, m) * qty), W - 60, 900);
   x.fillStyle = mute; x.font = '500 28px Archivo, sans-serif'; x.fillText(`Talla ${size} × ${qty}`, W - 60, 952);
   x.font = '500 18px "IBM Plex Mono", monospace'; x.textAlign = 'left'; x.fillText('DA+ LAB  ·  HECHO EN MEDELLÍN', 60, 1030);
@@ -1161,13 +1266,13 @@ async function teeCard({p, m, size, qty}) {   // 1080 × 1080: frente y espalda,
 }
 const shots = new Map();   // fotos ya armadas, por diseño, talla y cantidad
 function teeShot(it) {
-  const key = JSON.stringify([it.m.tela, it.m.costura, it.size, it.qty]);
+  const key = JSON.stringify([it.p.id, it.m.tela, it.m.costura, it.m.vivo, it.m.pretina, it.size, it.qty]);
   if (!shots.has(key)) { if (shots.size > 16) shots.clear(); const pr = teeCard(it); pr.catch(() => shots.delete(key)); shots.set(key, pr); }
   return shots.get(key);
 }
 async function shareTee(items, text) {   // abre el menú de compartir con las fotos y el pedido; el texto también queda copiado
   try {
-    const files = await Promise.all(items.map(async (it, i) => new File([await teeShot(it)], `da-plus-camiseta-trazo-${i + 1}.jpg`, {type: 'image/jpeg'})));
+    const files = await Promise.all(items.map(async (it, i) => new File([await teeShot(it)], `da-plus-${it.p.id}-${i + 1}.jpg`, {type: 'image/jpeg'})));
     if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
     await navigator.share({files, text});
     toast('Si WhatsApp no pegó el pedido, mantén presionado y pega: ya está copiado');
@@ -1188,11 +1293,12 @@ const P = [
   {id:'falda-ola', n:'Falda Ola', cat:'mujer', t:'falda', p:139000, c:['Tinta','Arena','Hielo'], d:'Midi, con pliegues que se mueven al caminar y pretina elástica atrás.'},
   {id:'buzo-calma', n:'Buzo Calma', cat:'mujer', t:'hoodie', p:179000, c:['Arena','Hielo','Tinta'], d:'Oversize, felpa por dentro y capota amplia. Para los días de calma.'},
   {id:'camisa-lino', n:'Camisa Lino', cat:'hombre', t:'camisa', p:159000, c:['Arena','Hielo','Gris'], tag:'Nuevo', d:'Lino y algodón, cuello clásico y botones de concha. Se arruga bonito.'},
-  {id:'camiseta-trazo', n:'Camiseta Trazo', cat:'hombre', t:'tee', p:60000, pp:80000, c:['Negro','Negro','Blanco'], cos:['Cian','Verde salvia','Azul rey'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, mangas raglán y costuras a contraste. Viene en tres colores, o personalízala: tú eliges el color de la tela y el de las costuras.'},
+  {id:'camiseta-trazo', n:'Camiseta Trazo', cat:'hombre', t:'tee', p:60000, pp:80000, c:['Negro','Negro','Azul rey'], cos:['Cian','Verde salvia','Blanco'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, mangas raglán y costuras a contraste. Viene en tres colores, o personalízala: tú eliges el color de la tela y el de las costuras.'},
+  {id:'camiseta-duo', n:'Camiseta Dúo', cat:'hombre', t:'tee', ft:'raglan', p:60000, pp:80000, c:['Negro','Blanco','Rojo'], cos:['Cian','Rojo','Negro'], vi:['Blanco','Negro','Blanco'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, cuello redondo, mangas raglán de otro color y costura recubridora a contraste del cuello a la axila. Viene en tres combinaciones, o personalízala: tú eliges el color del cuerpo, el de las mangas y el de las costuras.'},
   {id:'pantalon-chino', n:'Pantalón Chino', cat:'hombre', t:'pantalon', p:179000, c:['Arena','Gris','Hielo'], d:'Algodón con un toque de elastano, bota recta y bolsillos profundos.'},
   {id:'bermuda-puerto', n:'Bermuda Puerto', cat:'hombre', t:'shorts', p:109000, c:['Hielo','Arena','Gris'], d:'Largo a la rodilla, pretina con cordón y bolsillos laterales.'},
   {id:'buzo-norte', n:'Buzo Norte', cat:'hombre', t:'hoodie', p:189000, c:['Gris','Arena','Hielo'], d:'Felpa por dentro, capota con cordón y bolsillo canguro.'},
-  {id:'boxer-da', n:'Bóxer Da+ x3', cat:'hombre', t:'boxer', p:79000, c:['Gris','Hielo','Arena'], tag:'Hecho en Medellín', d:'Pack de tres. Algodón con elastano y costuras planas que no rozan. Hechos en Medellín.'},
+  {id:'boxer-trazo', n:'Bóxer Trazo', cat:'hombre', t:'boxer', p:35000, pp:45000, c:['Negro','Vino tinto','Azul oscuro'], cos:['Vino tinto','Negro','Blanco'], tag:'Hazlo tuyo', custom:true, d:'Tela deportiva de poliéster con elastano, pierna larga que no se sube y costuras a contraste. Viene en tres colores, o personalízalo: tú eliges el color de la tela y el de las costuras.'},
   {id:'manta-pausa', n:'Manta Pausa', cat:'hogar', t:'manta', p:189000, c:['Arena','Hielo','Magenta'], d:'Tejida en algodón, 130 × 170 cm. Para el sofá, la cama o la siesta del domingo.'},
   {id:'cojin-mas', n:'Cojín Más', cat:'hogar', t:'cojin', p:69000, c:['Hielo','Arena','Magenta'], tag:'Nuevo', d:'45 × 45 cm, funda con cremallera oculta y el + bordado.'},
   {id:'taza-da', n:'Taza Da+', cat:'hogar', t:'taza', p:49000, c:['Hielo','Arena','Magenta'], d:'Cerámica de 350 ml. Va al microondas y al lavaplatos.'},
@@ -1203,13 +1309,20 @@ const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const pick = {};               // color elegido por producto
 P.forEach(p => pick[p.id] = 0);
 const order = ['mujer','hombre','hogar'];
-const inCat = k => P.filter(p => p.cat === k);
+const ACTIVOS = ['camiseta-trazo', 'camiseta-duo', 'boxer-trazo'];   // lo que se vende por ahora: los demás productos quedan guardados en P sin mostrarse; para que uno vuelva, se agrega aquí su id
+const enVenta = p => ACTIVOS.includes(p.id);
+const inCat = k => P.filter(p => p.cat === k && enVenta(p));
+const PRONTO = 'Próximamente';   // lo que dicen las categorías y los tipos que todavía no tienen productos
+const tiposDe = k => [...new Set([...inCat(k), ...P.filter(p => p.cat === k)].map(p => p.t))]   // todos los tipos de la categoría: primero los que ya tienen productos
+  .filter((t, i, l) => l.findIndex(x => (TN[x] || x) === (TN[t] || t)) === i).map(t => [t, TN[t] || t, inCat(k).filter(p => p.t === t).length]);
+const pronto = (que, tipo) => `<div class="soon"><p class="mono">${esc(que)}</p><h3>${PRONTO}</h3><p>Estamos preparando esta parte de la tienda. Mientras tanto, mira lo que ya está disponible.</p>${tipo ? '<button class="btn mag" data-cclear>' : `<a class="btn mag" href="#${CAT.hombre.h}">`}<span>Ver lo disponible</span><span class="ar" aria-hidden="true">→</span>${tipo ? '</button>' : '</a>'}</div>`;   // tipo: la categoría sí tiene productos, solo falta ese tipo
 const img = (p, n) => `img/ai/${p.id}${n === 2 ? '-2' : ''}.webp`;   // fotos de ejemplo generadas con Google Flow
 const ref = p => `${CAT[p.cat].code}-${String(P.indexOf(p) + 1).padStart(2, '0')}`;
 
 /* ---------- dibujos de ficha técnica ---------- */
 const lum = h => { const n = parseInt(h.slice(1), 16); return .2126*((n>>16)/255) + .7152*((n>>8&255)/255) + .0722*((n&255)/255); };
-function art(t, name, draw, at, cos) {   // cos: color de las costuras (Camiseta Trazo); sin él, las puntadas van en un tono neutro
+const artT = p => p.ft || p.t;   // el dibujo de la ficha técnica: el del tipo de prenda, o uno propio (la Camiseta Dúo: raglan)
+function art(t, name, draw, at, cos, pre, viv) {   // cos: color de las costuras (prendas personalizables); sin él, las puntadas van en un tono neutro. pre: color del elástico (liso). viv: color de la costura raglán
   const hex = COL[name] || name, light = lum(hex) > .55;
   const st = light ? 'rgba(11,31,42,.45)' : 'rgba(255,255,255,.62)';
   const pc = cos ? COL[cos] || cos : st, pw = cos ? 1.6 : 1.2;
@@ -1224,6 +1337,10 @@ function art(t, name, draw, at, cos) {   // cos: color de las costuras (Camiseta
   const hoodBody = 'M60 46 L82 32 L118 32 L140 46 L170 150 L150 156 L140 100 L140 204 L60 204 L60 100 L50 156 L30 150 Z';
   const cuffs = F('M30 150 L50 156 L48 168 L27 162 Z') + F('M170 150 L150 156 L152 168 L173 162 Z');
   const D = {
+    raglan: () => { const mc = cos ? COL[cos] || cos : hex, sc = c => lum(c) > .55 ? 'rgba(11,31,42,.45)' : 'rgba(255,255,255,.62)';   // cos: el color de las mangas
+      const S2 = (d, c) => `<path class="st" d="${d}" fill="none" stroke="${sc(c)}" stroke-width="1.2" stroke-dasharray="3 3"/>`;
+      return F('M62 34 L84 24 Q100 38 116 24 L138 34 L172 62 L152 86 L138 76 L138 198 L62 198 L62 76 L48 86 L28 62 Z') + F('M87 26.5 L84 24 L62 34 L28 62 L48 86 L62 76 Q66 46 87 26.5 Z', mc) + F('M113 26.5 L116 24 L138 34 L172 62 L152 86 L138 76 Q134 46 113 26.5 Z', mc)
+        + L('M84 24 Q100 46 116 24') + S2('M80 28 Q100 52 120 28', hex) + (viv ? ['M62.5 75 Q66 46 86.5 27', 'M137.5 75 Q134 46 113.5 27'].map(d => [['var(--line)', 5, ''], [COL[viv] || viv, 4.2, '1.4 1'], [COL[viv] || viv, 1.8, '']].map(([c, w, r]) => `<path class="st" d="${d}" fill="none" stroke="${c}" stroke-width="${w}"${r ? ` stroke-dasharray="${r}"` : ''}/>`).join('')).join('') : S2('M65 74 Q69 47 88 30', hex) + S2('M135 74 Q131 47 112 30', hex)) + S2('M64 190 H136', hex) + S2('M33 66 L51 81', mc) + S2('M167 66 L149 81', mc) + logo(106, 72, 10); },
     tee: () => F('M62 34 L84 24 Q100 38 116 24 L138 34 L172 62 L152 86 L138 76 L138 198 L62 198 L62 76 L48 86 L28 62 Z') + L('M84 24 Q100 46 116 24') + S('M80 28 Q100 52 120 28') + S('M64 190 H136') + S('M33 66 L51 81') + S('M167 66 L149 81') + logo(116, 70, 10),
     hoodie: () => F(hoodBody) + cuffs + F('M80 34 Q76 6 100 6 Q124 6 120 34 Q100 52 80 34 Z') + S('M88 32 Q100 44 112 32') + F('M72 150 L128 150 L136 186 L64 186 Z', sh) + L('M95 42 L92 72 M105 42 L108 72') + S('M60 194 H140') + logo(100, 120, 12, st, 'middle'),
     jacket: () => F(hoodBody) + cuffs + F('M84 32 L86 14 L114 14 L116 32 Z') + L('M100 14 V204') + S('M97 16 V202') + S('M60 76 Q100 90 140 76') + S('M70 140 L80 172') + S('M130 140 L120 172') + S('M60 194 H140'),
@@ -1232,7 +1349,7 @@ function art(t, name, draw, at, cos) {   // cos: color de las costuras (Camiseta
     shorts: () => F('M56 50 L144 50 L156 150 L110 158 L100 110 L90 158 L44 150 Z') + F('M56 50 L144 50 L146 66 L54 66 Z', sh) + L('M96 66 L93 86 M104 66 L107 86') + S('M47 142 L89 149') + S('M153 142 L111 149') + S('M100 66 V110'),
     intima: () => L('M76 36 L70 12') + L('M124 36 L130 12') + F('M60 88 Q63 58 76 34 Q94 52 100 82 Z') + F('M140 88 Q137 58 124 34 Q106 52 100 82 Z') + S('M67 84 Q70 60 77 44') + S('M133 84 Q130 60 123 44') + F('M56 84 Q100 92 144 84 L146 104 Q100 112 54 104 Z') + F('M56 84 Q100 92 144 84 L146 104 Q100 112 54 104 Z', 'rgba(0,0,0,.24)') + logo(100, 102, 9, '#fff', 'middle')
       + F('M54 124 Q100 130 146 124 L150 146 Q122 152 110 204 L90 204 Q78 152 50 146 Z') + F('M54 124 Q100 130 146 124 L147 138 Q100 144 53 138 Z', 'rgba(0,0,0,.24)') + S('M53 150 Q80 156 88 198') + S('M147 150 Q120 156 112 198') + S('M92 200 H108'),
-    boxer: () => F('M54 66 L146 66 L150 156 L114 166 L100 128 L86 166 L50 156 Z') + F('M54 66 L146 66 L146 88 L54 88 Z', 'rgba(0,0,0,.28)') + logo(100, 82, 13, '#fff', 'middle') + S('M86 88 Q100 136 114 88') + S('M52 148 L86 157') + S('M148 148 L114 157'),
+    boxer: () => F('M54 66 L146 66 L150 156 L114 166 L100 128 L86 166 L50 156 Z') + F('M54 66 L146 66 L146 88 L54 88 Z', pre || 'rgba(0,0,0,.28)') + (pre ? '' : logo(100, 82, 13, '#fff', 'middle')) + S('M86 88 Q100 136 114 88') + S('M52 148 L86 157') + S('M148 148 L114 157'),
     top: () => F('M70 60 L76 26 L86 26 L88 54 Q100 78 112 54 L114 26 L124 26 L130 60 L144 150 L56 150 Z') + F('M58 128 L142 128 L144 150 L56 150 Z', sh) + S('M58 132 H142') + S('M80 30 L82 56') + S('M120 30 L118 56'),
     manta: () => F('M30 70 H170 Q176 70 176 76 V178 Q176 184 170 184 H30 Q24 184 24 178 V76 Q24 70 30 70 Z') + F('M24 108 H176 V146 H24 Z', 'rgba(0,0,0,.08)') + S('M24 108 H176') + S('M24 146 H176') + Array.from({length: 18}, (_, i) => L(`M${32 + i * 8} 184 V198`)).join('') + S('M60 84 v12 M54 90 h12 M140 160 v12 M134 166 h12'),
     cojin: () => F('M38 54 Q100 40 162 54 Q176 110 162 166 Q100 180 38 166 Q24 110 38 54 Z') + S('M46 62 Q100 50 154 62 Q166 110 154 158 Q100 170 46 158 Q34 110 46 62 Z') + F('M92 84 H108 V100 H124 V116 H108 V132 H92 V116 H76 V100 H92 Z', acc),
@@ -1261,7 +1378,7 @@ const chars = s => s.split(' ').map((w, wi, a) => `<span class="wd">${[...w].map
 const PLUS = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 1h4v6h6v4h-6v6H7v-6H1V7h6z" fill="currentColor"/></svg>';
 
 /* ---------- tarjetas ---------- */
-const stdBg = m => `radial-gradient(circle,${m.tela} 0 40%,${m.costura} 43% 62%,${m.tela} 65%)`;   // tela con el anillo de la costura
+const stdBg = m => m.vivo ? `radial-gradient(circle,${m.tela} 0 34%,${m.vivo} 37% 43%,${m.costura} 46% 64%,${m.tela} 67%)` : `radial-gradient(circle,${m.tela} 0 40%,${m.costura} 43% 62%,${m.tela} 65%)`;   // tela con el anillo de la costura
 const colName = (p, i) => p.custom ? `${p.c[i]}/${p.cos[i].toLowerCase()}` : p.c[i];   // la personalizable: tela/costura
 const colBg = (p, i) => p.custom ? stdBg(stdMix(p, i)) : COL[p.c[i]];
 function card(p, i = 0, shown) {
@@ -1270,11 +1387,11 @@ function card(p, i = 0, shown) {
     <a class="card-art bg-${p.cat}" href="#producto-${p.id}" aria-label="Ver ${esc(p.n)}" data-cursor="Ver" draggable="false">
       <img class="im1" src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false">
       <img class="im2" src="${img(p, 2)}" alt="" loading="lazy" decoding="async" draggable="false">
-      <span class="flat">${art(p.t, p.c[pick[p.id]], false, null, p.cos?.[pick[p.id]])}</span>
+      <span class="flat">${art(artT(p), p.c[pick[p.id]], false, null, p.cos?.[pick[p.id]], preOpts(p)?.[0][1], p.vi?.[pick[p.id]])}</span>
       ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="mono cnum">${ref(p)}</span>
     </a>
     <div class="card-row"><div><h3><a href="#producto-${p.id}" draggable="false">${esc(p.n)}</a></h3><p class="pr">${fmt(p.p)} · <span class="cc">${esc(c)}</span></p></div>
-    <button class="qadd mag" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al carrito">${PLUS}</button></div>
+    ${CART_ON ? `<button class="qadd mag" data-add="${p.id}" aria-label="Agregar ${esc(p.n)} al carrito">${PLUS}</button>` : `<a class="qadd wa mag" data-wa-card="${p.id}" href="${cardWa(p.id)}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.n)} por WhatsApp" title="Pedir por WhatsApp">${WA_IC}</a>`}</div>
     <div class="card-opts"><div class="sw" role="group" aria-label="Colores de ${esc(p.n)}">${p.c.map((n, j) => `<button data-sw="${p.id}" data-i="${j}" style="background:${colBg(p, j)}" aria-label="${p.custom ? stdName(p, j) : n}" aria-pressed="${j === pick[p.id]}"></button>`).join('')}</div>
     ${p.cat === 'hogar' ? '<span class="mono csz-u">Talla única</span>' : `<div class="csz" role="group" aria-label="Tallas de ${esc(p.n)}">${ROPA.map(z => `<button data-csz="${p.id}" data-z="${z}" aria-label="Talla ${z}" aria-pressed="${z === (szPick[p.id] || 'M')}">${z}</button>`).join('')}</div>`}</div>
   </article>`;
@@ -1287,7 +1404,7 @@ const promo = (shown) => `<article class="promo${shown ? ' in' : ''}" data-rv st
 </article>`;
 
 /* ---------- héroe: el + muestra los productos ---------- */
-const SL = [['vestido-lino', 'img/ai/hero-blanco.webp'], ['camisa-lino', 'img/ai/camisa-lino.webp'], ['blusa-aire', 'img/ai/blusa-aire.webp'], ['manta-pausa', 'img/ai/manta-pausa.webp']];
+const SL = [['camiseta-trazo', 'img/ai/hero-trazo.webp'], ['camiseta-duo', 'img/ai/hero-duo.webp'], ['boxer-trazo', 'img/ai/hero-boxer.webp']];   // fotos cuadradas, encuadradas para la cruz
 const hVis = $('#hVis'), px = $('#px'), pxIn = $('#pxIn'), pxWrap = $('#pxWrap'), spot = $('#spot');
 pxIn.innerHTML = SL.map(([id, src], i) => `<img src="${src}" alt=""${i ? ' loading="lazy"' : ''}${i ? '' : ' class="on"'}>`).join('');
 let sl = 0, turn = 0, slUser = false, slHover = false, heroSeen = true, spins = [];
@@ -1328,6 +1445,7 @@ hVis.addEventListener('focusin', () => { slHover = true; slPauseSync(); });
 hVis.addEventListener('focusout', () => { slHover = false; slPauseSync(); });
 document.addEventListener('visibilitychange', slPauseSync);
 spot.innerHTML = spotHTML(byId[SL[0][0]]);
+$('#slNum').textContent = `01 / 0${SL.length}`;
 
 /* ---------- héroe: herramientas de costura a color ---------- */
 (() => {
@@ -1423,7 +1541,7 @@ spot.innerHTML = spotHTML(byId[SL[0][0]]);
 const catCard = (k, i) => { const c = CAT[k]; return `<a class="catc c-${k}" href="#${c.h}" data-cursor="Ver" data-rv style="--i:${i}">
   <img src="img/${c.im}.webp" alt="" loading="lazy"><span class="catc-fill"></span>
   <span class="flat">${art(c.hero[0], c.hero[1])}</span><span class="catc-ar" aria-hidden="true">→</span>
-  <span class="catc-t"><b>${c.n}</b><span>${c.tag} · ${inCat(k).length} productos</span></span>
+  <span class="catc-t"><b>${c.n}</b><span>${inCat(k).length ? `${c.tag} · ${inCat(k).length} ${inCat(k).length === 1 ? 'producto' : 'productos'}` : PRONTO}</span></span>
 </a>`; };
 $('#catGrid').innerHTML = order.map(catCard).join('');
 const tickOne = ['Pocas unidades', 'Diseño propio', 'Hecho en Medellín', 'De ti, da todo'].map((w, i) => `<span${i % 2 ? ' class="o"' : ''}>${w}</span><b>+</b>`).join('').repeat(2);
@@ -1454,8 +1572,8 @@ function figure(L, draw) {   // maniquí con las dos prendas puestas
       <path d="M115 280H149L144 474H125Z"/><path d="M151 280H185L175 474H156Z"/><ellipse cx="133" cy="481" rx="17" ry="7"/><ellipse cx="167" cy="481" rx="17" ry="7"/>
       <circle cx="76" cy="268" r="8.5"/><circle cx="224" cy="268" r="8.5"/></g>
     <path class="limb" d="M106 130L87 200L77 262"/><path class="limb" d="M194 130L213 200L223 262"/>
-    ${art(bt.t, bt.c[L.bc], draw, {x: 50, y: 240, k: 'bot'})}
-    ${art(tp.t, tp.c[L.tc], draw, {x: 50, y: 92, k: 'top'})}
+    ${art(artT(bt), bt.c[L.bc], draw, {x: 50, y: 240, k: 'bot'})}
+    ${art(artT(tp), tp.c[L.tc], draw, {x: 50, y: 92, k: 'top'})}
   </svg>`;
 }
 const NEU = ['Tinta', 'Arena', 'Hielo', 'Gris', 'Negro'];
@@ -1495,7 +1613,7 @@ function renderLab(changed) {
   $('#labRef').textContent = `Ref. ${ref(tp)} + ${ref(bt)}`;
   const r = reading(a, b);
   $('#labRead').innerHTML = `<p class="mono">Lectura del laboratorio</p><b>${r.k}</b><span class="meter" style="--v:${r.v.toFixed(2)}">Contraste ${r.lvl}<i></i></span><p>${r.d}</p>`;
-  countTo([$('#labPrice'), $('#labTag')], tp.p + bt.p);
+  countTo([$('#labPrice'), $('#labTag')], tp.p + bt.p); syncLabWa();
   if (!views.lab.hidden && location.hash.slice(1) !== labHash()) history.replaceState(null, '', '#' + labHash());
   if (changed && !RM && LAB.view === 'fig') for (const k of changed) {
     const g = $('#labFig .g-' + k); if (!g) continue;
@@ -1508,7 +1626,7 @@ function renderSaved() {
   $('#savedGrid').innerHTML = looks.length ? looks.map((L, i) => { const tp = byId[L.top], bt = byId[L.bot]; return `<article class="sv" style="animation-delay:${i * 50}ms">
     <button class="sv-fig" data-lk-try="${i}" aria-label="Probar de nuevo este conjunto">${figure(L)}</button>
     <div><h3>${esc(tp.n)} + ${esc(bt.n)}</h3><p>${colName(tp, L.tc)} y ${colName(bt, L.bc)} · tallas ${L.ts} y ${L.bs}</p><p class="sv-pr">${fmt(tp.p + bt.p)}</p></div>
-    <div class="sv-act"><button class="tbtn" data-lk-try="${i}">Probar</button><button class="tbtn dark" data-lk-add="${i}">Agregar</button><button class="tbtn icon" data-lk-del="${i}" aria-label="Quitar este conjunto">×</button></div>
+    <div class="sv-act"><button class="tbtn" data-lk-try="${i}">Probar</button>${CART_ON ? `<button class="tbtn dark" data-lk-add="${i}">Agregar</button>` : `<a class="tbtn wa" data-lk-wa="${i}" href="${waUrl(lookMsg(L))}" target="_blank" rel="noopener">${WA_IC}Pedir</a>`}<button class="tbtn icon" data-lk-del="${i}" aria-label="Quitar este conjunto">×</button></div>
   </article>`; }).join('') : `<p class="saved-empty">Todavía no guardas conjuntos. Arma uno arriba y toca <b>Guardar</b>: queda aquí para probarlo o comprarlo después.</p>`;
 }
 function surprise() {
@@ -1561,8 +1679,8 @@ let cart = [];
 try {   // lo guardado con colores o tallas que ya no se ofrecen pasa al primer color y a la talla M
   cart = JSON.parse(localStorage.getItem('daLabCart') || '[]').map(x => ({...x, id: ALIAS[x.id] || x.id})).filter(x => byId[x.id]).map(x => {
     const p = byId[x.id], size = p.cat === 'hogar' ? 'Única' : ROPA.includes(x.size) ? x.size : 'M';
-    if (p.custom) {   // la camiseta personalizable guarda sus dos colores; lo viejo (Camiseta Ritmo) pasa al color estándar de su tela
-      const m = x.mix && okHex(x.mix.tela) && okHex(x.mix.costura) ? {tela: normHex(x.mix.tela), costura: normHex(x.mix.costura)} : stdMix(p, Math.max(0, p.c.indexOf(x.color)));
+    if (p.custom) {   // las prendas personalizables guardan sus dos colores; lo viejo (Camiseta Ritmo, Bóxer Da+ x3) pasa al color estándar de su tela, o al primero
+      const m = tzNorm(p, x.mix && okHex(x.mix.tela) && okHex(x.mix.costura) ? x.mix : stdMix(p, Math.max(0, p.c.indexOf(x.color))));
       return {...x, mix: m, color: mixLabel(p, m), size};
     }
     const {mix, ...y} = x; return {...y, color: p.c.includes(x.color) ? x.color : p.c[0], size}; })
@@ -1574,7 +1692,7 @@ let checkout = false, barW = 0;
 function addItem(id, ci, size, qty = 1, quiet, mix) {
   const p = byId[id];
   if (p.custom && !mix) mix = stdMix(p, ci || 0);   // desde la tarjeta o el Laboratorio: el color estándar elegido
-  if (mix) mix = {tela: normHex(mix.tela), costura: normHex(mix.costura)};
+  if (mix) mix = tzNorm(p, mix);
   const color = mix ? mixLabel(p, mix) : p.c[ci];
   const hit = cart.find(x => x.id === id && x.color === color && x.size === size);
   if (hit) hit.qty += qty; else cart.push(mix ? {id, color, size, qty, mix} : {id, color, size, qty});
@@ -1598,8 +1716,8 @@ function renderCart() {
   const ship = sub >= FREE ? 0 : SHIP, w = Math.min(100, sub / FREE * 100);
   $('#dTitle').textContent = checkout ? 'Revisa tu pedido' : 'Tu carrito';
   $('#items').innerHTML = cart.map((x, i) => { const p = byId[x.id]; return `<div class="it" style="--i:${i}">
-    <div class="mini bg-${p.cat}">${x.mix ? teeStack('frente', x.mix) : `<img src="${img(p)}" alt="">`}</div>
-    <div><h3>${esc(p.n)}</h3><p>${x.mix ? `<span class="dots" aria-hidden="true"><i style="background:${x.mix.tela}"></i><i style="background:${x.mix.costura}"></i></span>` : ''}${esc(x.color)}${x.size !== 'Única' ? ', talla ' + esc(x.size) : ''}</p>
+    <div class="mini bg-${p.cat}">${x.mix ? teeStack(p, tzV0(p), x.mix) : `<img src="${img(p)}" alt="">`}</div>
+    <div><h3>${esc(p.n)}</h3><p>${x.mix ? `<span class="dots" aria-hidden="true"><i style="background:${x.mix.tela}"></i><i style="background:${x.mix.costura}"></i>${x.mix.vivo ? `<i style="background:${x.mix.vivo}"></i>` : ''}${x.mix.pretina ? `<i style="background:${x.mix.pretina}"></i>` : ''}</span>` : ''}${esc(x.color)}${x.size !== 'Única' ? ', talla ' + esc(x.size) : ''}</p>
       ${checkout ? `<p>Cantidad: ${x.qty}</p>` : `<span class="step"><button data-q="${i}" data-v="-1" aria-label="Quitar uno">−</button><output>${x.qty}</output><button data-q="${i}" data-v="1" aria-label="Agregar uno">+</button></span>`}</div>
     <div class="amt">${fmt(unitP(p, x.mix) * x.qty)}${checkout ? '' : `<button class="del" data-rm="${i}">Quitar</button>`}</div></div>`; }).join('');
   const left = FREE - sub;
@@ -1645,6 +1763,7 @@ function fly(from, p) {
 
 /* ---------- tienda ---------- */
 let q = '', sort = 'f', filter = null, lastHead = undefined;
+const sinTilde = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');   // “duo” encuentra Dúo y “boxer” encuentra Bóxer
 function renderStore(shown) {
   const c = CAT[filter];
   if (lastHead !== filter) {
@@ -1653,16 +1772,17 @@ function renderStore(shown) {
     $('#storeHead').className = 'store-head s-' + (filter || 'todo');
     $('#storeKick').textContent = c ? `Tienda — ${c.code} · ${c.tag}` : 'Tienda — Ed. 01';
     $('#storeTitle').innerHTML = chars(title); $('#storeTitle').setAttribute('aria-label', title);
-    $('#storeDesc').innerHTML = (c ? c.d : 'Ropa mujer, ropa hombre y hogar en un solo lugar.') + ' <span style="font-size:13px">Productos y precios de ejemplo.</span>';
+    $('#storeDesc').innerHTML = (c ? c.d : 'Ropa mujer, ropa hombre y hogar en un solo lugar.') + (!c || inCat(filter).length ? ' <span style="font-size:13px">Productos y precios de ejemplo.</span>' : '');
   }
-  $('#chips').innerHTML = [[null, 'Todo', P.length], ...order.map(k => [k, CAT[k].n, inCat(k).length])].map(([k, n, cnt]) => `<button data-f="${k || 'todo'}" aria-pressed="${k === filter}">${n}<small>${cnt}</small></button>`).join('');
-  let list = P.filter(p => (!filter || p.cat === filter) && p.n.toLowerCase().includes(q.trim().toLowerCase()));
+  $('#chips').innerHTML = [[null, 'Todo', P.filter(enVenta).length], ...order.map(k => [k, CAT[k].n, inCat(k).length || PRONTO])].map(([k, n, cnt]) => `<button data-f="${k || 'todo'}" aria-pressed="${k === filter}"${cnt === PRONTO ? ' class="pr2"' : ''}>${n}<small>${cnt}</small></button>`).join('');
+  let list = P.filter(p => enVenta(p) && (!filter || p.cat === filter) && sinTilde(p.n).includes(sinTilde(q.trim())));
   if (sort === 'a') list = [...list].sort((a, b) => a.p - b.p);
   if (sort === 'd') list = [...list].sort((a, b) => b.p - a.p);
-  $('#rcount').textContent = `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
+  const vacia = filter && !inCat(filter).length;
+  $('#rcount').textContent = vacia ? PRONTO : `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
   const html = list.map((p, i) => card(p, i, shown));
-  if (filter !== 'hogar' && !q.trim() && html.length > 2) html.splice(2, 0, promo(shown));
-  $('#grid').innerHTML = html.length ? html.join('') : `<p class="empty">No hay productos con “${esc(q)}”${c ? ' en ' + c.n : ''}. Prueba con otra palabra o mira <button class="lnk pill" data-f="todo">toda la tienda</button>.</p>`;
+  if (LAB_ON && filter !== 'hogar' && !q.trim() && html.length > 2) html.splice(2, 0, promo(shown));
+  $('#grid').innerHTML = html.length ? html.join('') : vacia ? pronto(c.n) : `<p class="empty">No hay productos con “${esc(q)}”${c ? ' en ' + c.n : ''}. Prueba con otra palabra o mira <button class="lnk pill" data-f="todo">toda la tienda</button>.</p>`;
   observe($('#grid'));
 }
 function regrid(update, g = '#grid') {   // cambia la rejilla animando cada tarjeta a su nuevo lugar
@@ -1698,28 +1818,30 @@ function renderCatHead() {
   $('#catCrumb').textContent = c.n;
   $('#catKick').textContent = `${c.code} — ${c.tag}`;
   $('#catTitle').innerHTML = chars(c.n); $('#catTitle').setAttribute('aria-label', c.n);
-  $('#catDesc').innerHTML = `${esc(c.d)} <span>Productos y precios de ejemplo.</span>`;
-  $('#catStats').innerHTML = [['Productos', all.length], ['Desde', fmt(DESDE)], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]].map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#catDesc').innerHTML = esc(c.d) + (all.length ? ' <span>Productos y precios de ejemplo.</span>' : '');
+  $('#v-cat').classList.toggle('vacia', !all.length);   // sin productos: se esconden los filtros
+  $('#catStats').innerHTML = (all.length ? [['Productos', all.length], ['Desde', fmt(DESDE)], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]] : [['Productos', PRONTO]]).map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('#catPic').innerHTML = `<img src="img/${c.im}.webp" alt="">${CSTK}<span class="flat">${art(c.hero[0], c.hero[1])}</span>`;
   $('#cSw').innerHTML = cols.map(n => `<button data-cc="${n}" style="background:${COL[n]}" aria-label="${n}" aria-pressed="false"></button>`).join('');
   $('#cSort').value = CS.sort;
-  $('#catMore').innerHTML = order.filter(x => x !== k).map(catCard).join('') + `<a class="catc c-lab" href="#laboratorio" data-cursor="Probar" data-rv style="--i:2">
+  $('#catMore').innerHTML = order.filter(x => x !== k).map(catCard).join('') + (LAB_ON ? `<a class="catc c-lab" href="#laboratorio" data-cursor="Probar" data-rv style="--i:2">
     <span class="lab-mini">${figure(LAB)}</span><span class="catc-fill"></span><span class="catc-ar" aria-hidden="true">→</span>
-    <span class="catc-t"><b>Laboratorio</b><span>Arma tu conjunto y llévatelo en un clic</span></span></a>`;
+    <span class="catc-t"><b>Laboratorio</b><span>Arma tu conjunto y llévatelo en un clic</span></span></a>` : '');
+  $('#catMore').classList.toggle('two', !LAB_ON);
   observe($('#catMore'));
 }
 function renderCatGrid(shown) {
-  const all = inCat(CS.cat), types = [...new Set(all.map(p => p.t))], list = catList();
-  $('#cChips').innerHTML = [['', 'Todo', all.length], ...types.map(t => [t, TN[t] || t, all.filter(p => p.t === t).length])].map(([t, n, cnt]) => `<button data-ct="${t}" aria-pressed="${(t || null) === CS.type}">${n}<small>${cnt}</small></button>`).join('');
+  const all = inCat(CS.cat), list = catList(), nada = !all.length || (CS.type && !all.some(p => p.t === CS.type));   // la categoría o el tipo todavía no tiene productos
+  $('#cChips').innerHTML = [['', 'Todo', all.length], ...tiposDe(CS.cat)].map(([t, n, cnt]) => `<button data-ct="${t}" aria-pressed="${(t || null) === CS.type}"${cnt ? '' : ' class="pr2"'}>${n}<small>${cnt || PRONTO}</small></button>`).join('');
   $$('#cSw [data-cc]').forEach(b => b.setAttribute('aria-pressed', b.dataset.cc === CS.color));
   $('#cClr').hidden = !CS.type && !CS.color;
-  $('#cCount').textContent = `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
+  $('#cCount').textContent = nada ? PRONTO : `${list.length} ${list.length === 1 ? 'producto' : 'productos'}`;
   $$('[data-dense]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.dense === '1') === CS.dense));
   if (CS.color) list.forEach(p => pick[p.id] = p.c.indexOf(CS.color));   // las tarjetas muestran el color filtrado
   const html = list.map((p, i) => card(p, i, shown));
-  if (CS.cat !== 'hogar' && !CS.type && !CS.color && html.length > 2) html.splice(2, 0, promo(shown));
+  if (LAB_ON && CS.cat !== 'hogar' && !CS.type && !CS.color && html.length > 2) html.splice(2, 0, promo(shown));
   $('#cgrid').classList.toggle('dense', CS.dense);
-  $('#cgrid').innerHTML = html.length ? html.join('') : `<p class="empty">No hay ${CS.type ? (TN[CS.type] || 'productos').toLowerCase() : 'productos'} en color ${(CS.color || '').toLowerCase()} por ahora. <button class="lnk pill" data-cclear>Quitar filtros</button></p>`;
+  $('#cgrid').innerHTML = html.length ? html.join('') : nada ? pronto(TN[CS.type] || CAT[CS.cat].n, all.length > 0) : `<p class="empty">No hay ${CS.type ? (TN[CS.type] || 'productos').toLowerCase() : 'productos'} en color ${(CS.color || '').toLowerCase()} por ahora. <button class="lnk pill" data-cclear>Quitar filtros</button></p>`;
   observe($('#cgrid'));
   if (typeof syncRail === 'function') syncRail(false);
 }
@@ -1754,7 +1876,7 @@ const RIC = {   // iconos de línea, 24×24, un solo trazo
 const ricon = t => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${RIC[t] || RIC.todo}"/></svg>`;
 const railMobile = () => innerWidth < 1180;
 function renderRail() {
-  const k = railCat, all = inCat(k), types = [...new Set(all.map(p => p.t))];
+  const k = railCat, all = inCat(k);
   srail.dataset.cat = k; srail.setAttribute('aria-label', `Tipos de ${CAT[k].n.toLowerCase()}`);
   const tt = $('#srCat'), prev = tt.textContent;
   tt.textContent = CAT[k].n; srCatBtn.setAttribute('aria-label', `Categoría: ${CAT[k].n}. Cambiar de categoría`);
@@ -1764,8 +1886,8 @@ function renderRail() {
     if (!RM) tt.animate([{transform: 'translateY(105%)', opacity: 0}, {transform: 'translateY(-8%)', opacity: 1, offset: .7}, {transform: 'none', opacity: 1}], {duration: 560, easing: 'cubic-bezier(.2,.8,.2,1)'});
   }
   railCats(false);
-  srList.innerHTML = [['', 'Todo', all.length], ...types.map(t => [t, TN[t] || t, all.filter(p => p.t === t).length])]
-    .map(([t, n, c]) => `<li><button class="sr-it" data-rt="${t}" aria-pressed="false" aria-label="${n}, ${c} ${c === 1 ? 'producto' : 'productos'}"><span class="sr-ic">${ricon(t || 'todo')}</span><span class="sr-t">${n}</span><span class="sr-n" aria-hidden="true">${c}</span></button></li>`).join('');
+  srList.innerHTML = [['', 'Todo', all.length], ...tiposDe(k)]
+    .map(([t, n, c]) => `<li><button class="sr-it" data-rt="${t}" aria-pressed="false" aria-label="${n}, ${c ? `${c} ${c === 1 ? 'producto' : 'productos'}` : PRONTO.toLowerCase()}"><span class="sr-ic">${ricon(t || 'todo')}</span><span class="sr-t">${n}</span><span class="sr-n${c ? '' : ' sr-pr'}" aria-hidden="true">${c || PRONTO}</span></button></li>`).join('');
 }
 function syncRail(stamp) {
   if (!railOn || srail.dataset.cat !== railCat) return;
@@ -1804,7 +1926,7 @@ function railOut() {
 function railView(v, h) {
   if (v === 'home') railCat = null;
   else if (v === 'cat') railCat = CS.cat;
-  else if (v === 'prod' && railCat) railCat = byId[h.slice(9)].cat;
+  else if (v === 'prod' && railCat) { const id = h.slice(9).split('?')[0]; railCat = byId[ALIAS[id] || id].cat; }   // sin los colores de la camiseta o el bóxer (?tela=…)
   const show = (v === 'cat' || v === 'prod') && !!railCat;
   root.classList.toggle('has-rail', show);
   if (!show) { if (railOn) railOut(); return; }
@@ -1834,7 +1956,7 @@ function railCats(open = srCats.hidden) {   // el título abre las categorías, 
   srail.classList.toggle('cats', open); srCatBtn.setAttribute('aria-expanded', open);
   if (!open) { srCats.hidden = true; return; }
   srCats.style.top = (srCatBtn.offsetTop + srCatBtn.offsetHeight + 12) + 'px';
-  srCats.innerHTML = order.map(k => `<button class="sr-c c-${k}" data-rc="${k}" role="menuitemradio" aria-checked="${k === railCat}">${XCROSS}<span>${CAT[k].n}</span><small>${inCat(k).length}</small></button>`).join('');
+  srCats.innerHTML = order.map(k => `<button class="sr-c c-${k}" data-rc="${k}" role="menuitemradio" aria-checked="${k === railCat}">${XCROSS}<span>${CAT[k].n}</span><small>${inCat(k).length || PRONTO}</small></button>`).join('');
   srCats.hidden = false;
   const items = $$('.sr-c', srCats);
   if (!RM) items.forEach((b, i) => b.animate([{transform: 'translateY(-34px) rotate(-14deg) scale(.7)', opacity: 0}, {transform: 'translateY(4px) rotate(3deg) scale(1.03)', opacity: 1, offset: .65}, {transform: 'none', opacity: 1}],
@@ -1858,25 +1980,27 @@ addEventListener('resize', () => { if (railOn) syncRail(false); });
 
 /* ---------- producto ---------- */
 let pSize = 'M', pQty = 1, curProd = null;
+const preBlock = p => preOpts(p) ? `<fieldset class="opt"><legend>Elástico <span id="pvPre"></span></legend><div class="sw" role="group" aria-label="Color del elástico">${preOpts(p).map(([n, h]) => `<button data-elas="${h}" style="background:${h};width:40px;height:40px" aria-label="Elástico ${n.toLowerCase()}" aria-pressed="false"></button>`).join('')}</div></fieldset>` : '';   // solo el bóxer
 function colorBlock(p) {   // tres colores estándar y el botón Personalizar, que abre "Hazla tuya"
-  return `<fieldset class="opt"><legend>Color <span id="pvColor"></span></legend><div class="std-row"><div class="sw" role="group" aria-label="Colores estándar">${p.c.map((n, i) => `<button data-std="${i}" style="background:${stdBg(stdMix(p, i))};width:40px;height:40px" aria-label="${stdName(p, i)}" aria-pressed="false"></button>`).join('')}</div><button class="pers" id="mxOpen" aria-expanded="false" aria-controls="mix"><i aria-hidden="true"></i>Personalizar<small class="mono">${fmt(p.pp)}</small></button></div></fieldset>${mixBlock(p)}`;
+  return `<fieldset class="opt"><legend>Color <span id="pvColor"></span></legend><div class="std-row"><div class="sw" role="group" aria-label="Colores estándar">${p.c.map((n, i) => `<button data-std="${i}" style="background:${stdBg(stdMix(p, i))};width:40px;height:40px" aria-label="${stdName(p, i)}" aria-pressed="false"></button>`).join('')}</div><button class="pers" id="mxOpen" aria-expanded="false" aria-controls="mix"><i aria-hidden="true"></i>Personalizar<small class="mono">${fmt(p.pp)}</small></button></div></fieldset>${mixBlock(p)}${preBlock(p)}`;
 }
 function mixBlock(p) {   // "Hazla tuya": paleta para la tela y para las costuras, más un color libre en cada una
   const row = (k, n) => `<fieldset class="opt"><legend>${n} <span id="mx-${k}">${esc(palName(TZ[k]))}</span></legend><div class="sw" role="group" aria-label="Color de ${n.toLowerCase()}">${PAL.map(([nm, h]) => `<button data-mx="${k}|${h}" style="background:${h}" aria-label="${nm}" aria-pressed="${h === TZ[k]}"></button>`).join('')}<label class="mix-free" title="Otro color"><input type="color" data-free="${k}" value="${TZ[k]}" aria-label="Otro color para ${n.toLowerCase()}"><span aria-hidden="true">+</span></label></div></fieldset>`;
-  return `<div class="mix" id="mix" hidden><p class="mix-k mono"><b>Hazla tuya</b><span>Personalizada · ${fmt(p.pp)}</span></p>${row('tela', 'Tela')}${row('costura', 'Costuras')}
+  return `<div class="mix" id="mix" hidden><p class="mix-k mono"><b>Hazl${CUSTOM[p.id].o} tuy${CUSTOM[p.id].o}</b><span>${persTxt(p)} · ${fmt(p.pp)}</span></p>${row('tela', zN(p, 0))}${row('costura', zN(p, 1))}${p.vi ? row('vivo', zN(p, 2)) : ''}
     <div class="mix-acts"><button class="tbtn" id="mxRand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Sorpréndeme</button><button class="tbtn" id="mxShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>Compartir diseño</button><button class="tbtn" id="mxReset">Volver a los estándar</button></div></div>`;
 }
 let tzCustom = false;   // ¿está abierto "Personalizar"?
-function paintMix() {   // pinta la camiseta y la ficha con los colores elegidos, pone el precio y deja el enlace al día
+function paintMix() {   // pinta la prenda y la ficha con los colores elegidos, pone el precio y deja el enlace al día
   const p = byId[curProd], si = stdIdx(p, TZ);
   if (si >= 0) pick[curProd] = si;
-  teePaint($$('#pv svg.tee'), TZ);
-  $('#pvFlat').innerHTML = art('tee', TZ.tela, true, null, TZ.costura); $('#pvFlatThumb').innerHTML = art('tee', TZ.tela, false, null, TZ.costura);
+  teePaint($$('#pv svg.tee'), TZ); if (lzOn(p)) lzPaint(p, {...TZ});
+  $('#pvFlat').innerHTML = art(artT(p), TZ.tela, true, null, TZ.costura, TZ.pretina, TZ.vivo); $('#pvFlatThumb').innerHTML = art(artT(p), TZ.tela, false, null, TZ.costura, TZ.pretina, TZ.vivo);
   $$('[data-std]').forEach(b => b.setAttribute('aria-pressed', !tzCustom && +b.dataset.std === pick[curProd]));
+  if (preOpts(p)) { $('#pvPre').textContent = preName(p, TZ.pretina); $$('[data-elas]').forEach(b => b.setAttribute('aria-pressed', b.dataset.elas === TZ.pretina)); }
   $('#mxOpen').setAttribute('aria-expanded', tzCustom); $('#mix').hidden = !tzCustom;
-  $('#pvColor').textContent = !tzCustom ? stdName(p, pick[curProd]) : si >= 0 ? `Personalizada (igual a ${stdName(p, si).toLowerCase()})` : 'Personalizada';
-  $('#pvPrice').innerHTML = `${fmt(unitP(p, TZ))}<small class="mono">${si >= 0 ? 'Color estándar' : 'Personalizada'}</small>`;
-  for (const k of ['tela', 'costura']) {
+  $('#pvColor').textContent = !tzCustom ? stdName(p, pick[curProd]) : si >= 0 ? `${persTxt(p)} (igual a ${stdName(p, si).toLowerCase()})` : persTxt(p);
+  $('#pvPrice').innerHTML = `${fmt(unitP(p, TZ))}<small class="mono">${si >= 0 ? 'Color estándar' : persTxt(p)}</small>`;
+  for (const k of ['tela', 'costura', ...(p.vi ? ['vivo'] : [])]) {
     $('#mx-' + k).textContent = palName(TZ[k]);
     $$(`[data-mx^="${k}|"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.mx.endsWith(TZ[k])));
     const inp = $(`[data-free="${k}"]`), free = !PAL.some(x => x[1] === TZ[k]);
@@ -1886,9 +2010,9 @@ function paintMix() {   // pinta la camiseta y la ficha con los colores elegidos
   history.replaceState(null, '', `#producto-${curProd}?${mixQuery(TZ)}`);
   syncLabLink(); syncWa();
 }
-function setMix(m) { Object.assign(TZ, {tela: normHex(m.tela), costura: normHex(m.costura)}); paintMix(); }
+function setMix(m) { Object.assign(TZ, tzNorm(byId[curProd], {...TZ, ...m})); paintMix(); }   // el elástico se queda si m no lo trae
 function surpriseMix() {   // combinación al azar con contraste entre tela y costura; antes baraja unas cuantas
-  const rnd = () => { let t, c; do { t = PAL[Math.random() * PAL.length | 0][1]; c = PAL[Math.random() * PAL.length | 0][1]; } while (t === c || Math.abs(lum(t) - lum(c)) < .25 || (t === TZ.tela && c === TZ.costura)); return {tela: t, costura: c}; };
+  const rnd = () => { let t, c; do { t = PAL[Math.random() * PAL.length | 0][1]; c = PAL[Math.random() * PAL.length | 0][1]; } while (t === c || Math.abs(lum(t) - lum(c)) < .25 || (t === TZ.tela && c === TZ.costura)); if (!byId[curProd].vi) return {tela: t, costura: c}; const vs = PAL.map(x => x[1]).filter(h => h !== t && h !== c && Math.abs(lum(h) - lum(t)) > .25); return {tela: t, costura: c, vivo: vs[Math.random() * vs.length | 0]}; };
   const fin = rnd();
   if (RM) { setMix(fin); return; }
   [0, 1, 2, 3].forEach(k => setTimeout(() => setMix(k < 3 ? rnd() : fin), k * 140));
@@ -1896,29 +2020,30 @@ function surpriseMix() {   // combinación al azar con contraste entre tela y co
 function renderProd(id, qs) {
   const p = byId[id], c = CAT[p.cat], ci = pick[id], sizes = p.cat === 'hogar' ? ['Única'] : ROPA;
   curProd = id;
-  if (p.custom && qs) { const u = new URLSearchParams(qs), t = u.get('tela'), k = u.get('costura'); if (okHex(t) && okHex(k)) Object.assign(TZ, {tela: normHex(t), costura: normHex(k)}); }
-  if (p.custom) { tzCustom = stdIdx(p, TZ) < 0; tzShown = null; }
+  if (p.custom) {   // la combinación del enlace; si no trae y se viene de otra prenda, el color estándar elegido
+    const u = new URLSearchParams(qs || ''), t = u.get('tela'), k = u.get('costura'), e = u.get('elastico');
+    if (okHex(t) && okHex(k)) Object.assign(TZ, {tela: normHex(t), costura: normHex(k), vivo: u.get('vivo')}); else if (tzId !== id) Object.assign(TZ, stdMix(p, ci));
+    if (okHex(e)) TZ.pretina = '#' + e; else if (tzId !== id) delete TZ.pretina;
+    Object.assign(TZ, tzNorm(p, TZ)); if (!preOpts(p)) delete TZ.pretina; if (!p.vi) delete TZ.vivo;
+    tzId = id; tzCustom = stdIdx(p, TZ) < 0; tzShown = null;
+  }
   if (sizes.length > 1 && szPick[id]) pSize = szPick[id];
   if (!sizes.includes(pSize)) pSize = sizes.length > 1 ? 'M' : 'Única';
-  const rel = P.filter(x => x.cat === p.cat && x.id !== id).slice(0, 4);
+  const rel = inCat(p.cat).filter(x => x.id !== id).slice(0, 4);
   $('#pv').innerHTML = `<div class="pv">
     <div class="pv-gal">
       <div class="pv-main bg-${p.cat}" id="pvMain" style="view-transition-name:art" data-cursor="Zoom">
-        ${p.custom ? `<div class="pm pm-tee on" role="img" aria-label="${esc(p.n)} de frente, con los colores elegidos">${teeStack('frente', TZ)}</div>
-        <div class="pm pm-tee" role="img" aria-label="${esc(p.n)} de espalda, con los colores elegidos">${teeStack('espalda', TZ)}</div>
-        <div class="pm pm-foto" role="img" aria-label="${esc(p.n)} puesta en un modelo, de frente y de espalda, con los colores elegidos">${teeStack('modelo', TZ, true)}</div>`
+        ${p.custom ? CUSTOM[id].vistas.map((w, j) => `<div class="pm ${w.foto ? 'pm-foto' : 'pm-tee'}${j ? '' : ' on'}" role="img" aria-label="${esc(p.n)} ${w.al}, con los colores elegidos">${lzBox(p, w.v, 1000, teeStack(p, w.v, TZ, true))}</div>`).join('\n        ')
         : `<img class="pm on" src="${img(p)}" alt="${esc(p.n)}, foto de ejemplo">
         <img class="pm" src="${img(p, 2)}" alt="${esc(p.n)}, otra vista de ejemplo">`}
-        <div class="pm pm-flat paper" id="pvFlat">${art(p.t, p.custom ? TZ.tela : p.c[ci], true, null, p.custom ? TZ.costura : null)}</div>
-        <span class="mono pv-idx" id="pvIdx">01 / 0${p.custom ? 4 : 3} — ${p.custom ? 'Frente' : 'Foto'}</span>
+        <div class="pm pm-flat paper" id="pvFlat">${art(artT(p), p.custom ? TZ.tela : p.c[ci], true, null, p.custom ? TZ.costura : null, p.custom ? TZ.pretina : null, p.custom ? TZ.vivo : null)}</div>
+        <span class="mono pv-idx" id="pvIdx">01 / 0${p.custom ? CUSTOM[id].vistas.length + 1 : 3} — ${p.custom ? CUSTOM[id].vistas[0].n : 'Foto'}</span>
       </div>
       <div class="pv-thumbs" role="group" aria-label="Vistas del producto">
-        ${p.custom ? `<button data-m="0" aria-pressed="true" aria-label="Ver de frente">${teeStack('frente', TZ)}</button>
-        <button data-m="1" aria-pressed="false" aria-label="Ver de espalda">${teeStack('espalda', TZ)}</button>
-        <button data-m="2" aria-pressed="false" aria-label="Ver en el modelo">${teeStack('modelo', TZ)}</button>`
+        ${p.custom ? CUSTOM[id].vistas.map((w, j) => `<button data-m="${j}" aria-pressed="${!j}" aria-label="${w.ver}">${lzBox(p, w.v, 200, teeStack(p, w.v, TZ))}</button>`).join('\n        ')
         : `<button data-m="0" aria-pressed="true" aria-label="Ver foto"><img src="${img(p)}" alt=""></button>
         <button data-m="1" aria-pressed="false" aria-label="Ver otra foto"><img src="${img(p, 2)}" alt=""></button>`}
-        <button data-m="${p.custom ? 3 : 2}" aria-pressed="false" aria-label="Ver ficha técnica" class="paper" id="pvFlatThumb">${art(p.t, p.custom ? TZ.tela : p.c[ci], false, null, p.custom ? TZ.costura : null)}</button>
+        <button data-m="${p.custom ? CUSTOM[id].vistas.length : 2}" aria-pressed="false" aria-label="Ver ficha técnica" class="paper" id="pvFlatThumb">${art(artT(p), p.custom ? TZ.tela : p.c[ci], false, null, p.custom ? TZ.costura : null, p.custom ? TZ.pretina : null, p.custom ? TZ.vivo : null)}</button>
       </div>
     </div>
     <div>
@@ -1929,9 +2054,9 @@ function renderProd(id, qs) {
       <p class="desc">${esc(p.d)}</p>
       ${p.custom ? colorBlock(p) : `<fieldset class="opt"><legend>Color <span id="pvColor">${esc(p.c[ci])}</span></legend><div class="sw" role="group">${p.c.map((n, i) => `<button data-psw="${i}" style="background:${COL[n]};width:40px;height:40px" aria-label="${n}" aria-pressed="${i === ci}"></button>`).join('')}</div></fieldset>`}
       <fieldset class="opt"><legend>Talla</legend><div class="sizes">${sizes.map(s => `<button data-size="${s}" aria-pressed="${s === pSize}">${s}</button>`).join('')}</div></fieldset>
-      <div class="buy"><span class="step"><button data-pq="-1" aria-label="Menos">−</button><output id="pq">${pQty}</output><button data-pq="1" aria-label="Más">+</button></span><button class="btn" id="padd"><span>Agregar al carrito</span><span class="ar" aria-hidden="true">+</span></button><a class="btn wa" id="pwa" href="${prodWa()}" target="_blank" rel="noopener">${WA_IC}<span>Pedir por WhatsApp</span></a></div>
+      <div class="buy${CART_ON ? '' : ' solo'}"><span class="step"><button data-pq="-1" aria-label="Menos">−</button><output id="pq">${pQty}</output><button data-pq="1" aria-label="Más">+</button></span>${CART_ON ? '<button class="btn" id="padd"><span>Agregar al carrito</span><span class="ar" aria-hidden="true">+</span></button>' : ''}<a class="btn wa" id="pwa" href="${prodWa()}" target="_blank" rel="noopener">${WA_IC}<span>Pedir por WhatsApp</span></a></div>
       ${p.custom && canShareFiles ? `<button class="btn ghost wa-foto" id="pwaFoto">${CAM_IC}<span>Enviar con foto del diseño</span></button>` : ''}
-      ${(l => l ? `<a class="lab-link" id="labLink" href="${l.href}"><i aria-hidden="true">+</i><span>Combínalo en el Laboratorio<small>Pruébalo con ${esc(l.other)} u otra prenda y llévate las dos.</small></span><span aria-hidden="true">→</span></a>` : '')(labLinkFor(id))}
+      ${(l => l && LAB_ON ? `<a class="lab-link" id="labLink" href="${l.href}"><i aria-hidden="true">+</i><span>Combínalo en el Laboratorio<small>Pruébalo con ${esc(l.other)} u otra prenda y llévate las dos.</small></span><span aria-hidden="true">→</span></a>` : '')(labLinkFor(id))}
       <details><summary>Materiales y cuidado</summary><p>${p.cat === 'hogar' ? 'Revisa la etiqueta de cada pieza. Lavar en frío y secar a la sombra.' : 'Lavar a máquina en frío, máximo 30 °C. No usar blanqueador. Secar a la sombra. Planchar a baja temperatura.'}</p></details>
       <details><summary>Envíos y cambios</summary><p>Envío gratis desde $200.000; si no, $12.000. Cambios dentro de los 30 días con la etiqueta intacta. Condiciones de ejemplo.</p></details>
     </div></div>
@@ -1939,11 +2064,17 @@ function renderProd(id, qs) {
   observe($('#pv'));
   if (p.custom) paintMix();
 }
-function prodMsg() {   // mensaje con la prenda, el color, la talla y la cantidad elegidos
-  const p = byId[curProd];
-  return `Hola Da+, quiero pedir:\n${waLine(p, p.custom ? mixWa(p, TZ) : p.c[pick[curProd]], pSize, pQty, unitP(p, p.custom ? TZ : null))}\nRef. ${ref(p)}\n${shopUrl()}#producto-${p.id}${p.custom ? '?' + mixQuery(TZ) : ''}`;
-}
+const oneMsg = (p, ci, size, qty, m) => `Hola Da+, quiero pedir:\n${waLine(p, m ? mixWa(p, m) : p.c[ci], size, qty, unitP(p, m))}\nRef. ${ref(p)}\n${shopUrl()}#producto-${p.id}${m ? '?' + mixQuery(m) : ''}`;
+const prodMsg = () => { const p = byId[curProd]; return oneMsg(p, pick[curProd], pSize, pQty, p.custom ? TZ : null); };   // la prenda con el color, la talla y la cantidad elegidos
 const prodWa = () => waUrl(prodMsg());
+const stdOf = (p, ci) => p.custom ? tzNorm(p, stdMix(p, ci)) : null;   // la personalizable desde la tarjeta o el Laboratorio: el color estándar elegido
+const cardWa = id => { const p = byId[id]; return waUrl(oneMsg(p, pick[id], p.cat === 'hogar' ? 'Única' : szPick[id] || 'M', 1, stdOf(p, pick[id]))); };
+function lookMsg(L) {
+  const tp = byId[L.top], bt = byId[L.bot];
+  const lines = [[tp, L.tc, L.ts], [bt, L.bc, L.bs]].map(([p, ci, z], i) => { const m = stdOf(p, ci); return `${i + 1}. ${waLine(p, m ? mixWa(p, m) : p.c[ci], z, 1, unitP(p, m))}`; });
+  return `Hola Da+, quiero pedir este conjunto:\n${lines.join('\n')}\nTotal: ${fmt(tp.p + bt.p)}\nRef. ${ref(tp)} + ${ref(bt)}\n${shopUrl()}#${labHash(L)}`;
+}
+const syncLabWa = () => { const a = $('#labWa'); if (a) a.href = waUrl(lookMsg(LAB)); };
 const prodItem = () => ({p: byId[curProd], m: {...TZ}, size: pSize, qty: pQty});
 let shotT;
 function syncWa() {
@@ -1955,7 +2086,7 @@ function setMedia(i) {
   ms.forEach((m, j) => m.classList.toggle('on', j === i));
   $$('[data-m]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.m === i));
   const n = ms.length;   // la ficha técnica siempre es la última
-  $('#pvIdx').textContent = `0${i + 1} / 0${n} — ${(byId[curProd].custom ? ['Frente', 'Espalda', 'En el modelo'] : ['Foto', 'Detalle']).concat('Ficha técnica')[i]}`;
+  $('#pvIdx').textContent = `0${i + 1} / 0${n} — ${(byId[curProd].custom ? CUSTOM[curProd].vistas.map(w => w.n) : ['Foto', 'Detalle']).concat('Ficha técnica')[i]}`;
   $('#pvMain').dataset.cursor = i < n - 1 ? 'Zoom' : 'Ficha';
   if (i === n - 1) drawIn($('#pvFlat svg'), 1100);
 }
@@ -1969,13 +2100,13 @@ function navCurrent() {
   $$('.links a').forEach(a => { const href = a.getAttribute('href'), on = curView === 'lab' ? href === '#laboratorio' : (curView === 'home' || curView === 'cat') && href === '#' + h; on ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'); });
 }
 function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  let v = 'home', toStore = false, cat = null;
+  let h = decodeURIComponent(location.hash.slice(1)), v = 'home', toStore = false, cat = null;
   const [pid, pq] = h.startsWith('producto-') ? h.slice(9).split('?') : [], prodId = ALIAS[pid] || pid;   // #producto-id?tela=…&costura=…
   if (h === 'tienda') toStore = true;
   else if (hcat[h]) { v = 'cat'; cat = hcat[h]; }
-  else if (prodId && byId[prodId]) v = 'prod';
-  else if (h === 'laboratorio' || h.startsWith('laboratorio?')) v = 'lab';
+  else if (prodId && byId[prodId] && enVenta(byId[prodId])) v = 'prod';
+  else if (prodId && byId[prodId]) { v = 'cat'; cat = byId[prodId].cat; h = CAT[cat].h; history.replaceState(null, '', '#' + h); }   // un producto que no está a la venta: su enlace abre la categoría
+  else if (h === 'laboratorio' || h.startsWith('laboratorio?')) { if (LAB_ON) v = 'lab'; else history.replaceState(null, '', location.pathname + location.search); }   // escondido: el enlace viejo abre el inicio
   const change = curView !== v, catSwap = !change && v === 'cat' && CS.cat !== cat;
   if ((curView === 'home' || curView === 'cat') && v !== curView) saved = {hash: prevHash, y: scrollY};
   const run = () => {
@@ -1984,7 +2115,7 @@ function route() {
     root.classList.toggle('in-lab', v === 'lab');
     if (v === 'prod') {
       const same = curView === 'prod' && curProd === prodId && byId[prodId].custom && !change;   // solo cambió la combinación: se repinta sin rehacer la página
-      if (same && pq) { const u = new URLSearchParams(pq), m = {tela: u.get('tela'), costura: u.get('costura')}; if (okHex(m.tela) && okHex(m.costura)) { m.tela = normHex(m.tela); m.costura = normHex(m.costura); if (stdIdx(byId[prodId], m) < 0) tzCustom = true; setMix(m); } }
+      if (same && pq) { const u = new URLSearchParams(pq), m = {tela: u.get('tela'), costura: u.get('costura'), vivo: u.get('vivo')}; if (okHex(u.get('elastico'))) m.pretina = '#' + u.get('elastico'); if (okHex(m.tela) && okHex(m.costura)) { m.tela = normHex(m.tela); m.costura = normHex(m.costura); if (stdIdx(byId[prodId], m) < 0) tzCustom = true; setMix(m); } }
       else { pQty = 1; renderProd(prodId, pq); scrollToY(0, false); }
     }
     if (v === 'lab') {
@@ -2122,12 +2253,13 @@ addEventListener('resize', () => { tk.w = 0; dirty = true; fitLogo(); });
 document.addEventListener('click', e => {
   const t = e.target.closest('button,a'); if (!t) return;
   if (t.matches('a.card-art,.card h3 a')) { const pa = $('#pvMain'); if (pa) pa.style.viewTransitionName = 'none'; const a = t.closest('.card').querySelector('.card-art'); if (!RM) a.style.viewTransitionName = 'art'; return; }
+  if (t.dataset.waCard) { t.href = cardWa(t.dataset.waCard); return; }   // con el color y la talla que tenga la tarjeta al tocar
   if (t.dataset.add) { const id = t.dataset.add, p = byId[id]; addItem(id, pick[id], p.cat === 'hogar' ? 'Única' : szPick[id] || 'M'); fly(t, p); return; }
   if (t.dataset.csz) { szPick[t.dataset.csz] = t.dataset.z; t.parentNode.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b === t)); if (!RM) t.animate([{transform: 'scale(.82)'}, {transform: 'scale(1.08)', offset: .6}, {transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'}); return; }
   if (t.dataset.sw) {
     const id = t.dataset.sw, i = +t.dataset.i, cd = t.closest('.card'), p = byId[id]; pick[id] = i;
-    if (p.custom) Object.assign(TZ, stdMix(p, i));
-    const f = cd.querySelector('.flat'); f.innerHTML = art(p.t, p.c[i], true, null, p.cos?.[i]); drawIn(f.firstChild, 700);
+    if (p.custom) { Object.assign(TZ, stdMix(p, i)); tzId = id; }
+    const f = cd.querySelector('.flat'); f.innerHTML = art(artT(p), p.c[i], true, null, p.cos?.[i], preOpts(p)?.[0][1], p.vi?.[i]); drawIn(f.firstChild, 700);
     if (!RM) f.animate([{transform: 'scale(.7) rotate(-14deg)'}, {transform: 'scale(1.15) rotate(4deg)', offset: .6}, {transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)'});
     cd.querySelector('.cc').textContent = colName(p, i);
     cd.querySelectorAll('[data-sw]').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
@@ -2148,7 +2280,7 @@ document.addEventListener('click', e => {
   if (t.dataset.m) { setMedia(+t.dataset.m); return; }
   if (t.dataset.psw) {
     const p = byId[curProd], i = +t.dataset.psw; pick[curProd] = i;
-    $('#pvFlat').innerHTML = art(p.t, p.c[i], true); $('#pvFlatThumb').innerHTML = art(p.t, p.c[i]);
+    $('#pvFlat').innerHTML = art(artT(p), p.c[i], true); $('#pvFlatThumb').innerHTML = art(artT(p), p.c[i]);
     $('#pvColor').textContent = p.c[i];
     $$('[data-psw]').forEach((b, j) => b.setAttribute('aria-pressed', j === i));
     setMedia(2); syncLabLink(); syncWa(); return;
@@ -2157,12 +2289,13 @@ document.addEventListener('click', e => {
   if (t.dataset.pq) { pQty = clamp(pQty + +t.dataset.pq, 1, 9); $('#pq').textContent = pQty; syncWa(); return; }
   if (t.dataset.mx) { const [k, h] = t.dataset.mx.split('|'); if (TZ[k] !== h) setMix({...TZ, [k]: h}); if (!RM) t.animate([{transform: 'scale(.8)'}, {transform: 'scale(1.18)', offset: .6}, {transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'}); return; }
   if (t.id === 'mxRand') { surpriseMix(); return; }
+  if (t.dataset.elas) { if (TZ.pretina !== t.dataset.elas) setMix({...TZ, pretina: t.dataset.elas}); if (!RM) t.animate([{transform: 'scale(.8)'}, {transform: 'scale(1.18)', offset: .6}, {transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'}); return; }
   if (t.dataset.std) { const p = byId[curProd], i = +t.dataset.std; tzCustom = false; pick[curProd] = i; setMix(stdMix(p, i)); if (!RM) t.animate([{transform: 'scale(.8)'}, {transform: 'scale(1.18)', offset: .6}, {transform: 'none'}], {duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)'}); return; }
   if (t.id === 'mxOpen') { const p = byId[curProd]; tzCustom = !tzCustom; if (tzCustom) paintMix(); else setMix(stdMix(p, pick[curProd])); return; }
   if (t.id === 'mxReset') { const p = byId[curProd]; tzCustom = false; setMix(stdMix(p, pick[curProd])); toast(`Volviste al color estándar: ${stdName(p, pick[curProd])}`); return; }
   if (t.id === 'pwaFoto') { toast('Preparando la foto…'); shareTee([prodItem()], prodMsg()); return; }
   if (t.id === 'waFotos') { const sub = cartSub(); toast('Preparando las fotos…'); shareTee(cart.filter(x => x.mix).map(cartItem), orderMsg(sub, sub >= FREE ? 0 : SHIP)); return; }
-  if (t.id === 'mxShare') { shareLink(`producto-${curProd}?${mixQuery(TZ)}`, `Mi ${byId[curProd].n} Da+`, 'Enlace copiado: quien lo abra verá esta misma camiseta'); return; }
+  if (t.id === 'mxShare') { shareLink(`producto-${curProd}?${mixQuery(TZ)}`, `Mi ${byId[curProd].n} Da+`, 'Enlace copiado: quien lo abra verá este mismo diseño'); return; }
   if (t.id === 'padd') { const p = byId[curProd]; addItem(curProd, pick[curProd], pSize, pQty, false, p.custom ? {...TZ} : null); fly(t, p); return; }
   if (t.dataset.q) { const x = cart[+t.dataset.q]; x.qty += +t.dataset.v; if (x.qty < 1) cart.splice(+t.dataset.q, 1); save(); renderCart(); return; }
   if (t.dataset.rm) { cart.splice(+t.dataset.rm, 1); save(); renderCart(); return; }
@@ -2181,7 +2314,7 @@ document.addEventListener('click', e => {
   if (t.dataset.lg) { const g = t.dataset.lg; if (g !== LAB.g) { Object.assign(LAB, {g, top: OUT[g].top[0], bot: OUT[g].bot[0], tc: 0, bc: 0}); markStep('elige', 'mira'); renderLab(['top', 'bot']); } return; }
   if (t.dataset.lp) { const [part, id] = t.dataset.lp.split('|'), k = part === 'top' ? 'tc' : 'bc'; if (LAB[part] !== id) { LAB[part] = id; LAB[k] = Math.min(LAB[k], byId[id].c.length - 1); markStep('elige', 'mira'); renderLab([part]); } return; }
   if (t.dataset.lc) { const [part, i] = t.dataset.lc.split('|'), k = part === 'top' ? 'tc' : 'bc'; if (LAB[k] !== +i) { LAB[k] = +i; markStep('combina', 'mira'); renderLab([part]); } return; }
-  if (t.dataset.lz) { const [k, z] = t.dataset.lz.split('|'); LAB[k] = z; $$(`[data-lz^="${k}|"]`).forEach(b => b.setAttribute('aria-pressed', b === t)); history.replaceState(null, '', '#' + labHash()); return; }
+  if (t.dataset.lz) { const [k, z] = t.dataset.lz.split('|'); LAB[k] = z; $$(`[data-lz^="${k}|"]`).forEach(b => b.setAttribute('aria-pressed', b === t)); history.replaceState(null, '', '#' + labHash()); syncLabWa(); return; }
   if (t.dataset.lv) { LAB.view = t.dataset.lv; markStep('mira'); renderLab(); return; }
   if (t.id === 'labRandom') { surprise(); markStep('elige', 'combina', 'mira'); renderLab(['top', 'bot']); return; }
   if (t.id === 'labSave') {
@@ -2190,6 +2323,8 @@ document.addEventListener('click', e => {
     toast('Guardado. Lo encuentras abajo, en “Tus conjuntos”'); return;
   }
   if (t.id === 'labShare') { shareLook(); return; }
+  if (t.id === 'labWa') { syncLabWa(); markStep('lleva'); return; }
+  if (t.dataset.lkWa) { markStep('lleva'); return; }
   if (t.id === 'labAdd') {
     addLook(LAB, t); markStep('lleva');
     t.classList.add('ok'); t.firstChild.textContent = 'Agregado al carrito'; t.lastChild.textContent = '✓';
@@ -2211,7 +2346,9 @@ $('#cSort').addEventListener('change', e => catFilter(() => CS.sort = e.target.v
 addEventListener('hashchange', route);
 
 /* ---------- arranque ---------- */
-document.body.insertAdjacentHTML('beforeend', TEE_DEFS);   // máscaras de la Camiseta Trazo, una sola vez para toda la página
+document.body.insertAdjacentHTML('beforeend', TEE_DEFS);   // máscaras de las prendas personalizables, una sola vez para toda la página
+if (!LAB_ON) $$('[data-lab-only]').forEach(el => el.hidden = true);
+if (CART_ON) $('#labWa').hidden = true; else { $('#cartBtn').hidden = true; $('#labAdd').hidden = true; }
 renderStore(); observe(); renderCart(); route();
 requestAnimationFrame(loop);
 document.fonts && document.fonts.ready.then(() => { tk.w = 0; dirty = true; fitLogo(); });
@@ -2221,7 +2358,7 @@ document.fonts && document.fonts.ready.then(() => { tk.w = 0; dirty = true; fitL
   const num = $('#ldNum'), t0 = performance.now(), MIN = 900;
   const wait = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
   let loaded = false;
-  Promise.race([Promise.all([wait('img/ai/hero-blanco.webp'), wait(img(byId['vestido-lino'])), document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 3000))]).then(() => loaded = true);
+  Promise.race([Promise.all([wait(SL[0][1]), wait(img(byId[SL[0][0]])), document.fonts ? document.fonts.ready : 0]), new Promise(r => setTimeout(r, 3000))]).then(() => loaded = true);
   const step = now => {
     const k = clamp((now - t0) / MIN);
     num.textContent = Math.round((loaded ? 1 : .92) * (1 - (1 - k) ** 3) * 100);
