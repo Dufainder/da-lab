@@ -1066,6 +1066,8 @@ let tzId = 'camiseta-trazo';                        // …y la prenda a la que p
    raglán de la Camiseta Dúo, del cuello a la axila); z2: cómo se sombrea la segunda
    ('tela' si es tela, como las mangas; por omisión 'costura', que es hilo). Con z2: 'tela' cada parte se pinta con su propia
    máscara, <vista>-cuerpo, <vista>-mangas y <vista>-vivo: Chrome deja puntitos sueltos en el borde si una máscara va dentro de otra.
+   telas: los colores de tela que se consiguen (nombres de PAL); mangas: los de la segunda zona cuando también es tela (en
+   la Dúo se suma el cian, que es el de las mangas de su estándar 1). Sin la lista, cualquiera de la paleta o uno libre, como en los hilos.
    lienzo: la página del producto la pinta en un canvas. Con los filtros SVG, en pantallas de gama amplia Chrome muestra los colores
    más vivos que la muestra y deja puntitos en el borde. El SVG queda para la carga y para la página abierta como archivo, donde
    el canvas no puede leer las imágenes.
@@ -1073,15 +1075,16 @@ let tzId = 'camiseta-trazo';                        // …y la prenda a la que p
    los muy oscuros (negro, azul oscuro), que toman la luz de la foto negra.
    real: fotos de verdad de una combinación ('#tela|#costura', y '|#vivo' si lo tiene → sufijo del archivo); las vistas con real: true las muestran
    encima de lo pintado cuando se elige esa combinación (<vista>-<sufijo>.webp, recortada y del mismo tamaño que las capas) */
+const TELAS = ['Negro', 'Blanco', 'Gris', 'Azul oscuro', 'Azul rey', 'Rojo', 'Vino tinto'];   // las telas que se consiguen, las mismas para todas las prendas
 const CUSTOM = {
-  'camiseta-trazo': {h: 1094, o: 'a', real: {'#2747b8|#ffffff': 'azul'}, vistas: [
+  'camiseta-trazo': {telas: TELAS, h: 1094, o: 'a', real: {'#2747b8|#ffffff': 'azul'}, vistas: [
     {v: 'frente', sil: 'silueta', n: 'Frente', ver: 'Ver de frente', al: 'de frente', real: true},
     {v: 'espalda', sil: 'silueta', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', real: true},
     {v: 'modelo', sil: 'ropa', n: 'En el modelo', ver: 'Ver en el modelo', al: 'puesta en un modelo, de frente y de espalda', foto: true}]},
-  'camiseta-duo': {h: 1094, o: 'a', zonas: ['Cuerpo', 'Mangas', 'Costuras'], z2: 'tela', lienzo: true, claro: true, real: {'#141414|#00bcd8|#ffffff': 'negro-cian', '#ffffff|#d7263d|#141414': 'blanco-rojo', '#d7263d|#141414|#ffffff': 'rojo-negro'}, vistas: [
+  'camiseta-duo': {telas: TELAS, mangas: [...TELAS, 'Cian'], h: 1094, o: 'a', zonas: ['Cuerpo', 'Mangas', 'Costuras'], z2: 'tela', lienzo: true, claro: true, real: {'#141414|#00bcd8|#ffffff': 'negro-cian', '#ffffff|#d7263d|#141414': 'blanco-rojo', '#d7263d|#141414|#ffffff': 'rojo-negro'}, vistas: [
     {v: 'frente', sil: 'silueta', n: 'Frente', ver: 'Ver de frente', al: 'de frente', real: true},
     {v: 'espalda', sil: 'silueta', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', real: true}]},
-  'boxer-trazo': {h: 818, o: 'o', pretina: [['Negro', '#141414'], ['Blanco', '#ffffff']], vistas: [
+  'boxer-trazo': {h: 818, o: 'o', telas: TELAS, pretina: [['Negro', '#141414'], ['Blanco', '#ffffff']], vistas: [
     {v: 'frente', sil: 'silueta', pre: 'pretina', n: 'Frente', ver: 'Ver de frente', al: 'de frente', fijo: true}]}
 };
 const tzDir = id => `img/custom/${id}/`;
@@ -1098,10 +1101,13 @@ const tzReal = (p, v, m) => tzVista(p, v).real && (CUSTOM[p.id].real || {})[tzKe
 const preOpts = p => (CUSTOM[p.id] || {}).pretina;   // colores del elástico ([nombre, hex]); solo el bóxer los tiene
 const preName = (p, h) => (preOpts(p).find(x => x[1] === h) || preOpts(p)[0])[0];
 const preTxt = (p, m) => m.pretina && preOpts(p) ? `, elástico ${preName(p, m.pretina).toLowerCase()}` : '';
-const tzNorm = (p, m) => {   // la combinación en limpio; si la prenda tiene elástico, uno de los que se ofrecen (el primero si no trae)
+const palDe = (p, k) => { const l = CUSTOM[p.id][{tela: 'telas', costura: 'mangas'}[k]]; return l ? l.map(n => PAL.find(x => x[0] === n)) : PAL; };   // los colores que se ofrecen en cada parte
+const telaOk = (p, m) => ['tela', 'costura'].every(k => { const l = palDe(p, k); return l === PAL || l.some(x => x[1] === normHex(m[k])); });   // ¿se consiguen las telas de esta combinación?
+const tzNorm = (p, m) => {   // la combinación en limpio; si la prenda tiene elástico, uno de los que se ofrecen (si no trae, el de su estándar o el primero)
+  if (!telaOk(p, m)) m = stdMix(p, 0);   // un enlace viejo con una tela que ya no se ofrece: el primer estándar
   const o = {tela: normHex(m.tela), costura: normHex(m.costura)}, ps = preOpts(p);
   if (p.vi) o.vivo = normHex(okHex(m.vivo) ? m.vivo : COL[p.vi[0]]);   // enlaces sin ese color: el del primer estándar
-  if (ps) o.pretina = ps.some(x => x[1] === normHex(m.pretina || '')) ? normHex(m.pretina) : ps[0][1];
+  if (ps) { const i = stdIdx(p, o); o.pretina = ps.some(x => x[1] === normHex(m.pretina || '')) ? normHex(m.pretina) : p.el && i >= 0 ? normHex(COL[p.el[i]]) : ps[0][1]; }
   return o;
 };
 const tzV0 = p => CUSTOM[p.id].vistas[0].v;            // la vista que va en el carrito
@@ -1112,7 +1118,7 @@ const normHex = h => '#' + String(h).replace('#', '').toLowerCase();
 const palName = h => (PAL.find(x => x[1] === normHex(h)) || [])[0] || 'Color libre ' + normHex(h).toUpperCase();
 const colWa = h => { const n = palName(h), x = normHex(h).toUpperCase(); return n.startsWith('Color libre') ? n.toLowerCase().replace(/#\w+$/, x) : `${n} (${x})`; };
 /* colores estándar: la tela p.c[i] con las costuras (o mangas) p.cos[i] y, si lo tiene, el vivo p.vi[i]; todo lo demás es personalizada (p.pp) */
-const stdMix = (p, i) => ({tela: normHex(COL[p.c[i]]), costura: normHex(COL[p.cos[i]]), ...(p.vi ? {vivo: normHex(COL[p.vi[i]])} : {})});
+const stdMix = (p, i) => ({tela: normHex(COL[p.c[i]]), costura: normHex(COL[p.cos[i]]), ...(p.vi ? {vivo: normHex(COL[p.vi[i]])} : {}), ...(p.el ? {pretina: normHex(COL[p.el[i]])} : {})});   // el: el elástico con el que viene cada estándar
 const stdIdx = (p, m) => p.c.findIndex((n, i) => normHex(COL[n]) === normHex(m.tela) && normHex(COL[p.cos[i]]) === normHex(m.costura) && (!p.vi || normHex(COL[p.vi[i]]) === normHex(m.vivo || COL[p.vi[0]])));
 const PLUR = {Negro: 'negras', Blanco: 'blancas', Rojo: 'rojas', Amarillo: 'amarillas', Morado: 'moradas', Rosado: 'rosadas', Gris: 'grises'};
 const plur = n => PLUR[n] || n.toLowerCase();
@@ -1298,7 +1304,7 @@ const P = [
   {id:'pantalon-chino', n:'Pantalón Chino', cat:'hombre', t:'pantalon', p:179000, c:['Arena','Gris','Hielo'], d:'Algodón con un toque de elastano, bota recta y bolsillos profundos.'},
   {id:'bermuda-puerto', n:'Bermuda Puerto', cat:'hombre', t:'shorts', p:109000, c:['Hielo','Arena','Gris'], d:'Largo a la rodilla, pretina con cordón y bolsillos laterales.'},
   {id:'buzo-norte', n:'Buzo Norte', cat:'hombre', t:'hoodie', p:189000, c:['Gris','Arena','Hielo'], d:'Felpa por dentro, capota con cordón y bolsillo canguro.'},
-  {id:'boxer-trazo', n:'Bóxer Trazo', cat:'hombre', t:'boxer', p:35000, pp:45000, c:['Negro','Vino tinto','Azul oscuro'], cos:['Vino tinto','Negro','Blanco'], tag:'Hazlo tuyo', custom:true, d:'Tela deportiva de poliéster con elastano, pierna larga que no se sube y costuras a contraste. Viene en tres colores, o personalízalo: tú eliges el color de la tela y el de las costuras.'},
+  {id:'boxer-trazo', n:'Bóxer Trazo', cat:'hombre', t:'boxer', p:35000, pp:45000, c:['Negro','Vino tinto','Negro'], cos:['Cian','Negro','Vino tinto'], el:['Negro','Negro','Negro'], tag:'Hazlo tuyo', custom:true, d:'Tela deportiva de poliéster con elastano, pierna larga que no se sube y costuras a contraste. Viene en tres colores, o personalízalo: tú eliges el color de la tela y el de las costuras.'},
   {id:'manta-pausa', n:'Manta Pausa', cat:'hogar', t:'manta', p:189000, c:['Arena','Hielo','Magenta'], d:'Tejida en algodón, 130 × 170 cm. Para el sofá, la cama o la siesta del domingo.'},
   {id:'cojin-mas', n:'Cojín Más', cat:'hogar', t:'cojin', p:69000, c:['Hielo','Arena','Magenta'], tag:'Nuevo', d:'45 × 45 cm, funda con cremallera oculta y el + bordado.'},
   {id:'taza-da', n:'Taza Da+', cat:'hogar', t:'taza', p:49000, c:['Hielo','Arena','Magenta'], d:'Cerámica de 350 ml. Va al microondas y al lavaplatos.'},
@@ -1387,7 +1393,7 @@ function card(p, i = 0, shown) {
     <a class="card-art bg-${p.cat}" href="#producto-${p.id}" aria-label="Ver ${esc(p.n)}" data-cursor="Ver" draggable="false">
       <img class="im1" src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false">
       <img class="im2" src="${img(p, 2)}" alt="" loading="lazy" decoding="async" draggable="false">
-      <span class="flat">${art(artT(p), p.c[pick[p.id]], false, null, p.cos?.[pick[p.id]], preOpts(p)?.[0][1], p.vi?.[pick[p.id]])}</span>
+      <span class="flat">${art(artT(p), p.c[pick[p.id]], false, null, p.cos?.[pick[p.id]], p.el && COL[p.el[pick[p.id]]], p.vi?.[pick[p.id]])}</span>
       ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="mono cnum">${ref(p)}</span>
     </a>
     <div class="card-row"><div><h3><a href="#producto-${p.id}" draggable="false">${esc(p.n)}</a></h3><p class="pr">${fmt(p.p)} · <span class="cc">${esc(c)}</span></p></div>
@@ -1984,8 +1990,8 @@ const preBlock = p => preOpts(p) ? `<fieldset class="opt"><legend>Elástico <spa
 function colorBlock(p) {   // tres colores estándar y el botón Personalizar, que abre "Hazla tuya"
   return `<fieldset class="opt"><legend>Color <span id="pvColor"></span></legend><div class="std-row"><div class="sw" role="group" aria-label="Colores estándar">${p.c.map((n, i) => `<button data-std="${i}" style="background:${stdBg(stdMix(p, i))};width:40px;height:40px" aria-label="${stdName(p, i)}" aria-pressed="false"></button>`).join('')}</div><button class="pers" id="mxOpen" aria-expanded="false" aria-controls="mix"><i aria-hidden="true"></i>Personalizar<small class="mono">${fmt(p.pp)}</small></button></div></fieldset>${mixBlock(p)}${preBlock(p)}`;
 }
-function mixBlock(p) {   // "Hazla tuya": paleta para la tela y para las costuras, más un color libre en cada una
-  const row = (k, n) => `<fieldset class="opt"><legend>${n} <span id="mx-${k}">${esc(palName(TZ[k]))}</span></legend><div class="sw" role="group" aria-label="Color de ${n.toLowerCase()}">${PAL.map(([nm, h]) => `<button data-mx="${k}|${h}" style="background:${h}" aria-label="${nm}" aria-pressed="${h === TZ[k]}"></button>`).join('')}<label class="mix-free" title="Otro color"><input type="color" data-free="${k}" value="${TZ[k]}" aria-label="Otro color para ${n.toLowerCase()}"><span aria-hidden="true">+</span></label></div></fieldset>`;
+function mixBlock(p) {   // "Hazla tuya": paleta para la tela y para las costuras, más un color libre donde no haya una lista de telas
+  const row = (k, n) => `<fieldset class="opt"><legend>${n} <span id="mx-${k}">${esc(palName(TZ[k]))}</span></legend><div class="sw" role="group" aria-label="Color de ${n.toLowerCase()}">${palDe(p, k).map(([nm, h]) => `<button data-mx="${k}|${h}" style="background:${h}" aria-label="${nm}" aria-pressed="${h === TZ[k]}"></button>`).join('')}${palDe(p, k) !== PAL ? '' : `<label class="mix-free" title="Otro color"><input type="color" data-free="${k}" value="${TZ[k]}" aria-label="Otro color para ${n.toLowerCase()}"><span aria-hidden="true">+</span></label>`}</div></fieldset>`;
   return `<div class="mix" id="mix" hidden><p class="mix-k mono"><b>Hazl${CUSTOM[p.id].o} tuy${CUSTOM[p.id].o}</b><span>${persTxt(p)} · ${fmt(p.pp)}</span></p>${row('tela', zN(p, 0))}${row('costura', zN(p, 1))}${p.vi ? row('vivo', zN(p, 2)) : ''}
     <div class="mix-acts"><button class="tbtn" id="mxRand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.2" fill="currentColor"/><circle cx="15" cy="15" r="1.2" fill="currentColor"/><circle cx="15" cy="9" r="1.2" fill="currentColor"/><circle cx="9" cy="15" r="1.2" fill="currentColor"/></svg>Sorpréndeme</button><button class="tbtn" id="mxShare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.6 0l3-3a4 4 0 0 0-5.6-5.6l-1 1"/><path d="M14 10a4 4 0 0 0-5.6 0l-3 3a4 4 0 0 0 5.6 5.6l1-1"/></svg>Compartir diseño</button><button class="tbtn" id="mxReset">Volver a los estándar</button></div></div>`;
 }
@@ -2004,6 +2010,7 @@ function paintMix() {   // pinta la prenda y la ficha con los colores elegidos, 
     $('#mx-' + k).textContent = palName(TZ[k]);
     $$(`[data-mx^="${k}|"]`).forEach(b => b.setAttribute('aria-pressed', b.dataset.mx.endsWith(TZ[k])));
     const inp = $(`[data-free="${k}"]`), free = !PAL.some(x => x[1] === TZ[k]);
+    if (!inp) continue;   // la tela con lista fija no tiene color libre
     inp.parentNode.classList.toggle('on', free); inp.parentNode.style.background = free ? TZ[k] : '';
     if (inp.value !== TZ[k]) inp.value = TZ[k];
   }
@@ -2012,11 +2019,12 @@ function paintMix() {   // pinta la prenda y la ficha con los colores elegidos, 
 }
 function setMix(m) { Object.assign(TZ, tzNorm(byId[curProd], {...TZ, ...m})); paintMix(); }   // el elástico se queda si m no lo trae
 function surpriseMix() {   // combinación al azar con contraste entre tela y costura; antes baraja unas cuantas
-  const rnd = () => { let t, c; do { t = PAL[Math.random() * PAL.length | 0][1]; c = PAL[Math.random() * PAL.length | 0][1]; } while (t === c || Math.abs(lum(t) - lum(c)) < .25 || (t === TZ.tela && c === TZ.costura)); if (!byId[curProd].vi) return {tela: t, costura: c}; const vs = PAL.map(x => x[1]).filter(h => h !== t && h !== c && Math.abs(lum(h) - lum(t)) > .25); return {tela: t, costura: c, vivo: vs[Math.random() * vs.length | 0]}; };
+  const rnd = () => { const ts = palDe(byId[curProd], 'tela'), cs = palDe(byId[curProd], 'costura'); let t, c; do { t = ts[Math.random() * ts.length | 0][1]; c = cs[Math.random() * cs.length | 0][1]; } while (t === c || Math.abs(lum(t) - lum(c)) < .25 || (t === TZ.tela && c === TZ.costura)); if (!byId[curProd].vi) return {tela: t, costura: c}; const vs = PAL.map(x => x[1]).filter(h => h !== t && h !== c && Math.abs(lum(h) - lum(t)) > .25); return {tela: t, costura: c, vivo: vs[Math.random() * vs.length | 0]}; };
   const fin = rnd();
   if (RM) { setMix(fin); return; }
   [0, 1, 2, 3].forEach(k => setTimeout(() => setMix(k < 3 ? rnd() : fin), k * 140));
 }
+const avisoTela = () => setTimeout(() => toast('Esa tela ya no está disponible: te mostramos un color estándar'), booted ? 0 : 2200);   // al abrir la página, cuando ya se fue la pantalla de carga
 function renderProd(id, qs) {
   const p = byId[id], c = CAT[p.cat], ci = pick[id], sizes = p.cat === 'hogar' ? ['Única'] : ROPA;
   curProd = id;
@@ -2024,6 +2032,7 @@ function renderProd(id, qs) {
     const u = new URLSearchParams(qs || ''), t = u.get('tela'), k = u.get('costura'), e = u.get('elastico');
     if (okHex(t) && okHex(k)) Object.assign(TZ, {tela: normHex(t), costura: normHex(k), vivo: u.get('vivo')}); else if (tzId !== id) Object.assign(TZ, stdMix(p, ci));
     if (okHex(e)) TZ.pretina = '#' + e; else if (tzId !== id) delete TZ.pretina;
+    if (!telaOk(p, TZ)) avisoTela();
     Object.assign(TZ, tzNorm(p, TZ)); if (!preOpts(p)) delete TZ.pretina; if (!p.vi) delete TZ.vivo;
     tzId = id; tzCustom = stdIdx(p, TZ) < 0; tzShown = null;
   }
@@ -2115,7 +2124,7 @@ function route() {
     root.classList.toggle('in-lab', v === 'lab');
     if (v === 'prod') {
       const same = curView === 'prod' && curProd === prodId && byId[prodId].custom && !change;   // solo cambió la combinación: se repinta sin rehacer la página
-      if (same && pq) { const u = new URLSearchParams(pq), m = {tela: u.get('tela'), costura: u.get('costura'), vivo: u.get('vivo')}; if (okHex(u.get('elastico'))) m.pretina = '#' + u.get('elastico'); if (okHex(m.tela) && okHex(m.costura)) { m.tela = normHex(m.tela); m.costura = normHex(m.costura); if (stdIdx(byId[prodId], m) < 0) tzCustom = true; setMix(m); } }
+      if (same && pq) { const u = new URLSearchParams(pq), m = {tela: u.get('tela'), costura: u.get('costura'), vivo: u.get('vivo')}; if (okHex(u.get('elastico'))) m.pretina = '#' + u.get('elastico'); if (okHex(m.tela) && okHex(m.costura)) { m.tela = normHex(m.tela); m.costura = normHex(m.costura); if (!telaOk(byId[prodId], m)) { tzCustom = false; avisoTela(); } else if (stdIdx(byId[prodId], m) < 0) tzCustom = true; setMix(m); } }
       else { pQty = 1; renderProd(prodId, pq); scrollToY(0, false); }
     }
     if (v === 'lab') {
@@ -2259,7 +2268,7 @@ document.addEventListener('click', e => {
   if (t.dataset.sw) {
     const id = t.dataset.sw, i = +t.dataset.i, cd = t.closest('.card'), p = byId[id]; pick[id] = i;
     if (p.custom) { Object.assign(TZ, stdMix(p, i)); tzId = id; }
-    const f = cd.querySelector('.flat'); f.innerHTML = art(artT(p), p.c[i], true, null, p.cos?.[i], preOpts(p)?.[0][1], p.vi?.[i]); drawIn(f.firstChild, 700);
+    const f = cd.querySelector('.flat'); f.innerHTML = art(artT(p), p.c[i], true, null, p.cos?.[i], p.el && COL[p.el[i]], p.vi?.[i]); drawIn(f.firstChild, 700);
     if (!RM) f.animate([{transform: 'scale(.7) rotate(-14deg)'}, {transform: 'scale(1.15) rotate(4deg)', offset: .6}, {transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)'});
     cd.querySelector('.cc').textContent = colName(p, i);
     cd.querySelectorAll('[data-sw]').forEach((b, j) => b.setAttribute('aria-pressed', j === i));

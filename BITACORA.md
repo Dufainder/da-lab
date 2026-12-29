@@ -904,6 +904,47 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - Se quitaron de la tienda, de las páginas de categoría y del pie de página, donde solo queda el crédito de las fotos.
 - **Por confirmar:** en cada producto, "Envíos y cambios" todavía termina en "Condiciones de ejemplo", hasta que el cliente confirme las condiciones (envío gratis desde $200.000, si no $12.000, y cambios en 30 días).
 
+### 29/12/2026 10:27 — Bóxer Trazo: el estándar 1 pasa a costuras cian
+> "quiero el estándar 1 de los bóxers estos colores" (tela `#141414`, costuras `#00BCD8`, elástico `#141414`)
+
+- **Estándar 1:** negro con costuras cian y elástico negro, a $35.000. Reemplaza a negro con costuras vino tinto, que se puede seguir armando en Personalizar ($45.000). Los estándares 2 y 3 siguen iguales.
+- **Fotos rehechas** con las mismas capas y la misma posición: `img/ai/boxer-trazo.webp` (tarjeta) e `img/ai/hero-boxer.webp` (portada).
+- **Probado:** los tres estándares con precio y mensaje, el enlace del cliente, la tarjeta y la portada. Sin errores en la consola.
+
+### 29/12/2026 10:47 — Bóxer Trazo: el estándar 3 viene con elástico blanco
+> "este es el estándar número 3 de los bóxers" (tela `#1F2A56`, costuras `#FFFFFF`, elástico `#FFFFFF`)
+
+- **Cada estándar trae su elástico** (`el` en el producto): 1 y 2, negro; 3, blanco. Antes todos arrancaban en negro.
+- Al elegir un estándar se pone su elástico. Después se puede cambiar en "Elástico" sin que cambie el precio, como antes.
+- La tarjeta, su mensaje de WhatsApp y los enlaces sin `elastico=` también usan el del estándar.
+- **Probado:** los tres estándares en la página y en la tarjeta, cambio de elástico, Personalizar, y la Trazo y la Dúo sin cambios. Sin errores en la consola.
+
+### 29/12/2026 10:51 — Bóxer Trazo: el estándar 3 pasa a negro con costuras vino tinto
+> "que este sea el estándar 3 de los bóxers" (tela `#141414`, costuras `#9A132B`, elástico `#141414`)
+
+- **Estándares:** 1, negro con costuras cian; 2, vino tinto con costuras negras; 3, negro con costuras vino tinto. Los tres con elástico negro.
+- Azul oscuro con costuras blancas y elástico blanco, que fue el 3 por un rato, se puede seguir armando en Personalizar ($45.000).
+- **Segunda foto de la tarjeta** (`img/ai/boxer-trazo-2.webp`): ahora es la del nuevo estándar 3.
+- **Probado:** los tres estándares en la página y en la tarjeta. Sin errores en la consola.
+
+### 29/12/2026 10:57 — Bóxer Trazo: la tela, solo en siete colores
+> "vamos a limitar los colores para personalizar, empecemos con los bóxers [...] el color de las telas se debe limitar, usa 5 colores, los más comunes del mercado, aparte del negro y vinotinto"
+
+- **Telas:** Negro, Blanco, Gris, Azul oscuro, Azul rey, Rojo y Vino tinto, sin color libre. Las costuras siguen con los 19 colores y el libre.
+- **Los cinco nuevos los escogió Claude** como los básicos de este tipo de prenda; no se encontró una carta de colores que lo confirme. **Por confirmar** con el proveedor de telas.
+- **Código:** lista `telas` en `CUSTOM['boxer-trazo']`, con nombres de `PAL`. Para limitar otra prenda se le agrega la suya; sin lista, ofrece toda la paleta.
+- "Sorpréndeme" solo usa esas telas. Un enlace viejo con otra tela abre el estándar 1 y muestra un aviso.
+- **Probado:** paleta, "Sorpréndeme" (25 veces), enlaces con telas que ya no están, las siete telas pintadas, y la Trazo y la Dúo con su paleta completa. Sin errores en la consola.
+
+### 29/12/2026 11:00 — Camisetas: las mismas siete telas del bóxer
+> "ahora limita las telas de las camisetas con esos mismos colores"
+
+- **Lista única `TELAS`** para las tres prendas: Negro, Blanco, Gris, Azul oscuro, Azul rey, Rojo y Vino tinto. Los hilos siguen con los 19 colores y el libre.
+- **Camiseta Trazo:** la tela sale de esa lista.
+- **Camiseta Dúo:** el cuerpo y las mangas, porque los dos son tela. Las mangas suman el **cian**, que es el de su estándar 1; en el cuerpo no se ofrece. **Por confirmar** con el cliente.
+- Un enlace viejo con una tela que ya no está abre el estándar 1 y muestra el aviso, igual que en el bóxer.
+- **Probado:** los nueve estándares con su precio, las paletas de cada parte, "Sorpréndeme", enlaces viejos y pasar del estándar 1 de la Dúo a otro cuerpo. Sin errores en la consola.
+
 ---
 
 ## Cómo se probó
