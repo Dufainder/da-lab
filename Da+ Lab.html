@@ -1025,7 +1025,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
     <div><a class="logo" href="#inicio" aria-label="Da+ Lab, inicio"><img class="logo-mk" src="img/logo-da-blanco.png" alt="" width="433" height="240"><span>Lab</span></a><p style="max-width:34ch">De ti, da todo. Ropa y hogar en ediciones cortas, desde Medellín, Colombia.</p></div>
     <div><h3>Comprar</h3><ul><li><a href="#ropa-mujer">Ropa mujer</a></li><li><a href="#ropa-hombre">Ropa hombre</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#tienda">Toda la tienda</a></li><li data-lab-only><a href="#laboratorio">Laboratorio: arma tu conjunto</a></li></ul></div>
     <div><h3>Ayuda</h3><ul><li><span>Envío gratis desde $200.000</span></li><li><span>Cambios en 30 días</span></li><li><span>Medellín, Colombia</span></li><li><a href="https://wa.me/573001183534?text=Hola%20Da%2B%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 300 118 3534</a></li></ul></div>
-    <div class="legal"><span>© 2026 Da+ Lab</span><span>Sitio de muestra: productos, precios y envíos son de ejemplo. Fotos de ejemplo: Google Flow (IA) y Pexels.</span></div>
+    <div class="legal"><span>© 2026 Da+ Lab</span><span>Fotos: Google Flow (IA) y Pexels.</span></div>
   </div>
   <div class="bigword" data-rv="word" aria-hidden="true"><span style="--i:0">D</span><span style="--i:1">a</span><span class="bp" style="--i:2">+</span><span style="--i:3">L</span><span style="--i:4">a</span><span style="--i:5">b</span></div>
 </footer>
@@ -1772,7 +1772,7 @@ function renderStore(shown) {
     $('#storeHead').className = 'store-head s-' + (filter || 'todo');
     $('#storeKick').textContent = c ? `Tienda — ${c.code} · ${c.tag}` : 'Tienda — Ed. 01';
     $('#storeTitle').innerHTML = chars(title); $('#storeTitle').setAttribute('aria-label', title);
-    $('#storeDesc').innerHTML = (c ? c.d : 'Ropa mujer, ropa hombre y hogar en un solo lugar.') + (!c || inCat(filter).length ? ' <span style="font-size:13px">Productos y precios de ejemplo.</span>' : '');
+    $('#storeDesc').innerHTML = c ? c.d : 'Ropa mujer, ropa hombre y hogar en un solo lugar.';
   }
   $('#chips').innerHTML = [[null, 'Todo', P.filter(enVenta).length], ...order.map(k => [k, CAT[k].n, inCat(k).length || PRONTO])].map(([k, n, cnt]) => `<button data-f="${k || 'todo'}" aria-pressed="${k === filter}"${cnt === PRONTO ? ' class="pr2"' : ''}>${n}<small>${cnt}</small></button>`).join('');
   let list = P.filter(p => enVenta(p) && (!filter || p.cat === filter) && sinTilde(p.n).includes(sinTilde(q.trim())));
@@ -1818,7 +1818,7 @@ function renderCatHead() {
   $('#catCrumb').textContent = c.n;
   $('#catKick').textContent = `${c.code} — ${c.tag}`;
   $('#catTitle').innerHTML = chars(c.n); $('#catTitle').setAttribute('aria-label', c.n);
-  $('#catDesc').innerHTML = esc(c.d) + (all.length ? ' <span>Productos y precios de ejemplo.</span>' : '');
+  $('#catDesc').innerHTML = esc(c.d);
   $('#v-cat').classList.toggle('vacia', !all.length);   // sin productos: se esconden los filtros
   $('#catStats').innerHTML = (all.length ? [['Productos', all.length], ['Desde', fmt(DESDE)], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]] : [['Productos', PRONTO]]).map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('#catPic').innerHTML = `<img src="img/${c.im}.webp" alt="">${CSTK}<span class="flat">${art(c.hero[0], c.hero[1])}</span>`;

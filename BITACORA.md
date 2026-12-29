@@ -898,6 +898,12 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - **Laboratorio:** sus conjuntos usan prendas escondidas; antes de volver a encenderlo (`LAB_ON`) hay que revisar `OUT`.
 - **Probado:** portada, tienda, las tres categorías, tipos vacíos, buscador, orden, enlaces viejos y celular a 375 px. Sin errores en la consola.
 
+### 29/12/2026 00:39 — Fuera los textos de muestra
+> "quítalos" (los avisos "Productos y precios de ejemplo" y "Sitio de muestra")
+
+- Se quitaron de la tienda, de las páginas de categoría y del pie de página, donde solo queda el crédito de las fotos.
+- **Por confirmar:** en cada producto, "Envíos y cambios" todavía termina en "Condiciones de ejemplo", hasta que el cliente confirme las condiciones (envío gratis desde $200.000, si no $12.000, y cambios en 30 días).
+
 ---
 
 ## Cómo se probó
