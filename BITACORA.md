@@ -1016,6 +1016,11 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
   - Camiseta Trazo y Camiseta Dúo: "Tela deportiva liviana que respira", lo mismo que ya decía la descripción. **Por confirmar** la composición exacta.
 - **Precios sin cambios:** camisetas $60.000 y $80.000 personalizada; bóxer $35.000 y $45.000 personalizado.
 
+### 29/12/2026 16:36 — Las camisetas también son de polylicra
+> "también poly-licra"
+
+- Camiseta Trazo y Camiseta Dúo: "Polylicra de alta calidad (poliéster con elastano)" en "Materiales y cuidado", igual que el bóxer. Queda resuelta la composición que faltaba por confirmar.
+
 ---
 
 ## Cómo se probó
