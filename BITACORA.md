@@ -28,7 +28,7 @@ Tienda en línea de ropa (mujer y hombre) y cosas para la casa, hecha en un solo
 | `img/favicon.png` | Ícono de la pestaña. |
 | `img/custom/camiseta-trazo/` | Capas de la Camiseta Trazo para pintarla en vivo (silueta, costura y mapa de luz; frente, espalda y la foto con modelo), sacadas de las fotos del cliente. `frente-azul.webp` y `espalda-azul.webp` son las fotos reales del estándar azul rey con costuras blancas, sin fondo. |
 | `img/custom/camiseta-duo/` | Capas de la Camiseta Dúo (frente y espalda), en dos juegos: `<vista>-<capa>`, sacado de las fotos en negro, cian y blanco, y `<vista>-claro-<capa>`, de las fotos en blanco, rojo y negro. `silueta`, `costura` (aquí, las mangas) y `vivo` (el hilo de la costura recubridora; entre puntada y puntada se ve la tela) son las máscaras para pintarla; `cuerpo` y `mangas`, las que usa el respaldo en SVG; `luz`, el mapa de luz. `negro-cian`, `blanco-rojo` y `rojo-negro` son las fotos reales sin fondo de los tres estándares. |
-| `img/custom/boxer-trazo/` | Capas del Bóxer Trazo (silueta, costura, `pretina` para el elástico, mapa de luz y `frente-fijo`, la etiqueta que no cambia de color), sacadas de la foto del cliente. |
+| `img/custom/boxer-trazo/` | Capas del Bóxer Trazo, frente y espalda (silueta, costura, `pretina` para el elástico, mapa de luz y `fijo`, las marquillas negras que no cambian de color), sacadas de las fotos del cliente. |
 | `img/*.webp` | Fotos de Pexels de la primera versión. Hoy solo se usa `medellin-noche.webp`; el resto lo usan las copias v1 y v2. |
 
 ---
@@ -848,7 +848,7 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - **Mapeo de nuevo, completo**, desde las fotos en negro y cian (`mapeo3.py` en el scratchpad): el cuerpo negro separa mucho mejor la prenda del fondo y las tres partes entre sí. Reemplaza las capas sacadas de las fotos en blanco y rojo, incluida la foto real `blanco-rojo`, que ya no calzaba con la silueta: esa combinación ahora se pinta.
 - **Código:** `vi` en el producto (color de la costura de cada estándar), tercera zona en `CUSTOM[...].zonas` y `vivo` en la combinación. La Trazo y el Bóxer no lo tienen y siguen con dos colores.
 - **Color exacto** (`CUSTOM[...].lienzo`): en pantallas de gama amplia, Chrome mostraba lo pintado más vivo que la muestra (el verde salvia salía verde intenso) y dejaba puntitos en el borde. Viene de los filtros SVG. La Dúo ahora se pinta en un canvas, con `teeView`, y el color es el de la muestra. El SVG queda para la carga y para cuando la página se abre como archivo.
-  - **Pendiente:** la Camiseta Trazo y el Bóxer Trazo siguen con SVG, así que en esas pantallas se ven más vivos. Para pasarlos hay que poner `lienzo: true` y revisar la vista con modelo y el elástico.
+  - La Camiseta Trazo y el Bóxer Trazo seguían con SVG y se veían más vivos en esas pantallas. **Resuelto el 29/12/2026.**
 - **Probado:**
   - los tres estándares y varias personalizadas, de frente y de espalda, y la ficha técnica;
   - precio, mensaje, foto para WhatsApp y enlaces con y sin el tercer color;
@@ -944,6 +944,77 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - **Camiseta Dúo:** el cuerpo y las mangas, porque los dos son tela. Las mangas suman el **cian**, que es el de su estándar 1; en el cuerpo no se ofrece. **Por confirmar** con el cliente.
 - Un enlace viejo con una tela que ya no está abre el estándar 1 y muestra el aviso, igual que en el bóxer.
 - **Probado:** los nueve estándares con su precio, las paletas de cada parte, "Sorpréndeme", enlaces viejos y pasar del estándar 1 de la Dúo a otro cuerpo. Sin errores en la consola.
+
+### 29/12/2026 11:03 — El cian entra en las telas de todas las prendas
+> "el cian debe ir, es el color de la marca"
+
+- `TELAS` pasa a ocho colores: Negro, **Cian**, Blanco, Gris, Azul oscuro, Azul rey, Rojo y Vino tinto. Vale para la Trazo, el cuerpo y las mangas de la Dúo, y el bóxer.
+- El cian no se quita de la lista aunque se cambien los demás.
+- **Probado:** las paletas de las tres prendas, y cada una pintada en cian con su precio. Sin errores en la consola.
+
+### 29/12/2026 11:09 — Color exacto también en la Camiseta Trazo y el Bóxer Trazo
+> "corrige" (el tono más vivo de la Trazo y el bóxer en pantallas de gama amplia)
+
+- **`lienzo: true`** en las dos prendas: la página las pinta en canvas, como la Dúo. Queda resuelto el pendiente del 28/12. El SVG sigue para la carga y para la página abierta como archivo.
+- **Foto con modelo de la Trazo:** `teeView` ahora pone la foto debajo de la ropa pintada. En la miniatura llena el cuadro, como antes.
+- **Medido con tela cian:** el tono más repetido es el mismo en las tres prendas (`#1CC4DC`, el `#00BCD8` con la luz de la foto).
+- **Probado:** estándares y personalizadas, la foto real del azul rey, el modelo, el elástico, "Sorpréndeme" seguido y ancho de celular. Sin errores en la consola.
+
+### 29/12/2026 11:26 — Envíos, tiempos y cambios reales, y nuevo estándar 3 de la Camiseta Trazo
+> "ahora ajustemos la información a algo real como los envíos, los precios"
+> "este va a ser el estándar de la camisa Trazo número 3" (tela vino tinto, costuras blancas)
+
+- **Envío:** $10.000 en Medellín y $15.000 a otras ciudades. Gratis desde $160.000 ("envío gratis desde 160.000"; antes, $200.000).
+- **Entrega, con la transportadora incluida:** color estándar, 2 a 5 días hábiles (1 a 2 para salir y 1 a 3 de camino); personalizada, 6 a 11 (5 a 8 y 1 a 3).
+- **Cambios, lo que pide la ley:** camisetas estándar, 5 días hábiles desde la entrega. Bóxers y personalizadas, solo por defecto o error en el pedido.
+- **Dónde se cambia:** `ENVIO`, `LISTO`, `TRANSPORTE` y `RETRACTO`, antes de la lista de productos. De ahí salen la línea bajo el botón de pedir (`llegaTxt`), "Envíos y cambios" (`condiciones`) y el carrito escondido. La portada y el pie de página están escritos a mano en el HTML.
+- El "Desde" de cada categoría ahora sale del producto más barato, ya no de un número fijo.
+- **Estándar 3 de la Trazo:** vino tinto con costuras blancas, en lugar del azul rey. Foto de tarjeta nueva: `img/ai/camiseta-trazo-2.webp`. El azul rey sigue como tela para personalizar.
+- **Pendiente:** los precios nuevos de las tres prendas; hoy siguen los de antes.
+- **Probado:** los nueve estándares, el tiempo que cambia al personalizar, "Envíos y cambios" en camiseta y bóxer, portada, tienda, pie de página y ancho de celular. Sin errores en la consola.
+
+### 29/12/2026 13:25 — Bóxer Trazo: prenda nueva, con frente y espalda
+> "quiero que este sea nuestro producto de bóxer Trazo, quiero que lo analices, hagas el mapeo nuevamente, está la vista posterior y de frente, la marquilla déjala negra" · "por cierto ese es el estándar número 1"
+
+- **Mapeo desde cero** con las dos fotos del cliente (pierna larga, elástico ancho acanalado). Reemplaza el bóxer anterior. Lienzo de 1000 × 960.
+- **Vista de espalda nueva:** costura del centro, arco de la entrepierna y marquilla "Da+". La galería queda en Frente, Espalda y Ficha técnica.
+- **Marquillas siempre negras** (la de cuidado, adentro, y la "Da+", atrás), con cualquier tela o elástico. El "+" va en el cian de la marca (`#00BCD8`).
+- **Elástico:** negro o blanco, como antes, y ahora conserva el acanalado de la foto.
+- **Luz:** la tela es negra y pareja, así que se suavizó el grano, se emparejó la luz general y se quitó el filo brillante del contorno. Sin eso, los colores claros salían con nubes.
+- **Estándar 1:** negro con costuras cian y elástico negro, el de la foto. Se pinta con las capas, no con la foto, para que el cian sea el de la marca (el de la foto es más claro, cerca de `#02DCF6`). Los estándares 2 y 3 siguen con sus colores.
+- **También cambió:** las dos fotos de la tarjeta, la de la portada, el dibujo de la ficha técnica (pierna larga y costuras nuevas) y la foto para WhatsApp, que ahora lleva frente y espalda.
+- **Probado:** estándares y personalizados de frente y espalda, los dos elásticos, el SVG de respaldo, la foto para WhatsApp (la de la Camiseta Trazo sigue igual), portada, tienda y ancho de celular. Sin errores en la consola.
+
+### 29/12/2026 13:25 — Tarjetas: al pasar el mouse, siempre otro estándar de frente
+> "me gusta que cuando paso el mouse por las cards de los productos cambia del estándar 1 al otro estándar, asegúrate que sea así, no que muestra la parte posterior"
+
+- La única que mostraba la espalda era la Camiseta Dúo. `img/ai/camiseta-duo-2.webp` ahora es el frente del estándar 3 (rojo con mangas negras), con la foto del cliente.
+- **Regla:** `img/ai/<producto>.webp` es el estándar 1 de frente y `<producto>-2.webp` es el estándar 3 de frente. Si cambia uno de esos estándares, hay que rehacer su foto.
+- En computador, la segunda foto se carga de una vez (`CON_MOUSE`). Antes se pedía al pasar el mouse y el primer cambio podía verse tarde. En el celular no se descarga.
+
+### 29/12/2026 13:28 — Bóxer Trazo: se intercambian los estándares 2 y 3
+> "cambia el orden del estándar 2 de bóxer, que sea el 3, y viceversa"
+
+- **Orden nuevo:** 1, negro con costuras cian; 2, negro con costuras vino tinto; 3, vino tinto con costuras negras. Los tres con elástico negro.
+- `img/ai/boxer-trazo-2.webp`, la foto que sale al pasar el mouse, ahora es la del nuevo estándar 3 (vino tinto con costuras negras).
+
+### 29/12/2026 13:48 — Portada: prendas más pequeñas dentro de la cruz
+> "ahora en la cruz principal que las imágenes sean más pequeñas para que el producto se vea más"
+
+- Se rehicieron las tres fotos (`img/ai/hero-trazo.webp`, `hero-duo.webp`, `hero-boxer.webp`), ahora de 1080 × 1080. La cruz y su código no cambian.
+- **Cómo se ubican.** La cruz muestra el 86 % del centro de la foto (`.px-in` va con `inset:-8%`), con brazos del 38 %. Las mangas van en los brazos y el cuerpo en el tramo vertical:
+  - Trazo: el modelo de cuerpo entero, de la cabeza al borde de la camiseta, sin la segunda figura (la de espalda). Mismo fondo que las otras dos;
+  - Dúo: 68 % del ancho de la cruz, antes casi todo;
+  - Bóxer: 55 %, antes 93 %.
+- La Dúo y el Bóxer llevan una sombra suave debajo.
+
+### 29/12/2026 16:30 — Materiales de cada prenda y precios confirmados
+> "deja esos precios" · "en materiales y cuidado, especificar los materiales. Bóxers: polylicra de alta calidad"
+
+- **"Materiales y cuidado"** ahora tiene dos partes, Materiales y Cuidado. El texto sale del campo nuevo `mat` de cada producto; los que no lo tienen siguen mostrando solo el cuidado.
+  - Bóxer Trazo: "Polylicra de alta calidad (poliéster con elastano). Elástico en la cintura y costuras en hilo de color."
+  - Camiseta Trazo y Camiseta Dúo: "Tela deportiva liviana que respira", lo mismo que ya decía la descripción. **Por confirmar** la composición exacta.
+- **Precios sin cambios:** camisetas $60.000 y $80.000 personalizada; bóxer $35.000 y $45.000 personalizado.
 
 ---
 

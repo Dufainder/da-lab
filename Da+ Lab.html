@@ -619,6 +619,7 @@ html.has-rail #cChips{display:none}
 .lz{position:relative;width:100%;height:100%}   /* prenda pintada en canvas (CUSTOM.lienzo), encima de la de SVG */
 .lz canvas{position:absolute;inset:0;object-fit:contain}
 .lz .lz-old{filter:none}
+.pv-thumbs .lz canvas.tee-foto{object-fit:cover}   /* la foto del modelo llena la miniatura, como en la de SVG */
 .pv-thumbs .tee{filter:none;padding:5px}
 .tee.tee-foto,.pv-thumbs .tee-foto{filter:none;padding:0}
 .pm-foto{background:#FEFEFE}   /* la foto del modelo se ve entera; lo que sobra del marco toma el blanco de su fondo */
@@ -636,6 +637,7 @@ html.has-rail #cChips{display:none}
 @keyframes mixIn{from{opacity:0;transform:translateY(-10px)}}
 .wa-foto{width:100%;min-height:52px;margin:-14px 0 28px;font-size:15px;gap:10px}
 .wa-foto svg{width:21px;height:21px;flex:none}
+.llega{margin:-12px 0 26px;font-size:14px;color:var(--mute)}.llega b{color:var(--ink)}
 #dfoot .wa-foto{margin:10px 0 0}
 .mix{margin:0 0 26px;padding:18px 18px 6px;border-radius:24px;background:var(--panel)}
 .mix-k{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:0 0 14px;font-size:12px;color:var(--mute)}
@@ -846,7 +848,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
         <a class="btn big mag" href="#tienda"><span>Comprar ahora</span><span class="ar" aria-hidden="true">↓</span></a>
         <a class="btn big alt mag" href="#laboratorio" data-lab-only>Arma tu conjunto</a>
       </div>
-      <ul class="perks"><li>Envío gratis desde $200.000</li><li>Cambios en 30 días</li><li>Hecho en Medellín</li></ul>
+      <ul class="perks"><li>Envíos a toda Colombia</li><li>Gratis desde $160.000</li><li>Hecho en Medellín</li></ul>
     </div>
     <div class="h-vis" id="hVis" role="region" aria-roledescription="carrusel" aria-label="Productos destacados">
       <div class="h-stage"><a class="px-wrap" id="pxWrap" href="#producto-camiseta-trazo" data-cursor="Ver" aria-label="Ver producto destacado"><div class="px" id="px"><div class="px-in" id="pxIn"></div></div></a>
@@ -1024,7 +1026,7 @@ html[data-vt=grid]::view-transition-group(*){animation-duration:.6s;animation-ti
   <div class="wrap foot-in">
     <div><a class="logo" href="#inicio" aria-label="Da+ Lab, inicio"><img class="logo-mk" src="img/logo-da-blanco.png" alt="" width="433" height="240"><span>Lab</span></a><p style="max-width:34ch">De ti, da todo. Ropa y hogar en ediciones cortas, desde Medellín, Colombia.</p></div>
     <div><h3>Comprar</h3><ul><li><a href="#ropa-mujer">Ropa mujer</a></li><li><a href="#ropa-hombre">Ropa hombre</a></li><li><a href="#hogar">Hogar</a></li><li><a href="#tienda">Toda la tienda</a></li><li data-lab-only><a href="#laboratorio">Laboratorio: arma tu conjunto</a></li></ul></div>
-    <div><h3>Ayuda</h3><ul><li><span>Envío gratis desde $200.000</span></li><li><span>Cambios en 30 días</span></li><li><span>Medellín, Colombia</span></li><li><a href="https://wa.me/573001183534?text=Hola%20Da%2B%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 300 118 3534</a></li></ul></div>
+    <div><h3>Ayuda</h3><ul><li><span>Envío: $10.000 en Medellín, $15.000 a otras ciudades</span></li><li><span>Gratis desde $160.000</span></li><li><span>Cambios: 5 días hábiles en camisetas estándar</span></li><li><span>Medellín, Colombia</span></li><li><a href="https://wa.me/573001183534?text=Hola%20Da%2B%2C%20quiero%20informaci%C3%B3n" target="_blank" rel="noopener">WhatsApp 300 118 3534</a></li></ul></div>
     <div class="legal"><span>© 2026 Da+ Lab</span><span>Fotos: Google Flow (IA) y Pexels.</span></div>
   </div>
   <div class="bigword" data-rv="word" aria-hidden="true"><span style="--i:0">D</span><span style="--i:1">a</span><span class="bp" style="--i:2">+</span><span style="--i:3">L</span><span style="--i:4">a</span><span style="--i:5">b</span></div>
@@ -1061,13 +1063,13 @@ let tzId = 'camiseta-trazo';                        // …y la prenda a la que p
 /* Capas de cada prenda personalizable: img/custom/<id>/, 1000 px de ancho y h de alto. Por vista:
    sil, la máscara de lo que se pinta; foto, la foto completa va debajo y solo se pinta la ropa (la del modelo);
    pre, la máscara del elástico, que se pinta de un solo color (pretina: los colores que se ofrecen); fijo, lo que no cambia
-   de color y va encima (la etiqueta del bóxer). o: Personalizada / Personalizado.
+   de color y va encima (las marquillas del bóxer, siempre negras). o: Personalizada / Personalizado.
    zonas: cómo se llaman las partes que se pintan (por omisión Tela y Costuras; la tercera, si la hay, es el vivo: la costura
    raglán de la Camiseta Dúo, del cuello a la axila); z2: cómo se sombrea la segunda
    ('tela' si es tela, como las mangas; por omisión 'costura', que es hilo). Con z2: 'tela' cada parte se pinta con su propia
    máscara, <vista>-cuerpo, <vista>-mangas y <vista>-vivo: Chrome deja puntitos sueltos en el borde si una máscara va dentro de otra.
-   telas: los colores de tela que se consiguen (nombres de PAL); mangas: los de la segunda zona cuando también es tela (en
-   la Dúo se suma el cian, que es el de las mangas de su estándar 1). Sin la lista, cualquiera de la paleta o uno libre, como en los hilos.
+   telas: los colores de tela que se consiguen (nombres de PAL); mangas: los de la segunda zona cuando también es tela
+   (la Dúo). Sin la lista, cualquiera de la paleta o uno libre, como en los hilos.
    lienzo: la página del producto la pinta en un canvas. Con los filtros SVG, en pantallas de gama amplia Chrome muestra los colores
    más vivos que la muestra y deja puntitos en el borde. El SVG queda para la carga y para la página abierta como archivo, donde
    el canvas no puede leer las imágenes.
@@ -1075,17 +1077,18 @@ let tzId = 'camiseta-trazo';                        // …y la prenda a la que p
    los muy oscuros (negro, azul oscuro), que toman la luz de la foto negra.
    real: fotos de verdad de una combinación ('#tela|#costura', y '|#vivo' si lo tiene → sufijo del archivo); las vistas con real: true las muestran
    encima de lo pintado cuando se elige esa combinación (<vista>-<sufijo>.webp, recortada y del mismo tamaño que las capas) */
-const TELAS = ['Negro', 'Blanco', 'Gris', 'Azul oscuro', 'Azul rey', 'Rojo', 'Vino tinto'];   // las telas que se consiguen, las mismas para todas las prendas
+const TELAS = ['Negro', 'Cian', 'Blanco', 'Gris', 'Azul oscuro', 'Azul rey', 'Rojo', 'Vino tinto'];   // las telas que se ofrecen, las mismas para todas las prendas. El cian va siempre: es el color de la marca
 const CUSTOM = {
-  'camiseta-trazo': {telas: TELAS, h: 1094, o: 'a', real: {'#2747b8|#ffffff': 'azul'}, vistas: [
+  'camiseta-trazo': {telas: TELAS, h: 1094, o: 'a', lienzo: true, real: {'#2747b8|#ffffff': 'azul'}, vistas: [
     {v: 'frente', sil: 'silueta', n: 'Frente', ver: 'Ver de frente', al: 'de frente', real: true},
     {v: 'espalda', sil: 'silueta', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', real: true},
     {v: 'modelo', sil: 'ropa', n: 'En el modelo', ver: 'Ver en el modelo', al: 'puesta en un modelo, de frente y de espalda', foto: true}]},
-  'camiseta-duo': {telas: TELAS, mangas: [...TELAS, 'Cian'], h: 1094, o: 'a', zonas: ['Cuerpo', 'Mangas', 'Costuras'], z2: 'tela', lienzo: true, claro: true, real: {'#141414|#00bcd8|#ffffff': 'negro-cian', '#ffffff|#d7263d|#141414': 'blanco-rojo', '#d7263d|#141414|#ffffff': 'rojo-negro'}, vistas: [
+  'camiseta-duo': {telas: TELAS, mangas: TELAS, h: 1094, o: 'a', zonas: ['Cuerpo', 'Mangas', 'Costuras'], z2: 'tela', lienzo: true, claro: true, real: {'#141414|#00bcd8|#ffffff': 'negro-cian', '#ffffff|#d7263d|#141414': 'blanco-rojo', '#d7263d|#141414|#ffffff': 'rojo-negro'}, vistas: [
     {v: 'frente', sil: 'silueta', n: 'Frente', ver: 'Ver de frente', al: 'de frente', real: true},
     {v: 'espalda', sil: 'silueta', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', real: true}]},
-  'boxer-trazo': {h: 818, o: 'o', telas: TELAS, pretina: [['Negro', '#141414'], ['Blanco', '#ffffff']], vistas: [
-    {v: 'frente', sil: 'silueta', pre: 'pretina', n: 'Frente', ver: 'Ver de frente', al: 'de frente', fijo: true}]}
+  'boxer-trazo': {h: 960, o: 'o', telas: TELAS, lienzo: true, pretina: [['Negro', '#141414'], ['Blanco', '#ffffff']], vistas: [
+    {v: 'frente', sil: 'silueta', pre: 'pretina', n: 'Frente', ver: 'Ver de frente', al: 'de frente', fijo: true},
+    {v: 'espalda', sil: 'silueta', pre: 'pretina', n: 'Espalda', ver: 'Ver de espalda', al: 'de espalda', fijo: true}]}
 };
 const tzDir = id => `img/custom/${id}/`;
 const tzVista = (p, v) => CUSTOM[p.id].vistas.find(w => w.v === v);
@@ -1196,7 +1199,7 @@ function teePaint(svgs, m, p = byId[curProd]) {   // cambia los colores de las c
 }
 /* La prenda en canvas (CUSTOM.lienzo): se pinta con teeView, igual que la foto para WhatsApp, y se funde con la anterior */
 const lzOn = p => !!CUSTOM[p.id].lienzo && location.protocol.startsWith('http');
-const lzBox = (p, v, px, svg) => lzOn(p) ? `<div class="lz">${svg}<canvas class="tee" data-lz="${v}" width="${px}" height="${Math.round(px * CUSTOM[p.id].h / 1000)}" aria-hidden="true"></canvas></div>` : svg;
+const lzBox = (p, v, px, svg) => lzOn(p) ? `<div class="lz">${svg}<canvas class="tee${tzVista(p, v).foto ? ' tee-foto' : ''}" data-lz="${v}" width="${px}" height="${Math.round(px * CUSTOM[p.id].h / 1000)}" aria-hidden="true"></canvas></div>` : svg;
 let lzN = 0;
 async function lzPaint(p, m) {
   const id = ++lzN;
@@ -1225,17 +1228,17 @@ const loadImg = src => new Promise((ok, no) => { const im = new Image(); im.onlo
 const tzPix = {};
 async function tzData(p, v, J = '') {   // píxeles del mapa de luz y de las máscaras de una vista, más su parte fija (se cargan una vez)
   const key = p.id + '/' + v + J; if (tzPix[key]) return tzPix[key];
-  const H = CUSTOM[p.id].h, w = tzVista(p, v), D = tzDir(p.id) + v, ns = ['luz', w.sil, 'costura', ...(w.pre ? [w.pre] : []), ...(p.vi ? ['vivo'] : [])];
+  const H = CUSTOM[p.id].h, w = tzVista(p, v), D = tzDir(p.id) + v, fondo = w.foto ? await loadImg(`${D}-foto.webp`) : null, ns = ['luz', w.sil, 'costura', ...(w.pre ? [w.pre] : []), ...(p.vi ? ['vivo'] : [])];
   const [fijo, ...ims] = await Promise.all([w.fijo ? loadImg(`${D}-fijo.webp`) : null, ...ns.map(n => loadImg(`${D}-${J}${n}.webp`))]);
   const cv = document.createElement('canvas'); cv.width = 1000; cv.height = H;
   const x = cv.getContext('2d', {willReadFrequently: true});
   const px = ims.map((im, j) => { x.clearRect(0, 0, 1000, H); x.drawImage(im, 0, 0, 1000, H); const d = x.getImageData(0, 0, 1000, H).data, o = new Uint8Array(d.length / 4); for (let i = 0; i < o.length; i++) o[i] = d[i * 4 + (j ? 3 : 0)]; return o; });   // de la luz, el gris; de las máscaras, la transparencia
-  return tzPix[key] = {luz: px[0], sil: px[1], cos: px[2], pre: w.pre && px[3], viv: p.vi && px[px.length - 1], fijo};
+  return tzPix[key] = {luz: px[0], sil: px[1], cos: px[2], pre: w.pre && px[3], viv: p.vi && px[px.length - 1], fijo, fondo};
 }
-async function teeView(p, v, m) {   // la prenda pintada, sin fondo (o su foto de verdad, si esa combinación la tiene)
+async function teeView(p, v, m) {   // la prenda pintada, sin fondo (o su foto de verdad, si esa combinación la tiene); la vista con modelo sale con su foto completa
   const rf = tzReal(p, v, m);
   if (rf) { const im = await loadImg(`${tzDir(p.id)}${v}-${rf}.webp`), cv = document.createElement('canvas'); cv.width = 1000; cv.height = CUSTOM[p.id].h; cv.getContext('2d').drawImage(im, 0, 0, 1000, cv.height); return cv; }
-  const H = CUSTOM[p.id].h, {luz, sil, cos, pre, viv, fijo} = await tzData(p, v, tzClaro(p, m)), rt = tzRamp(m.tela, 'tela', 256), rc = tzRamp(m.costura, z2(p), 256);
+  const H = CUSTOM[p.id].h, {luz, sil, cos, pre, viv, fijo, fondo} = await tzData(p, v, tzClaro(p, m)), rt = tzRamp(m.tela, 'tela', 256), rc = tzRamp(m.costura, z2(p), 256);
   const rp = pre && m.pretina ? tzRamp(m.pretina, 'tela', 256) : null, rv = viv ? tzRamp(m.vivo, 'tela', 256) : null;
   const cv = document.createElement('canvas'); cv.width = 1000; cv.height = H;
   const x = cv.getContext('2d'), im = x.createImageData(1000, H), o = im.data;
@@ -1245,6 +1248,7 @@ async function teeView(p, v, m) {   // la prenda pintada, sin fondo (o su foto d
     o[i + 3] = 255 * al;
   }
   x.putImageData(im, 0, 0);
+  if (fondo) { x.globalCompositeOperation = 'destination-over'; x.drawImage(fondo, 0, 0, 1000, H); x.globalCompositeOperation = 'source-over'; }   // la foto del modelo, debajo de la ropa pintada
   if (fijo) x.drawImage(fijo, 0, 0, 1000, H);   // lo fijo (la etiqueta) encima
   return cv;
 }
@@ -1255,7 +1259,7 @@ async function teeCard({p, m, size, qty}) {   // 1080 × 1080: las vistas sin mo
   const [logo, , , ...vis] = await Promise.all([loadImg('img/logo-da.png').catch(() => null), document.fonts.load('800 60px Archivo').catch(() => null), document.fonts.load('500 20px "IBM Plex Mono"').catch(() => null), ...vs.map(w => teeView(p, w.v, m))]);
   x.fillStyle = '#E4EDF0'; x.fillRect(0, 0, W, W);
   x.save(); x.shadowColor = 'rgba(11,31,42,.24)'; x.shadowBlur = 36; x.shadowOffsetY = 18;
-  if (vis.length > 1) { x.drawImage(vis[0], 22, 128, 520, 569); x.drawImage(vis[1], 538, 128, 520, 569); }
+  if (vis.length > 1) { const h = Math.round(.52 * H), y = 128 + (569 - h) / 2; x.drawImage(vis[0], 22, y, 520, h); x.drawImage(vis[1], 538, y, 520, h); }
   else { const k = Math.min(.96, 600 / H), w = 1000 * k, h = H * k; x.drawImage(vis[0], (W - w) / 2, 128 + (600 - h) / 2, w, h); }
   x.restore();
   if (logo) x.drawImage(logo, 60, 42, 130, 72);
@@ -1285,7 +1289,18 @@ async function shareTee(items, text) {   // abre el menú de compartir con las f
   } catch (e) { if (!e || e.name !== 'AbortError') toast('No se pudo abrir el menú de compartir. Usa “Pedir por WhatsApp”.'); }
 }
 const ROPA = ['S','M','L','XL'];   // por ahora toda la ropa va de S a XL
-const DESDE = 35000;              // precio "desde" que se muestra en la cabecera de todas las categorías
+/* Condiciones de venta: cambiarlas aquí las cambia en toda la página. Precios de envío en pesos; tiempos en días hábiles */
+const ENVIO = {medellin: 10000, nacional: 15000, gratis: 160000};
+const LISTO = {estandar: [1, 2], personalizado: [5, 8]}, TRANSPORTE = [1, 3];   // lo que tarda en salir, y lo que tarda la transportadora
+const RETRACTO = 5;                // días hábiles para cambiar o devolver una camiseta estándar
+const llegaEn = std => { const a = LISTO[std ? 'estandar' : 'personalizado']; return `${a[0] + TRANSPORTE[0]} a ${a[1] + TRANSPORTE[1]} días hábiles`; };
+const llegaTxt = std => `${std ? 'Te llega' : 'Lo hacemos para ti y te llega'} en <b>${llegaEn(std)}</b>. Envío: ${fmt(ENVIO.medellin)} en Medellín y ${fmt(ENVIO.nacional)} a otras ciudades.`;
+function condiciones(p) {   // "Envíos y cambios" de cada producto
+  const o = CUSTOM[p.id]?.o || 'a', defecto = 'si llega con un defecto o no es lo que pediste';
+  return `<p><b>Envío.</b> ${fmt(ENVIO.medellin)} en Medellín y ${fmt(ENVIO.nacional)} a otras ciudades de Colombia. Gratis en compras desde ${fmt(ENVIO.gratis)}.</p>
+    <p><b>Entrega.</b> Color estándar: ${llegaEn(true)}. ${p.custom ? `Personalizad${o}: ${llegaEn(false)}, porque l${o === 'o' ? 'o' : 'a'} hacemos para ti. ` : ''}El tiempo ya incluye el de la transportadora.</p>
+    <p><b>Cambios.</b> ${p.t === 'boxer' || p.t === 'intima' ? `Por higiene, la ropa interior solo se cambia ${defecto}.` : `Color estándar: tienes ${RETRACTO} días hábiles desde que te llega para cambiarla o devolverla, sin uso y con la etiqueta; el envío de vuelta va por tu cuenta.${p.custom ? ` Personalizada: solo se cambia ${defecto}.` : ''}`}</p>`;
+}
 const szPick = {};               // talla elegida por prenda en las tarjetas
 const CAT = {
   mujer: {n:'Ropa mujer', h:'ropa-mujer', tag:'Diario · Oficina · Fin de semana', code:'M-01', d:'Vestidos, blusas, pantalones, faldas y ropa interior para el día a día.', hero:['vestido','Hielo'], im:'ai/cat-mujer'},
@@ -1299,12 +1314,12 @@ const P = [
   {id:'falda-ola', n:'Falda Ola', cat:'mujer', t:'falda', p:139000, c:['Tinta','Arena','Hielo'], d:'Midi, con pliegues que se mueven al caminar y pretina elástica atrás.'},
   {id:'buzo-calma', n:'Buzo Calma', cat:'mujer', t:'hoodie', p:179000, c:['Arena','Hielo','Tinta'], d:'Oversize, felpa por dentro y capota amplia. Para los días de calma.'},
   {id:'camisa-lino', n:'Camisa Lino', cat:'hombre', t:'camisa', p:159000, c:['Arena','Hielo','Gris'], tag:'Nuevo', d:'Lino y algodón, cuello clásico y botones de concha. Se arruga bonito.'},
-  {id:'camiseta-trazo', n:'Camiseta Trazo', cat:'hombre', t:'tee', p:60000, pp:80000, c:['Negro','Negro','Azul rey'], cos:['Cian','Verde salvia','Blanco'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, mangas raglán y costuras a contraste. Viene en tres colores, o personalízala: tú eliges el color de la tela y el de las costuras.'},
-  {id:'camiseta-duo', n:'Camiseta Dúo', cat:'hombre', t:'tee', ft:'raglan', p:60000, pp:80000, c:['Negro','Blanco','Rojo'], cos:['Cian','Rojo','Negro'], vi:['Blanco','Negro','Blanco'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, cuello redondo, mangas raglán de otro color y costura recubridora a contraste del cuello a la axila. Viene en tres combinaciones, o personalízala: tú eliges el color del cuerpo, el de las mangas y el de las costuras.'},
+  {id:'camiseta-trazo', n:'Camiseta Trazo', cat:'hombre', t:'tee', p:60000, pp:80000, c:['Negro','Negro','Vino tinto'], cos:['Cian','Verde salvia','Blanco'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, mangas raglán y costuras a contraste. Viene en tres colores, o personalízala: tú eliges el color de la tela y el de las costuras.', mat:'Tela deportiva liviana que respira. Costuras en hilo de color.'},
+  {id:'camiseta-duo', n:'Camiseta Dúo', cat:'hombre', t:'tee', ft:'raglan', p:60000, pp:80000, c:['Negro','Blanco','Rojo'], cos:['Cian','Rojo','Negro'], vi:['Blanco','Negro','Blanco'], tag:'Hazla tuya', custom:true, d:'Tela deportiva liviana que respira, cuello redondo, mangas raglán de otro color y costura recubridora a contraste del cuello a la axila. Viene en tres combinaciones, o personalízala: tú eliges el color del cuerpo, el de las mangas y el de las costuras.', mat:'Tela deportiva liviana que respira, en el cuerpo y en las mangas. Costura recubridora en hilo de color.'},
   {id:'pantalon-chino', n:'Pantalón Chino', cat:'hombre', t:'pantalon', p:179000, c:['Arena','Gris','Hielo'], d:'Algodón con un toque de elastano, bota recta y bolsillos profundos.'},
   {id:'bermuda-puerto', n:'Bermuda Puerto', cat:'hombre', t:'shorts', p:109000, c:['Hielo','Arena','Gris'], d:'Largo a la rodilla, pretina con cordón y bolsillos laterales.'},
   {id:'buzo-norte', n:'Buzo Norte', cat:'hombre', t:'hoodie', p:189000, c:['Gris','Arena','Hielo'], d:'Felpa por dentro, capota con cordón y bolsillo canguro.'},
-  {id:'boxer-trazo', n:'Bóxer Trazo', cat:'hombre', t:'boxer', p:35000, pp:45000, c:['Negro','Vino tinto','Negro'], cos:['Cian','Negro','Vino tinto'], el:['Negro','Negro','Negro'], tag:'Hazlo tuyo', custom:true, d:'Tela deportiva de poliéster con elastano, pierna larga que no se sube y costuras a contraste. Viene en tres colores, o personalízalo: tú eliges el color de la tela y el de las costuras.'},
+  {id:'boxer-trazo', n:'Bóxer Trazo', cat:'hombre', t:'boxer', p:35000, pp:45000, c:['Negro','Negro','Vino tinto'], cos:['Cian','Vino tinto','Negro'], el:['Negro','Negro','Negro'], tag:'Hazlo tuyo', custom:true, d:'Tela deportiva de poliéster con elastano, pierna larga que no se sube y costuras a contraste. Viene en tres colores, o personalízalo: tú eliges el color de la tela y el de las costuras.', mat:'Polylicra de alta calidad (poliéster con elastano). Elástico en la cintura y costuras en hilo de color.'},
   {id:'manta-pausa', n:'Manta Pausa', cat:'hogar', t:'manta', p:189000, c:['Arena','Hielo','Magenta'], d:'Tejida en algodón, 130 × 170 cm. Para el sofá, la cama o la siesta del domingo.'},
   {id:'cojin-mas', n:'Cojín Más', cat:'hogar', t:'cojin', p:69000, c:['Hielo','Arena','Magenta'], tag:'Nuevo', d:'45 × 45 cm, funda con cremallera oculta y el + bordado.'},
   {id:'taza-da', n:'Taza Da+', cat:'hogar', t:'taza', p:49000, c:['Hielo','Arena','Magenta'], d:'Cerámica de 350 ml. Va al microondas y al lavaplatos.'},
@@ -1355,7 +1370,7 @@ function art(t, name, draw, at, cos, pre, viv) {   // cos: color de las costuras
     shorts: () => F('M56 50 L144 50 L156 150 L110 158 L100 110 L90 158 L44 150 Z') + F('M56 50 L144 50 L146 66 L54 66 Z', sh) + L('M96 66 L93 86 M104 66 L107 86') + S('M47 142 L89 149') + S('M153 142 L111 149') + S('M100 66 V110'),
     intima: () => L('M76 36 L70 12') + L('M124 36 L130 12') + F('M60 88 Q63 58 76 34 Q94 52 100 82 Z') + F('M140 88 Q137 58 124 34 Q106 52 100 82 Z') + S('M67 84 Q70 60 77 44') + S('M133 84 Q130 60 123 44') + F('M56 84 Q100 92 144 84 L146 104 Q100 112 54 104 Z') + F('M56 84 Q100 92 144 84 L146 104 Q100 112 54 104 Z', 'rgba(0,0,0,.24)') + logo(100, 102, 9, '#fff', 'middle')
       + F('M54 124 Q100 130 146 124 L150 146 Q122 152 110 204 L90 204 Q78 152 50 146 Z') + F('M54 124 Q100 130 146 124 L147 138 Q100 144 53 138 Z', 'rgba(0,0,0,.24)') + S('M53 150 Q80 156 88 198') + S('M147 150 Q120 156 112 198') + S('M92 200 H108'),
-    boxer: () => F('M54 66 L146 66 L150 156 L114 166 L100 128 L86 166 L50 156 Z') + F('M54 66 L146 66 L146 88 L54 88 Z', pre || 'rgba(0,0,0,.28)') + (pre ? '' : logo(100, 82, 13, '#fff', 'middle')) + S('M86 88 Q100 136 114 88') + S('M52 148 L86 157') + S('M148 148 L114 157'),
+    boxer: () => F('M52 48 L148 48 L155 178 L109 182 L100 128 L91 182 L45 178 Z') + F('M52 48 L148 48 L149.2 70 L50.8 70 Z', pre || 'rgba(0,0,0,.28)') + (pre ? '' : logo(100, 64, 13, '#fff', 'middle')) + S('M51 74 H149') + S('M85 77 Q77 110 98 124') + S('M115 77 Q123 110 102 124') + S('M82 104 Q68 124 65 179') + S('M118 104 Q132 124 135 179') + S('M46 170 L89 174') + S('M154 170 L111 174'),
     top: () => F('M70 60 L76 26 L86 26 L88 54 Q100 78 112 54 L114 26 L124 26 L130 60 L144 150 L56 150 Z') + F('M58 128 L142 128 L144 150 L56 150 Z', sh) + S('M58 132 H142') + S('M80 30 L82 56') + S('M120 30 L118 56'),
     manta: () => F('M30 70 H170 Q176 70 176 76 V178 Q176 184 170 184 H30 Q24 184 24 178 V76 Q24 70 30 70 Z') + F('M24 108 H176 V146 H24 Z', 'rgba(0,0,0,.08)') + S('M24 108 H176') + S('M24 146 H176') + Array.from({length: 18}, (_, i) => L(`M${32 + i * 8} 184 V198`)).join('') + S('M60 84 v12 M54 90 h12 M140 160 v12 M134 166 h12'),
     cojin: () => F('M38 54 Q100 40 162 54 Q176 110 162 166 Q100 180 38 166 Q24 110 38 54 Z') + S('M46 62 Q100 50 154 62 Q166 110 154 158 Q100 170 46 158 Q34 110 46 62 Z') + F('M92 84 H108 V100 H124 V116 H108 V132 H92 V116 H76 V100 H92 Z', acc),
@@ -1387,12 +1402,13 @@ const PLUS = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"
 const stdBg = m => m.vivo ? `radial-gradient(circle,${m.tela} 0 34%,${m.vivo} 37% 43%,${m.costura} 46% 64%,${m.tela} 67%)` : `radial-gradient(circle,${m.tela} 0 40%,${m.costura} 43% 62%,${m.tela} 65%)`;   // tela con el anillo de la costura
 const colName = (p, i) => p.custom ? `${p.c[i]}/${p.cos[i].toLowerCase()}` : p.c[i];   // la personalizable: tela/costura
 const colBg = (p, i) => p.custom ? stdBg(stdMix(p, i)) : COL[p.c[i]];
+const CON_MOUSE = matchMedia('(hover:hover)').matches;   // con mouse, la segunda foto (otro estándar, de frente) se carga de una vez: lazy no la pide hasta que se destapa
 function card(p, i = 0, shown) {
   const c = colName(p, pick[p.id]);
   return `<article class="card${shown ? ' in' : ''}" data-id="${p.id}" data-rv style="--i:${i % 4}">
     <a class="card-art bg-${p.cat}" href="#producto-${p.id}" aria-label="Ver ${esc(p.n)}" data-cursor="Ver" draggable="false">
       <img class="im1" src="${img(p)}" alt="" loading="lazy" decoding="async" draggable="false">
-      <img class="im2" src="${img(p, 2)}" alt="" loading="lazy" decoding="async" draggable="false">
+      <img class="im2" src="${img(p, 2)}" alt="" loading="${CON_MOUSE ? 'eager' : 'lazy'}" decoding="async" draggable="false">
       <span class="flat">${art(artT(p), p.c[pick[p.id]], false, null, p.cos?.[pick[p.id]], p.el && COL[p.el[pick[p.id]]], p.vi?.[pick[p.id]])}</span>
       ${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="mono cnum">${ref(p)}</span>
     </a>
@@ -1693,7 +1709,7 @@ try {   // lo guardado con colores o tallas que ya no se ofrecen pasa al primer 
     .reduce((a, x) => { const h = a.find(y => y.id === x.id && y.color === x.color && y.size === x.size); if (h) h.qty += x.qty; else a.push(x); return a; }, []);
 } catch (e) { cart = []; }
 const save = () => { try { localStorage.setItem('daLabCart', JSON.stringify(cart)); } catch (e) {} };
-const FREE = 200000, SHIP = 12000;
+const FREE = ENVIO.gratis, envioTxt = sub => sub >= FREE ? 'Gratis' : `${fmt(ENVIO.medellin)} en Medellín, ${fmt(ENVIO.nacional)} a otras ciudades`;
 let checkout = false, barW = 0;
 function addItem(id, ci, size, qty = 1, quiet, mix) {
   const p = byId[id];
@@ -1719,7 +1735,7 @@ function renderCart() {
     $('#dfoot').innerHTML = '';
     return;
   }
-  const ship = sub >= FREE ? 0 : SHIP, w = Math.min(100, sub / FREE * 100);
+  const w = Math.min(100, sub / FREE * 100);
   $('#dTitle').textContent = checkout ? 'Revisa tu pedido' : 'Tu carrito';
   $('#items').innerHTML = cart.map((x, i) => { const p = byId[x.id]; return `<div class="it" style="--i:${i}">
     <div class="mini bg-${p.cat}">${x.mix ? teeStack(p, tzV0(p), x.mix) : `<img src="${img(p)}" alt="">`}</div>
@@ -1731,17 +1747,17 @@ function renderCart() {
     ${left > 0 ? `<p class="ship">Te faltan ${fmt(left)} para el envío gratis.</p>` : `<p class="ship">Tu envío es gratis.</p>`}
     <div class="bar"><i id="shipBar" style="width:${barW}%"></i></div>
     <div class="row"><span>Subtotal</span><span>${fmt(sub)}</span></div>
-    <div class="row"><span>Envío</span><span>${ship ? fmt(ship) : 'Gratis'}</span></div>
-    <div class="row tot"><span>Total</span><span>${fmt(sub + ship)}</span></div>
+    <div class="row"><span>Envío</span><span>${envioTxt(sub)}</span></div>
+    <div class="row tot"><span>${sub >= FREE ? 'Total' : 'Total sin envío'}</span><span>${fmt(sub)}</span></div>
     ${checkout
-      ? `<p class="ship">El pago en línea todavía no está conectado: envíanos el pedido por WhatsApp y te confirmamos el pago y el envío.</p><a class="btn wa" href="${waUrl(orderMsg(sub, ship))}" target="_blank" rel="noopener">${WA_IC}<span>Enviar pedido por WhatsApp</span></a>${canShareFiles && cart.some(x => x.mix) ? `<button class="btn ghost wa-foto" id="waFotos">${CAM_IC}<span>Enviar con ${cart.filter(x => x.mix).length > 1 ? 'fotos' : 'foto'} del diseño</span></button>` : ''}<button class="btn ghost" id="back">Volver al carrito</button>`
+      ? `<p class="ship">El pago en línea todavía no está conectado: envíanos el pedido por WhatsApp y te confirmamos el pago y el envío.</p><a class="btn wa" href="${waUrl(orderMsg(sub))}" target="_blank" rel="noopener">${WA_IC}<span>Enviar pedido por WhatsApp</span></a>${canShareFiles && cart.some(x => x.mix) ? `<button class="btn ghost wa-foto" id="waFotos">${CAM_IC}<span>Enviar con ${cart.filter(x => x.mix).length > 1 ? 'fotos' : 'foto'} del diseño</span></button>` : ''}<button class="btn ghost" id="back">Volver al carrito</button>`
       : `<button class="btn" id="go"><span>Finalizar compra</span><span class="ar" aria-hidden="true">→</span></button>`}`;
   const bar = $('#shipBar'); void bar.offsetWidth; bar.style.width = w + '%'; barW = w;
   if (checkout && canShareFiles) setTimeout(() => cart.filter(x => x.mix).forEach(x => teeShot(cartItem(x)).catch(() => {})), 300);   // fotos listas antes del clic
 }
-function orderMsg(sub, ship) {
+function orderMsg(sub) {
   const lines = cart.map((x, i) => { const p = byId[x.id]; return `${i + 1}. ${waLine(p, x.mix ? mixWa(p, x.mix) : x.color, x.size, x.qty, unitP(p, x.mix))}`; }).join('\n');
-  return `Hola Da+, quiero hacer este pedido:\n${lines}\nSubtotal: ${fmt(sub)}\nEnvío: ${ship ? fmt(ship) : 'Gratis'}\nTotal: ${fmt(sub + ship)}`;
+  return `Hola Da+, quiero hacer este pedido:\n${lines}\n${sub >= FREE ? 'Total' : 'Total sin envío'}: ${fmt(sub)}\nEnvío: ${envioTxt(sub)}`;
 }
 const drawer = $('#drawer'), scrim = $('#scrim');
 function openCart(on) {
@@ -1826,7 +1842,7 @@ function renderCatHead() {
   $('#catTitle').innerHTML = chars(c.n); $('#catTitle').setAttribute('aria-label', c.n);
   $('#catDesc').innerHTML = esc(c.d);
   $('#v-cat').classList.toggle('vacia', !all.length);   // sin productos: se esconden los filtros
-  $('#catStats').innerHTML = (all.length ? [['Productos', all.length], ['Desde', fmt(DESDE)], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]] : [['Productos', PRONTO]]).map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+  $('#catStats').innerHTML = (all.length ? [['Productos', all.length], ['Desde', fmt(Math.min(...all.map(p => p.p)))], ['Tallas', k === 'hogar' ? 'Única' : `${ROPA[0]}–${ROPA.at(-1)}`]] : [['Productos', PRONTO]]).map(([a, b], i) => `<div style="--i:${i}"><dt>${a}</dt><dd>${b}</dd></div>`).join('');
   $('#catPic').innerHTML = `<img src="img/${c.im}.webp" alt="">${CSTK}<span class="flat">${art(c.hero[0], c.hero[1])}</span>`;
   $('#cSw').innerHTML = cols.map(n => `<button data-cc="${n}" style="background:${COL[n]}" aria-label="${n}" aria-pressed="false"></button>`).join('');
   $('#cSort').value = CS.sort;
@@ -2014,6 +2030,7 @@ function paintMix() {   // pinta la prenda y la ficha con los colores elegidos, 
     inp.parentNode.classList.toggle('on', free); inp.parentNode.style.background = free ? TZ[k] : '';
     if (inp.value !== TZ[k]) inp.value = TZ[k];
   }
+  $('#pvLlega').innerHTML = llegaTxt(si >= 0);
   history.replaceState(null, '', `#producto-${curProd}?${mixQuery(TZ)}`);
   syncLabLink(); syncWa();
 }
@@ -2065,9 +2082,10 @@ function renderProd(id, qs) {
       <fieldset class="opt"><legend>Talla</legend><div class="sizes">${sizes.map(s => `<button data-size="${s}" aria-pressed="${s === pSize}">${s}</button>`).join('')}</div></fieldset>
       <div class="buy${CART_ON ? '' : ' solo'}"><span class="step"><button data-pq="-1" aria-label="Menos">−</button><output id="pq">${pQty}</output><button data-pq="1" aria-label="Más">+</button></span>${CART_ON ? '<button class="btn" id="padd"><span>Agregar al carrito</span><span class="ar" aria-hidden="true">+</span></button>' : ''}<a class="btn wa" id="pwa" href="${prodWa()}" target="_blank" rel="noopener">${WA_IC}<span>Pedir por WhatsApp</span></a></div>
       ${p.custom && canShareFiles ? `<button class="btn ghost wa-foto" id="pwaFoto">${CAM_IC}<span>Enviar con foto del diseño</span></button>` : ''}
+      <p class="llega" id="pvLlega">${llegaTxt(true)}</p>
       ${(l => l && LAB_ON ? `<a class="lab-link" id="labLink" href="${l.href}"><i aria-hidden="true">+</i><span>Combínalo en el Laboratorio<small>Pruébalo con ${esc(l.other)} u otra prenda y llévate las dos.</small></span><span aria-hidden="true">→</span></a>` : '')(labLinkFor(id))}
-      <details><summary>Materiales y cuidado</summary><p>${p.cat === 'hogar' ? 'Revisa la etiqueta de cada pieza. Lavar en frío y secar a la sombra.' : 'Lavar a máquina en frío, máximo 30 °C. No usar blanqueador. Secar a la sombra. Planchar a baja temperatura.'}</p></details>
-      <details><summary>Envíos y cambios</summary><p>Envío gratis desde $200.000; si no, $12.000. Cambios dentro de los 30 días con la etiqueta intacta. Condiciones de ejemplo.</p></details>
+      <details><summary>Materiales y cuidado</summary>${p.mat ? `<p><b>Materiales.</b> ${esc(p.mat)}</p>` : ''}<p>${p.mat ? '<b>Cuidado.</b> ' : ''}${p.cat === 'hogar' ? 'Revisa la etiqueta de cada pieza. Lavar en frío y secar a la sombra.' : 'Lavar a máquina en frío, máximo 30 °C. No usar blanqueador. Secar a la sombra. Planchar a baja temperatura.'}</p></details>
+      <details><summary>Envíos y cambios</summary>${condiciones(p)}</details>
     </div></div>
     <section class="related"><h2>También en ${c.n}</h2><div class="grid">${rel.map((x, i) => card(x, i)).join('')}</div></section>`;
   observe($('#pv'));
@@ -2303,7 +2321,7 @@ document.addEventListener('click', e => {
   if (t.id === 'mxOpen') { const p = byId[curProd]; tzCustom = !tzCustom; if (tzCustom) paintMix(); else setMix(stdMix(p, pick[curProd])); return; }
   if (t.id === 'mxReset') { const p = byId[curProd]; tzCustom = false; setMix(stdMix(p, pick[curProd])); toast(`Volviste al color estándar: ${stdName(p, pick[curProd])}`); return; }
   if (t.id === 'pwaFoto') { toast('Preparando la foto…'); shareTee([prodItem()], prodMsg()); return; }
-  if (t.id === 'waFotos') { const sub = cartSub(); toast('Preparando las fotos…'); shareTee(cart.filter(x => x.mix).map(cartItem), orderMsg(sub, sub >= FREE ? 0 : SHIP)); return; }
+  if (t.id === 'waFotos') { const sub = cartSub(); toast('Preparando las fotos…'); shareTee(cart.filter(x => x.mix).map(cartItem), orderMsg(sub)); return; }
   if (t.id === 'mxShare') { shareLink(`producto-${curProd}?${mixQuery(TZ)}`, `Mi ${byId[curProd].n} Da+`, 'Enlace copiado: quien lo abra verá este mismo diseño'); return; }
   if (t.id === 'padd') { const p = byId[curProd]; addItem(curProd, pick[curProd], pSize, pQty, false, p.custom ? {...TZ} : null); fly(t, p); return; }
   if (t.dataset.q) { const x = cart[+t.dataset.q]; x.qty += +t.dataset.v; if (x.qty < 1) cart.splice(+t.dataset.q, 1); save(); renderCart(); return; }
