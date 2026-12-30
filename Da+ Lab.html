@@ -192,14 +192,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 .px,.px-wrap::before{rotate:var(--turn)}.px-in{rotate:calc(var(--turn) * -1)}
 .h-vis.turning .px-wrap{z-index:6;pointer-events:none}
 .h-stage{position:absolute;inset:0}
-.h-stage::before{content:"";position:absolute;inset:-2.2%;background:var(--cyan);-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat;translate:4.5% 4.5%;animation:xIn 1.2s .5s var(--io) backwards}
+.h-stage::before{content:"";position:absolute;inset:-2.2%;background:var(--cyan);-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat;translate:4.5% 4.5%;animation:xIn .7s .3s var(--io) backwards}
 @keyframes xIn{from{opacity:0;translate:0 0}}
-.px-wrap{position:absolute;inset:0;display:block;will-change:transform;animation:pxIn 1.4s .15s var(--io) backwards;filter:drop-shadow(0 30px 34px light-dark(rgba(11,31,42,.28),rgba(0,0,0,.55)))}
+.px-wrap{position:absolute;inset:0;display:block;will-change:transform;animation:pxIn .8s .1s var(--io) backwards;filter:drop-shadow(0 30px 34px light-dark(rgba(11,31,42,.28),rgba(0,0,0,.55)))}
 .px-wrap::before{content:"";position:absolute;inset:-2.2%;background:#fff;-webkit-mask:var(--xf) center/100% 100% no-repeat;mask:var(--xf) center/100% 100% no-repeat}
 @keyframes pxIn{from{transform:scale(.2) rotate(-180deg);opacity:0}}
 .px{position:absolute;inset:0;background:var(--panel);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='31' y='0' width='38' height='100' rx='6'/%3E%3Crect x='0' y='31' width='100' height='38' rx='6'/%3E%3C/svg%3E") center/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='31' y='0' width='38' height='100' rx='6'/%3E%3Crect x='0' y='31' width='100' height='38' rx='6'/%3E%3C/svg%3E") center/100% 100% no-repeat;transition:transform 1.2s var(--io)}
 .px-in{position:absolute;inset:-8%;transition:transform 1.2s var(--io)}
-.px-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.18);transition:opacity 1s var(--ease),transform 6s linear}
+.px-in img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .4s var(--ease),transform 1.2s var(--ease)}
 .px-in img.on{opacity:1;transform:scale(1)}
 #heroBadge{position:absolute;left:2%;top:2%;width:23%;aspect-ratio:1;z-index:3;filter:drop-shadow(0 10px 12px rgba(11,31,42,.3));animation:fade .8s 1.2s backwards}   /* la sombra no gira; el sticker sí */
 #heroBadge .spin{display:block;width:100%;height:100%;animation:spin 24s linear infinite;will-change:transform}
@@ -215,7 +215,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .sl-num{position:absolute;right:0;top:2.5%;z-index:3;display:grid;gap:8px;justify-items:end;animation:fade .8s 1.2s backwards}
 .sl-num .mono{font-size:15px;font-weight:700;color:#059AB2}   /* contador en el cian oscuro de la sombra de la cruz */
 .sl-bar{display:block;width:min(96px,17cqw);height:3px;border-radius:2px;background:color-mix(in srgb,#059AB2 22%,transparent);overflow:hidden}
-.sl-bar i{display:block;height:100%;background:#059AB2;transform-origin:0 50%;animation:slbar 4.8s linear forwards}
+.sl-bar i{display:block;height:100%;background:#059AB2;transform-origin:0 50%;animation:slbar 3s linear forwards}
 @keyframes slbar{from{transform:scaleX(0)}}
 .h-vis.paused .sl-bar i{animation-play-state:paused}
 #heroBadge,.spot,.sl-num,.sl-ctl{opacity:calc(1 - var(--k) * 7)}
@@ -1435,7 +1435,7 @@ function spinCross(to) {   // la cruz blanca gira 90° y pasa por delante de lo 
   const r0 = parseFloat(getComputedStyle(px).rotate), from = isNaN(r0) ? to - 90 : r0;
   spins.forEach(a => a.cancel());
   hVis.style.setProperty('--turn', to + 'deg');
-  const o = {duration: 1200, easing: 'cubic-bezier(.65,0,.35,1)'};
+  const o = {duration: 550, easing: 'cubic-bezier(.65,0,.35,1)'};
   const kf = [{rotate: from + 'deg'}, {rotate: to + 'deg'}];
   spins = [px.animate(kf, o), pxWrap.animate(kf, {...o, pseudoElement: '::before'}),
     pxIn.animate([{rotate: -from + 'deg'}, {rotate: -to + 'deg'}], o)];
@@ -1455,7 +1455,7 @@ function showSlide(i, dir = 1) {
   spinCross(turn * 90);
   pxWrap.href = '#producto-' + p.id; pxWrap.setAttribute('aria-label', 'Ver ' + p.n);
   spot.innerHTML = spotHTML(p);
-  if (!RM) spot.animate([{opacity: 0, transform: 'translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 600, easing: 'cubic-bezier(.2,.8,.2,1)'});
+  if (!RM) spot.animate([{opacity: 0, transform: 'translateY(14px)'}, {opacity: 1, transform: 'none'}], {duration: 320, easing: 'cubic-bezier(.2,.8,.2,1)'});
   $('#slNum').textContent = `0${sl + 1} / 0${SL.length}`;
   $('#slBar').innerHTML = '<i></i>';
 }

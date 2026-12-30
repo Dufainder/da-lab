@@ -1021,6 +1021,25 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 
 - Camiseta Trazo y Camiseta Dúo: "Polylicra de alta calidad (poliéster con elastano)" en "Materiales y cuidado", igual que el bóxer. Queda resuelta la composición que faltaba por confirmar.
 
+### 29/12/2026 16:43 — Portada: la cruz cambia más rápido
+> "las transiciones de la cruz son muy lentas, más rápidas"
+
+- **Giro de 90°:** 0,55 s, antes 1,2 s (`spinCross`). El cruce de fotos dura 0,4 s, antes 1 s, y la foto se acomoda en 1,2 s, antes 6 s.
+- **Cada producto** se ve 3 s, antes 4,8 s (`slbar`). El nombre y el precio entran en 0,32 s.
+- **Entrada al abrir la página:** 0,8 s, antes 1,4 s.
+
+### 29/12/2026 17:12 — Reel promocional de la Camiseta Dúo
+> "examina los videos promocionales de haz fit […] hazlo así, flow es un apoyo pero no todo el video ahí"
+
+- **Resultado:** 33 s, vertical (1080 × 1920), con música y efectos. Está en `~/Videos/da-plus-promo/reel-01-duo/`, fuera de este repositorio, con portada y texto para publicar.
+- **Método:** el de los reels de Haz Fit. Un programa propio dibuja cada cuadro (`motor.py`, `reel01_duo.py`) y los cortes caen con la música.
+- **Escenas:** camisetas iguales, los tres estándares, las cinco piezas que se arman, la costura, cuatro hombres entrenando, elegir colores, 1.216 combinaciones, la tienda en el celular y el cierre.
+- **De dónde sale cada cosa:** el armado, del video 3D de la Dúo; los colores y precios, de esta página; de Flow, las personas, la camiseta gris del comienzo y un detalle de la costura.
+- **Comienzo corregido:** la pared muestra la camiseta deportiva más común, gris, lisa y de manga normal, sin las costuras de la Dúo.
+- **Cuatro hombres** (la Dúo es prenda de hombre): corriendo (negro y cian), con pesas y más musculoso (rojo y negro), con cuerdas (blanco y rojo) y con balón (cian y negro).
+- **Marca:** el cierre dice solo Da+. "Da+ Lab" queda para la página web.
+- **Sin publicar.** Al subirlo hay que marcar "Contenido de IA": las personas son ficticias.
+
 ---
 
 ## Cómo se probó
