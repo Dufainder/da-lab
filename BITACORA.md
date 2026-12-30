@@ -1040,6 +1040,19 @@ La **Camiseta Ritmo** se reemplazó por la **Camiseta Trazo**: camiseta deportiv
 - **Marca:** el cierre dice solo Da+. "Da+ Lab" queda para la página web.
 - **Sin publicar.** Al subirlo hay que marcar "Contenido de IA": las personas son ficticias.
 
+### 29/12/2026 21:30 — Reels promocionales de la Camiseta Trazo y del Bóxer Trazo
+> "ahora quiero videos para la otra camiseta y los boxers"
+
+- **Resultado:** dos videos verticales (1080 × 1920) con música y efectos: Trazo, 33 s; Bóxer, 31 s. Están en `~/Videos/da-plus-promo/reel-02-trazo/` y `reel-03-boxer/`, fuera de este repositorio, con portada y texto para publicar.
+- **Método:** el mismo del reel de la Dúo. Lo compartido por los dos quedó en `comun.py`.
+- **Camiseta Trazo:** una línea de luz dibuja la costura ("Una línea. Lo cambia todo."), los tres estándares, 9 piezas, 4 uniones y 1 trazo, el armado, la costura de cerca, tres hombres entrenando, la prenda girando mientras cambia de tela y de hilo, 152 combinaciones, la tienda en el celular y el cierre.
+- **Bóxer Trazo:** un bóxer común que se sube ("¿Se te sube el bóxer? Este, no."), los tres estándares, el armado, pierna larga, elástico y tela que se estira, la marquilla, la comodidad, elegir tela, costuras y elástico, 304 combinaciones, la tienda y el cierre.
+- **Bóxer corregido el 30/12/2026:** es ropa interior, no una pantaloneta. Salieron las personas entrenando y entraron la tela en las manos, la prenda doblada y dos hombres con ropa de calle, descansando. El material se nombra "polylicra de alta calidad".
+- **Colores:** la prenda en 3D se pinta con los mismos tonos de esta página.
+- **Contraste del reel de la Dúo corregido el 30/12/2026:** el archivo anterior se codificó con el rango de color equivocado (negros aplastados y luces quemadas). Se volvió a armar con las mismas escenas y el mismo sonido.
+- **Marca:** el cierre dice solo Da+.
+- **Sin publicar.** Al subirlos hay que marcar "Contenido de IA": las personas son ficticias.
+
 ---
 
 ## Cómo se probó
